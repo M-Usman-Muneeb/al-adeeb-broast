@@ -27,7 +27,7 @@ No default stack. Neither face is on the detector's overused list. Both loaded t
 **Scale** (fluid, `clamp`): display-xl 4.5–11rem · display-l 3–6.5rem · display-m 2–3.5rem · body-l 1.25rem · body 1.0625rem · label 0.8125rem (caps, +0.08em, Instrument Sans 600).
 Hierarchy by scale and weight contrast (at least 3:1 between display and body size), not by colour.
 
-**Pairing check against the real lettering (2026-12-07, PROPOSAL, awaiting owner confirm).**
+**Pairing check against the real lettering (2026-12-07, CONFIRMED by owner; Phase 5 swap test still to run).**
 The campaign creative (`public/source/originals/brand/logo.jpeg`) sets "BROAST KA BOSS" in a custom, very heavy, tall condensed grotesque: flat terminals, racetrack-shaped O and S counters, tight spacing; "BROAST" itself is an interlocked ligature (the O and A stack inside the R-S-T frame). I rendered "KA BOSS" in Big Shoulders Display 900, Anton, League Gothic, Bebas Neue, Barlow Condensed 800, Oswald 700 and Saira Extra Condensed 900 beside the real crop and compared them.
 - Closest in structure: Big Shoulders Display (same tall condensed build, flat terminals, racetrack O). It is visibly lighter than the real lettering at weight 900.
 - Closest in weight: Anton, but its proportions are shorter and it is among the most common condensed faces on the web, so it would not stand apart from a template.
