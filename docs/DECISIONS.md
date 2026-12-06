@@ -13,4 +13,4 @@
 - Anti-slop rules in `AGENTS.md` are binding.
 - 2026-12-06 Roman-Urdu: light (Latin script, seasoning only).
 - 2026-12-06 Wordmark: the real logo/signboard lettering is kept as supplied; sourced in Phase 3.
-- 2026-12-06 Type (draft, awaiting owner confirm): Big Shoulders Display + Instrument Sans. See `DESIGN.md`.
+- 2026-12-06 Type (confirmed): Big Shoulders Display + Instrument Sans. See `DESIGN.md`.

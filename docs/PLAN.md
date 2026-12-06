@@ -17,7 +17,7 @@ Owner of this file: Claude Code (ticks phases). Work one phase at a time; stop a
 
 ## Status
 - [x] 0 Scaffold
-- [ ] 1 Design context
+- [x] 1 Design context
 - [ ] 2 Menu and brand data
 - [ ] 3 Asset processing
 - [ ] 4 Art direction + scroll script
@@ -30,3 +30,6 @@ Owner of this file: Claude Code (ticks phases). Work one phase at a time; stop a
 Phases 2 and 3 (Gemini) can run in parallel with 1 and 4 (Claude) because the lanes do not overlap. Phase 5 needs Phase 3's hero asset.
 
 Ready-to-paste prompts for each phase are in `docs/prompts/`.
+
+## Gemini budget (limited)
+Gemini does at most 3 jobs: A = Phase 2 data + original images, B = Phase 3 asset processing, C (optional, only if needed) = one final batch task. After that Gemini is dropped and Claude Code takes over every lane: see `docs/prompts/08-claude-takeover.md`.

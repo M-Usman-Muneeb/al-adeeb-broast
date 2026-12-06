@@ -1,6 +1,6 @@
 # DESIGN.md — Al Adeeb Broast
 
-Status: **DRAFT for owner confirmation (Phase 1).** Colour values are placeholders until `docs/ASSETS.md` has sampled hex values (Phase 3). Nothing here is built yet.
+Status: **Confirmed by owner 2026-12-06 (Phase 1).** Colour values are placeholders until `docs/ASSETS.md` has sampled hex values (Phase 3). Nothing here is built yet.
 
 Mode: Persuade (marketing + menu). Surface: brand, mobile-first.
 
