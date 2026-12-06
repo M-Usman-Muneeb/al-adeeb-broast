@@ -1,0 +1,367 @@
+{
+ "7up": {
+  "original": "public/source/originals/hussainabad/7up.png",
+  "w": 600,
+  "h": 600,
+  "kb": 224.2,
+  "lowRes": false,
+  "outputs": [
+   {
+    "file": "public/images/menu/7up-400.webp",
+    "kb": 8.6
+   },
+   {
+    "file": "public/images/menu/7up-400.avif",
+    "kb": 6.4
+   }
+  ]
+ },
+ "add-meal": {
+  "original": "public/source/originals/hussainabad/add-meal.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 17.0,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/add-meal-400.webp",
+    "kb": 10.7
+   },
+   {
+    "file": "public/images/menu/add-meal-400.avif",
+    "kb": 9.3
+   }
+  ]
+ },
+ "arabian-nuggets": {
+  "original": "public/source/originals/hussainabad/arabian-nuggets.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 16.6,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/arabian-nuggets-400.webp",
+    "kb": 10.5
+   },
+   {
+    "file": "public/images/menu/arabian-nuggets-400.avif",
+    "kb": 9.5
+   }
+  ]
+ },
+ "big-arabian": {
+  "original": "public/source/originals/hussainabad/big-arabian.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 17.7,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/big-arabian-400.webp",
+    "kb": 12.3
+   },
+   {
+    "file": "public/images/menu/big-arabian-400.avif",
+    "kb": 10.4
+   }
+  ]
+ },
+ "crispy-chick": {
+  "original": "public/source/originals/hussainabad/crispy-chick.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 19.7,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/crispy-chick-400.webp",
+    "kb": 14.0
+   },
+   {
+    "file": "public/images/menu/crispy-chick-400.avif",
+    "kb": 11.8
+   }
+  ]
+ },
+ "dew": {
+  "original": "public/source/originals/hussainabad/dew.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 8.3,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/dew-400.webp",
+    "kb": 5.0
+   },
+   {
+    "file": "public/images/menu/dew-400.avif",
+    "kb": 4.0
+   }
+  ]
+ },
+ "diet-7up": {
+  "original": "public/source/originals/hussainabad/diet-7up.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 7.1,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/diet-7up-400.webp",
+    "kb": 4.2
+   },
+   {
+    "file": "public/images/menu/diet-7up-400.avif",
+    "kb": 4.1
+   }
+  ]
+ },
+ "extra-bun": {
+  "original": "public/source/originals/hussainabad/extra-bun.jpeg",
+  "w": 600,
+  "h": 600,
+  "kb": 31.4,
+  "lowRes": false,
+  "outputs": [
+   {
+    "file": "public/images/menu/extra-bun-400.webp",
+    "kb": 7.5
+   },
+   {
+    "file": "public/images/menu/extra-bun-400.avif",
+    "kb": 6.7
+   }
+  ]
+ },
+ "extra-cheese": {
+  "original": "public/source/originals/hussainabad/extra-cheese.jpeg",
+  "w": 1000,
+  "h": 1000,
+  "kb": 24.6,
+  "lowRes": false,
+  "outputs": [
+   {
+    "file": "public/images/menu/extra-cheese-800.webp",
+    "kb": 8.6
+   },
+   {
+    "file": "public/images/menu/extra-cheese-800.avif",
+    "kb": 6.9
+   },
+   {
+    "file": "public/images/menu/extra-cheese-400.webp",
+    "kb": 3.6
+   },
+   {
+    "file": "public/images/menu/extra-cheese-400.avif",
+    "kb": 3.3
+   }
+  ]
+ },
+ "full-broast": {
+  "original": "public/source/originals/hussainabad/full-broast.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 21.2,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/full-broast-400.webp",
+    "kb": 15.5
+   },
+   {
+    "file": "public/images/menu/full-broast-400.avif",
+    "kb": 12.8
+   }
+  ]
+ },
+ "garlic-dip": {
+  "original": "public/source/originals/hussainabad/garlic-dip.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 10.8,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/garlic-dip-400.webp",
+    "kb": 5.4
+   },
+   {
+    "file": "public/images/menu/garlic-dip-400.avif",
+    "kb": 5.2
+   }
+  ]
+ },
+ "garlic-fries": {
+  "original": "public/source/originals/hussainabad/garlic-fries.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 16.0,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/garlic-fries-400.webp",
+    "kb": 9.7
+   },
+   {
+    "file": "public/images/menu/garlic-fries-400.avif",
+    "kb": 8.4
+   }
+  ]
+ },
+ "half-broast": {
+  "original": "public/source/originals/hussainabad/half-broast.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 20.2,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/half-broast-400.webp",
+    "kb": 14.1
+   },
+   {
+    "file": "public/images/menu/half-broast-400.avif",
+    "kb": 12.2
+   }
+  ]
+ },
+ "mirinda": {
+  "original": "public/source/originals/hussainabad/mirinda.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 6.3,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/mirinda-400.webp",
+    "kb": 3.5
+   },
+   {
+    "file": "public/images/menu/mirinda-400.avif",
+    "kb": 3.4
+   }
+  ]
+ },
+ "monster-chick": {
+  "original": "public/source/originals/hussainabad/monster-chick.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 21.9,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/monster-chick-400.webp",
+    "kb": 15.8
+   },
+   {
+    "file": "public/images/menu/monster-chick-400.avif",
+    "kb": 13.0
+   }
+  ]
+ },
+ "pepsi": {
+  "original": "public/source/originals/hussainabad/pepsi.jpeg",
+  "w": 225,
+  "h": 225,
+  "kb": 4.0,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/pepsi-225.webp",
+    "kb": 2.4
+   },
+   {
+    "file": "public/images/menu/pepsi-225.avif",
+    "kb": 2.4
+   }
+  ]
+ },
+ "plain-fries": {
+  "original": "public/source/originals/hussainabad/plain-fries.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 15.6,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/plain-fries-400.webp",
+    "kb": 9.3
+   },
+   {
+    "file": "public/images/menu/plain-fries-400.avif",
+    "kb": 8.2
+   }
+  ]
+ },
+ "quarter-chest-broast": {
+  "original": "public/source/originals/hussainabad/quarter-chest-broast.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 18.7,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/quarter-chest-broast-400.webp",
+    "kb": 12.8
+   },
+   {
+    "file": "public/images/menu/quarter-chest-broast-400.avif",
+    "kb": 11.2
+   }
+  ]
+ },
+ "quarter-leg-broast": {
+  "original": "public/source/originals/hussainabad/quarter-leg-broast.jpeg",
+  "w": 400,
+  "h": 400,
+  "kb": 17.4,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/quarter-leg-broast-400.webp",
+    "kb": 11.5
+   },
+   {
+    "file": "public/images/menu/quarter-leg-broast-400.avif",
+    "kb": 10.0
+   }
+  ]
+ },
+ "sting": {
+  "original": "public/source/originals/hussainabad/sting.jpeg",
+  "w": 225,
+  "h": 225,
+  "kb": 4.3,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/sting-225.webp",
+    "kb": 2.8
+   },
+   {
+    "file": "public/images/menu/sting-225.avif",
+    "kb": 2.5
+   }
+  ]
+ },
+ "water": {
+  "original": "public/source/originals/hussainabad/water.png",
+  "w": 265,
+  "h": 265,
+  "kb": 46.5,
+  "lowRes": true,
+  "outputs": [
+   {
+    "file": "public/images/menu/water-265.webp",
+    "kb": 2.5
+   },
+   {
+    "file": "public/images/menu/water-265.avif",
+    "kb": 2.4
+   }
+  ]
+ }
+}

@@ -46,3 +46,4 @@ scripts/assets/node_modules
 docs/qa/*.log
 .claude/settings.local.json
 .impeccable/hook.cache.json
+scripts/assets/.models

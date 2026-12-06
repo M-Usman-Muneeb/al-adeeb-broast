@@ -1,0 +1,95 @@
+{
+  "_note": "Hussainabad image URLs read on 2026-12-07 from the page in the built-in browser (page loaded normally). NATIVE size is 400x400 (URL without params). Requesting ?width=1600 returns 1600x1600 but that is CDN upscaling of the 400px original: do not treat it as real detail. DHA page returned HTTP 403 in the browser and was NOT read; do not bypass. Logo URL accepts ?width= but check its native size without params.",
+  "hussainabad": {
+    "items": [
+      {
+        "id": "quarter-chest-broast",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/b0450279638ee2c3a6d4b06f2383b690.webp"
+      },
+      {
+        "id": "half-broast",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/3f6af9b883f49b8a61f7be5ef48bb566.webp"
+      },
+      {
+        "id": "full-broast",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/d61560c62855c0c9554c85fae7bec9f1.webp"
+      },
+      {
+        "id": "quarter-leg-broast",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/ce8574b349a95f455e4f647f346a3b80.webp"
+      },
+      {
+        "id": "crispy-chick",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/a83394a955d7825189985ac733507d2f.webp"
+      },
+      {
+        "id": "monster-chick",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/ddf87bd633c4752ee21920c0cd674a72.webp"
+      },
+      {
+        "id": "big-arabian",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/dba866631425477b0095d177941c197a.webp"
+      },
+      {
+        "id": "arabian-nuggets",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/adfb60b99369ff259d69601ad420887f.webp"
+      },
+      {
+        "id": "garlic-dip",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/e0ee411d30052112419af721943fb52e.webp"
+      },
+      {
+        "id": "mirinda",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/77543f09029edf5ed2fa4d847b1496cc.webp"
+      },
+      {
+        "id": "diet-7up",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/42d27079b5dbe3e5c67dc480177470fd.webp"
+      },
+      {
+        "id": "pepsi",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/3e25c07aee63b01a5976d316c04f04f0.webp"
+      },
+      {
+        "id": "7up",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/c3d8e869dac2eb47776dab61af3e2877"
+      },
+      {
+        "id": "water",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/56f2fcfb1a739eaf2e523af818524a20"
+      },
+      {
+        "id": "sting",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/83ed8d8110b579854bf560f05c7c025a"
+      },
+      {
+        "id": "dew",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/c05e8a4ba8857669bf97fa3a53661979.webp"
+      },
+      {
+        "id": "plain-fries",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/ef93ec0eaa2bd97233e4528e7b293dea.webp"
+      },
+      {
+        "id": "garlic-fries",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/6c93cca0f96be2b6560969d2724d14ab.webp"
+      },
+      {
+        "id": "extra-bun",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/93cca867bf6c02dc20dc8e6c01978b24"
+      },
+      {
+        "id": "extra-cheese",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/78d806b23978cd2f70648bdd5e7009a2"
+      },
+      {
+        "id": "add-meal",
+        "url": "https://foodpanda.dhmedia.io/image/global-menu-service/FP_PK/pos-chain/PK-BlinkCo-UAT/26504762a7557653867d9fbb3e4eb54c.webp"
+      }
+    ],
+    "logo": "https://foodpanda.dhmedia.io/image/fd-pk/pk-logos/ro91-logo.jpeg"
+  },
+  "dha": {
+    "status": "blocked (HTTP 403 bot protection); not read; DHA items are expected to reuse the same product shots but that is unverified"
+  }
+}

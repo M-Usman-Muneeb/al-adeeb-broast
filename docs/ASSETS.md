@@ -1,6 +1,6 @@
 # ASSETS — sourcing and log
 
-Owner of the strategy: Claude (this section). Owner of the log table: Gemini.
+Owner of the strategy: Claude (this section). Log table: Claude.
 
 ## Situation
 The owner is not available for photos or a turntable video. The site owner has approved using the brand's public online content. Assets therefore come from the internet and are processed here; nothing is invented.
@@ -28,14 +28,42 @@ Start with tier D so the site can ship without owner assets; upgrade only if qua
 ## Frame-sequence spec (tier C)
 24 fps source, 1600px wide desktop AVIF (WebP fallback), 400-px-wide mobile set at a lower frame count, one poster frame. Report total MB per set.
 
-## Log (Gemini appends)
+## Log (Claude appends)
 | File | Source URL | Original size (px / KB) | Derived from | Approval / licence note | Status |
 |---|---|---|---|---|---|
-| | | | | | |
+| public/source/originals/hussainabad/7up.png | foodpanda CDN (Hussainabad), `7up` in image-urls.json | 600x600 / 224.2 KB | original, unaltered | owner-approved public brand content; ok | menu WebP+AVIF: menu/7up-400.webp |
+| public/source/originals/hussainabad/add-meal.jpeg | foodpanda CDN (Hussainabad), `add-meal` in image-urls.json | 400x400 / 17.0 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/add-meal-400.webp |
+| public/source/originals/hussainabad/arabian-nuggets.jpeg | foodpanda CDN (Hussainabad), `arabian-nuggets` in image-urls.json | 400x400 / 16.6 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/arabian-nuggets-400.webp |
+| public/source/originals/hussainabad/big-arabian.jpeg | foodpanda CDN (Hussainabad), `big-arabian` in image-urls.json | 400x400 / 17.7 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/big-arabian-400.webp |
+| public/source/originals/hussainabad/crispy-chick.jpeg | foodpanda CDN (Hussainabad), `crispy-chick` in image-urls.json | 400x400 / 19.7 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/crispy-chick-400.webp |
+| public/source/originals/hussainabad/dew.jpeg | foodpanda CDN (Hussainabad), `dew` in image-urls.json | 400x400 / 8.3 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/dew-400.webp |
+| public/source/originals/hussainabad/diet-7up.jpeg | foodpanda CDN (Hussainabad), `diet-7up` in image-urls.json | 400x400 / 7.1 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/diet-7up-400.webp |
+| public/source/originals/hussainabad/extra-bun.jpeg | foodpanda CDN (Hussainabad), `extra-bun` in image-urls.json | 600x600 / 31.4 KB | original, unaltered | owner-approved public brand content; ok | menu WebP+AVIF: menu/extra-bun-400.webp |
+| public/source/originals/hussainabad/extra-cheese.jpeg | foodpanda CDN (Hussainabad), `extra-cheese` in image-urls.json | 1000x1000 / 24.6 KB | original, unaltered | owner-approved public brand content; ok | menu WebP+AVIF: menu/extra-cheese-800.webp, menu/extra-cheese-400.webp |
+| public/source/originals/hussainabad/full-broast.jpeg | foodpanda CDN (Hussainabad), `full-broast` in image-urls.json | 400x400 / 21.2 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/full-broast-400.webp |
+| public/source/originals/hussainabad/garlic-dip.jpeg | foodpanda CDN (Hussainabad), `garlic-dip` in image-urls.json | 400x400 / 10.8 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/garlic-dip-400.webp |
+| public/source/originals/hussainabad/garlic-fries.jpeg | foodpanda CDN (Hussainabad), `garlic-fries` in image-urls.json | 400x400 / 16.0 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/garlic-fries-400.webp |
+| public/source/originals/hussainabad/half-broast.jpeg | foodpanda CDN (Hussainabad), `half-broast` in image-urls.json | 400x400 / 20.2 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/half-broast-400.webp |
+| public/source/originals/hussainabad/mirinda.jpeg | foodpanda CDN (Hussainabad), `mirinda` in image-urls.json | 400x400 / 6.3 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/mirinda-400.webp |
+| public/source/originals/hussainabad/monster-chick.jpeg | foodpanda CDN (Hussainabad), `monster-chick` in image-urls.json | 400x400 / 21.9 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/monster-chick-400.webp |
+| public/source/originals/hussainabad/pepsi.jpeg | foodpanda CDN (Hussainabad), `pepsi` in image-urls.json | 225x225 / 4.0 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/pepsi-225.webp |
+| public/source/originals/hussainabad/plain-fries.jpeg | foodpanda CDN (Hussainabad), `plain-fries` in image-urls.json | 400x400 / 15.6 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/plain-fries-400.webp |
+| public/source/originals/hussainabad/quarter-chest-broast.jpeg | foodpanda CDN (Hussainabad), `quarter-chest-broast` in image-urls.json | 400x400 / 18.7 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/quarter-chest-broast-400.webp |
+| public/source/originals/hussainabad/quarter-leg-broast.jpeg | foodpanda CDN (Hussainabad), `quarter-leg-broast` in image-urls.json | 400x400 / 17.4 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/quarter-leg-broast-400.webp |
+| public/source/originals/hussainabad/sting.jpeg | foodpanda CDN (Hussainabad), `sting` in image-urls.json | 225x225 / 4.3 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/sting-225.webp |
+| public/source/originals/hussainabad/water.png | foodpanda CDN (Hussainabad), `water` in image-urls.json | 265x265 / 46.5 KB | original, unaltered | owner-approved public brand content; low-res | menu WebP+AVIF: menu/water-265.webp |
+| public/source/originals/brand/logo.jpeg | foodpanda CDN `ro91-logo.jpeg` | 1280x936 / 177.4 KB | original, unaltered | NOT a logo mark: a Broast Ka Boss campaign creative (food + type). Used for palette sampling | palette only |
+| public/images/cutouts/full-broast.png (+.webp) | — | 400x400 | public/source/originals/hussainabad/full-broast.jpeg | rembg u2net, no retouching; low-res (400px source), soft at hero scale | tier D candidate |
+| public/images/cutouts/monster-chick.png (+.webp) | — | 400x400 | public/source/originals/hussainabad/monster-chick.jpeg | rembg u2net, no retouching; low-res (400px source), soft at hero scale | tier D candidate |
+| public/images/cutouts/arabian-nuggets.png (+.webp) | — | 400x400 | public/source/originals/hussainabad/arabian-nuggets.jpeg | rembg u2net, no retouching; low-res (400px source), soft at hero scale | tier D candidate |
 
-## Sampled palette (Gemini fills, Claude uses)
+## Sampled palette
 | Role | Hex | Sampled from |
 |---|---|---|
-| Signboard red | TODO | |
-| Near-black | TODO | |
-| Warm cream | TODO | |
+| Signboard red | #dd0d01 | `public/source/originals/brand/logo.jpeg` (campaign creative, red field top-centre, median of region). The creative's red runs #d60c02 to #fb4402 across the flame swirl; #dd0d01 is the dominant deep red. Not a photographed signboard: re-check if a signboard photo is saved to `public/source/manual/brand/`. |
+| Red, deep (derived) | #ab0a01 | 75% signboard red + 25% near-black. Derived, not sampled. |
+| Near-black | #160001 | same file, darkest 15% of the BROAST letters |
+| Warm cream | #fae2be | same file, lightest 15% of the KA BOSS letters |
+| Cream, dim (derived) | #b69e85 | 70% cream + 30% near-black. Derived, not sampled. |
+
+Sampling script: `scripts/assets/palette.py`; log: `docs/qa/palette.log`.

@@ -1,6 +1,6 @@
 # DESIGN.md — Al Adeeb Broast
 
-Status: **Confirmed by owner 2026-12-06 (Phase 1).** Colour values are placeholders until `docs/ASSETS.md` has sampled hex values (Phase 3). Nothing here is built yet.
+Status: **Confirmed by owner 2026-12-06 (Phase 1).** Colour values sampled 2026-12-07 (Phase 3). Nothing here is built yet.
 
 Mode: Persuade (marketing + menu). Surface: brand, mobile-first.
 
@@ -31,23 +31,23 @@ Hierarchy by scale and weight contrast (at least 3:1 between display and body si
 
 **Roman-Urdu seasoning:** set in the same faces (Latin script). Never faux-Urdu fonts or pseudo-Arabic styling.
 
-## Colour system (placeholders until sampled)
+## Colour system (sampled 2026-12-07)
 
-Three families only, all sampled from real brand images. Do not invent hex values; write them here once `docs/ASSETS.md` lists the samples and note the source image for each.
+Three families only, sampled from the real brand creative (`public/source/originals/brand/logo.jpeg`); log in `docs/ASSETS.md`. The red comes from a campaign creative, not a photographed signboard: re-sample if a signboard photo is saved to `public/source/manual/brand/`. Do not invent other hex values.
 
 | Token | Role | Value | Source |
 |---|---|---|---|
-| `--red` | Signboard red: primary surface and accent, CTA fill | `TODO(sample: signboard)` | — |
-| `--red-deep` | Pressed/hover and shadow side of red, one step darker | `TODO(derive from --red)` | — |
-| `--ink` | Near-black: dark sections, body text on cream | `TODO(sample: logo/signboard black)` | — |
-| `--cream` | Warm cream: light sections, text on dark/red | `TODO(sample: packaging/creative)` | — |
-| `--cream-dim` | Cream at reduced emphasis for secondary text on ink | `TODO(derive from --cream)` | — |
+| `--red` | Signboard red: primary surface and accent, CTA fill | `#dd0d01` | campaign creative red (`docs/ASSETS.md`) |
+| `--red-deep` | Pressed/hover and shadow side of red, one step darker | `#ab0a01` | derived: 75% red + 25% ink |
+| `--ink` | Near-black: dark sections, body text on cream | `#160001` | BROAST lettering, same creative |
+| `--cream` | Warm cream: light sections, text on dark/red | `#fae2be` | KA BOSS lettering, same creative |
+| `--cream-dim` | Cream at reduced emphasis for secondary text on ink | `#b69e85` | derived: 70% cream + 30% ink |
 
 Rules:
 - Tinted neutrals only: no pure `#000` / `#fff`. Ink and cream carry the warm cast of the brand.
 - Red is the loudest thing on screen, used for one thing at a time (a section field, a CTA, a price) rather than sprinkled. Roughly 60 ink/cream : 30 red : 10 food photography.
 - Sections alternate between full-bleed red, ink and cream fields; hard edges between them, no gradients, no blobs, no glass.
-- Body text contrast at least 4.5:1, large display text at least 3:1. Cream-on-red and ink-on-red pairs must be measured once the real red is sampled; if the red is too dark for ink text, switch that section to cream text.
+- Body text contrast at least 4.5:1, large display text at least 3:1. Measured: cream on red 4.04:1 and ink on red 3.99:1, so on `--red` use them for large display text only (3:1 passes). Small text on a red field sits on `--red-deep` instead (cream on red-deep 6.01:1). Cream on ink 16.1:1; ink on cream 16.1:1; cream-dim on ink 7.95:1.
 - Focus ring: cream on dark/red, ink on cream, 2px offset 2px, always visible.
 - Banned: purple, indigo, blue-to-pink gradients, blurred blobs, glassmorphism.
 
@@ -96,6 +96,6 @@ Checklist lives in `.claude/skills/al-adeeb-brand/SKILL.md`. Before committing U
 ## Open items before this is final
 
 1. Owner confirms type pairing (Big Shoulders Display + Instrument Sans).
-2. Colour table filled from sampled values (Phase 3, Gemini) and contrast re-checked.
-3. Real wordmark asset sourced (Phase 3) so the type can be tuned beside it.
+2. ~~Colour table filled~~ done 2026-12-07; re-sample if a real signboard photo arrives.
+3. Real wordmark asset still missing: the file fetched as `logo.jpeg` is a campaign creative, not a mark. Needs a saved logo/signboard photo in `public/source/manual/brand/`.
 4. Hero tier (D vs C) and the Three.js element decided in `docs/DECISIONS.md` (Phase 4).
