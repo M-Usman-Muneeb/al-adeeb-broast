@@ -21,3 +21,8 @@ Do this as a script in scripts/assets/ (own package.json; use Playwright if plai
 
 If Foodpanda blocks you, say so and stop; do not try to work around it.
 Report in 10 lines or fewer: item counts per branch, image counts and sizes (smallest/largest width), conflicts count, problems.
+
+## Quota rules (Gemini budget is limited: this is JOB A of at most 3)
+- Do not print page HTML, JSON blobs or long listings. Write one script, run it, read only its summary line and the files it wrote.
+- No exploratory browsing, no re-fetching, no extra features. Do exactly steps 1-7 once.
+- If something fails twice, stop and report; do not keep retrying.

@@ -14,3 +14,7 @@ Script everything in scripts/assets/ and log to docs/qa/. Never modify originals
 5. Append to docs/PROGRESS.md; add a REQUEST for Claude listing which images are too small for the hero.
 
 No generated imagery. Report in 10 lines or fewer.
+
+## Quota rules (Gemini budget is limited: this is JOB B of at most 3)
+- Write one script per step, run it, read only its summary. Do not view images yourself except the final 3 cutout picks.
+- No retouching, no extra assets, no hero work. Stop after the report.
