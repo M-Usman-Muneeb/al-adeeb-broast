@@ -44,3 +44,5 @@ next-env.d.ts
 scripts/assets/.venv
 scripts/assets/node_modules
 docs/qa/*.log
+.claude/settings.local.json
+.impeccable/hook.cache.json
