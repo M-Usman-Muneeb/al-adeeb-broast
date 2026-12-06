@@ -1,0 +1,22 @@
+{
+  "_note": "Seed from Foodpanda (Hussainabad list prices, Rs.). Gemini replaces this with data/menu.json in Phase 2 and must flag any difference. Descriptions marked CONFLICT are unresolved.",
+  "items": [
+    {"id":"quarter-chest-broast","category":"Broast","name":"Quarter Chest Broast","priceRs":1050,"includes":["1 chest","1 wing","1 bun","1 garlic sauce","fries"]},
+    {"id":"half-broast","category":"Broast","name":"Half Broast","priceRs":1900,"includes":["1 leg","1 thigh","1 wing","1 chest","2 buns","fries","2 garlic dips"]},
+    {"id":"full-broast","category":"Broast","name":"Full Broast","priceRs":3500,"includes":["2 legs","2 thighs","2 chests","2 wings","4 buns","4 garlic sauces","fries"]},
+    {"id":"quarter-leg-broast","category":"Broast","name":"Quarter Leg Broast","priceRs":950,"includes":["1 leg","1 thigh","1 bun","1 garlic sauce","fries"]},
+    {"id":"crispy-chick","category":"Burgers","name":"Crispy Chick","priceRs":850,"description":"Crispy fried chicken burger"},
+    {"id":"monster-chick","category":"Burgers","name":"Monster Chick","priceRs":1050,"description":"CONFLICT: see docs/PROGRESS.md Open facts"},
+    {"id":"big-arabian","category":"Burgers","name":"Big Arabian","priceRs":900,"description":"CONFLICT: see docs/PROGRESS.md Open facts"},
+    {"id":"arabian-nuggets","category":"Nuggets","name":"Arabian Nuggets","priceRs":900,"includes":["fries","garlic sauce"]},
+    {"id":"garlic-dip","category":"Dips","name":"Garlic Dip","priceRs":130},
+    {"id":"peri-peri-dip","category":"Dips","name":"Peri Peri Dip","priceRs":130,"note":"DHA page only"},
+    {"id":"plain-fries","category":"Fries","name":"Plain Fries","priceRs":130},
+    {"id":"garlic-fries","category":"Fries","name":"Garlic Fries","priceRs":450},
+    {"id":"soft-drink","category":"Drinks","name":"Soft drink (Pepsi, 7up, Mirinda, Sting, Dew)","priceRs":150,"note":"diet options differ by page"},
+    {"id":"water","category":"Drinks","name":"Water","priceRs":100},
+    {"id":"extra-bun","category":"Extras","name":"Extra Bun","priceRs":50},
+    {"id":"extra-cheese","category":"Extras","name":"Extra Cheese","priceRs":70},
+    {"id":"add-meal","category":"Extras","name":"Add Meal","priceRs":450}
+  ]
+}

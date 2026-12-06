@@ -1,0 +1,31 @@
+{
+  "_note": "Seed. Only verified facts; everything else TODO(owner). Gemini may fill from the Foodpanda pages but must not invent. Do not change displayRatings.",
+  "name": "Al Adeeb Broast",
+  "positioning": "Saudi-style spicy injected broast, burgers and nuggets in Karachi",
+  "tagline": "TODO(owner)",
+  "displayRatings": false,
+  "contact": { "phone": null, "whatsapp": null },
+  "branches": [
+    {
+      "id": "hussainabad",
+      "name": "Hussainabad",
+      "address": "Plot No. R-1100, Block-3, FB Area, Opp Karachi Haleem Hussainabad, Karachi",
+      "addressStatus": "CONFLICT: Google shows 'R 916, Town, Main Madni Masjid Rd'",
+      "hours": "TODO(owner)",
+      "hoursStatus": "UNVERIFIED",
+      "foodpandaUrl": "https://www.foodpanda.pk/restaurant/ro91/al-adeeb-broast-hussainabad",
+      "ratings": { "google": "4.7 (about 6.7K)", "foodpanda": "about 4.8 (2,000+)" }
+    },
+    {
+      "id": "dha",
+      "name": "DHA",
+      "address": "Shop No. 2, Plot 22, Badar Commercial Street 11, near UBL Bank, Badar Commercial Area, DHA Phase V, Karachi 75500",
+      "addressStatus": "from Foodpanda",
+      "hours": "TODO(owner)",
+      "hoursStatus": "UNVERIFIED",
+      "foodpandaUrl": "https://www.foodpanda.pk/restaurant/ondr/al-adeeb-broast-dha-ondr",
+      "ratings": { "google": "4.9 (about 2.2K)", "foodpanda": "about 4.7-4.8 (100+)" }
+    }
+  ],
+  "social": { "facebook": "https://www.facebook.com/AladeebBroast/", "instagram": "@al_adeeb.pk" }
+}

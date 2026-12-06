@@ -1,0 +1,9 @@
+node_modules/
+.next/
+package-lock.json
+scripts/assets/.venv/
+scripts/assets/node_modules/
+public/images/hero-seq/
+public/source/
+.env
+.env.*
