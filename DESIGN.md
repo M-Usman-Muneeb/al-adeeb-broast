@@ -27,6 +27,18 @@ No default stack. Neither face is on the detector's overused list. Both loaded t
 **Scale** (fluid, `clamp`): display-xl 4.5–11rem · display-l 3–6.5rem · display-m 2–3.5rem · body-l 1.25rem · body 1.0625rem · label 0.8125rem (caps, +0.08em, Instrument Sans 600).
 Hierarchy by scale and weight contrast (at least 3:1 between display and body size), not by colour.
 
+**Pairing check against the real lettering (2026-12-07, PROPOSAL, awaiting owner confirm).**
+The campaign creative (`public/source/originals/brand/logo.jpeg`) sets "BROAST KA BOSS" in a custom, very heavy, tall condensed grotesque: flat terminals, racetrack-shaped O and S counters, tight spacing; "BROAST" itself is an interlocked ligature (the O and A stack inside the R-S-T frame). I rendered "KA BOSS" in Big Shoulders Display 900, Anton, League Gothic, Bebas Neue, Barlow Condensed 800, Oswald 700 and Saira Extra Condensed 900 beside the real crop and compared them.
+- Closest in structure: Big Shoulders Display (same tall condensed build, flat terminals, racetrack O). It is visibly lighter than the real lettering at weight 900.
+- Closest in weight: Anton, but its proportions are shorter and it is among the most common condensed faces on the web, so it would not stand apart from a template.
+- Too light, too round or too wide: League Gothic, Bebas Neue, Barlow Condensed, Oswald, Saira.
+Proposed pairing, replacing the earlier weight range:
+- **Display: Big Shoulders Display, weight 900 only** (drop 700/800 for headings; 800 allowed for small price labels). Role: everything we set ourselves. It is a cousin of the real lettering, not a copy, so the two read as one family without competing.
+- **Body: Instrument Sans stays.** Plain and sturdy against a heavy condensed face; no reason to change.
+- **The real lettering is the mark, never retyped.** The BROAST interlock is used only as the supplied raster (or a traced vector if the owner supplies one). Our display type never appears at the same scale and colour as the real lettering in one view; where they meet, ours is at least 2x smaller.
+- **Swap test (Phase 5):** render the chosen hero headline in Big Shoulders 900 and in Anton beside the real crop at 1440px and on a 390px phone. Switch to Anton only if 900 reads weak next to the lettering; record the result here.
+- Packaging text on the creative ("READY FOR THE FLAVOR HIT?") uses a different, stylised italic-leaning condensed face. It is not part of the system and is not reproduced.
+
 **Wordmark:** the real Al Adeeb logo/signboard lettering is used as supplied, never retyped (PRODUCT.md, Brand Commitments). Phase 3 sources it. Until then, a clearly marked slot, not an imitation.
 
 **Roman-Urdu seasoning:** set in the same faces (Latin script). Never faux-Urdu fonts or pseudo-Arabic styling.
