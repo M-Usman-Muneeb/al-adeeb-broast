@@ -23,26 +23,30 @@ const PARTS: { key: string; id: keyof typeof LAYERS; d: XYW; m: XYW; from: [numb
   { key: "dip", id: "garlic-dip", d: [1040, 420, 130], m: [262, 406, 84], from: [0.62, 0.55, 0.8], move: [0.2, 0.48] },
   { key: "fries", id: "plain-fries", d: [110, 130, 227], m: [4, 96, 140], from: [0.4, 0.55, 0.8], move: [0.28, 0.56] },
   // The drink is an add-on, not part of the meal: it comes from off stage and sits alone in the bottom-left corner.
-  { key: "drink", id: "dew", d: [16, 520, 62], m: [6, 438, 34], from: null, move: [0.36, 0.62] },
+  // Pepsi: sold at both branches (Dew is DHA only since the 2026-12-07 re-check). 54 px is the file's native width.
+  { key: "drink", id: "pepsi", d: [16, 520, 54], m: [6, 438, 34], from: null, move: [0.36, 0.62] },
 ];
 
 const item = (id: string) => menu.items.find((i) => i.id === id)!;
 const rs = (id: string) => `Rs. ${item(id).priceRs.toLocaleString("en-US")}`;
 const pieces = item("half-broast").includes!; // 1 leg, 1 thigh, 1 wing, 1 chest, then buns, fries, dips
 const chicken = [pieces.slice(0, 2).join(", "), pieces.slice(2, 4).join(", ")]; // always two lines
+/** The includes entry that mentions `word` ("2 buns", "fries", "2 garlic dips"); labels are read from it, never typed. */
+const part = (word: string) => pieces.find((p) => p.includes(word))!;
+const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 /** `at`: progress at which the label snaps in. `lines`: leader lines [x1, y1, x2, y2] per breakpoint.
  *  `right`: x is the label's right edge, so its text can never push past the scene. */
 const LABELS: { key: string; at: number; d: XY; m: XY; right?: boolean; name: string | string[]; price?: string; lines: { d: number[][]; m: number[][] } }[] = [
-  { key: "buns", at: 0.46, d: [1354, 24], m: [356, 4], right: true, name: "2 buns", price: `${item("extra-bun").name} ${rs("extra-bun")} each`,
+  { key: "buns", at: 0.46, d: [1354, 24], m: [356, 4], right: true, name: part("bun"), price: `${item("extra-bun").name} ${rs("extra-bun")} each`,
     lines: { d: [[1170, 60, 985, 125], [1190, 60, 1135, 200]], m: [[226, 24, 205, 80], [300, 24, 305, 125]] } },
-  { key: "dips", at: 0.52, d: [1354, 320], m: [356, 496], right: true, name: "2 included", price: `${item("garlic-dip").name} ${rs("garlic-dip")} each`,
+  { key: "dips", at: 0.52, d: [1354, 320], m: [356, 496], right: true, name: `${part("dip").split(" ")[0]} included`, price: `${item("garlic-dip").name} ${rs("garlic-dip")} each`,
     lines: { d: [[1180, 350, 1112, 455]], m: [[300, 510, 304, 450]] } }, // to the cup that flew out only
-  { key: "fries", at: 0.6, d: [20, 300], m: [4, 48], name: "Fries", price: `${item("plain-fries").name} ${rs("plain-fries")}`,
+  { key: "fries", at: 0.6, d: [20, 300], m: [4, 48], name: capital(part("fries")), price: `${item("plain-fries").name} ${rs("plain-fries")}`,
     lines: { d: [[70, 320, 175, 215]], m: [[30, 70, 66, 130]] } },
   { key: "chicken", at: 0.64, d: [420, 90], m: [4, 196], name: chicken,
     lines: { d: [[500, 105, 575, 335]], m: [[60, 205, 130, 280]] } },
-  { key: "drink", at: 0.66, d: [108, 648], m: [48, 500], name: "Add a drink", price: rs("dew"), lines: { d: [], m: [] } },
+  { key: "drink", at: 0.66, d: [108, 648], m: [48, 500], name: "Add a drink", price: rs("pepsi"), lines: { d: [], m: [] } },
 ];
 
 function place(d: number[], m: number[]): CSSProperties {

@@ -61,6 +61,7 @@ SMALL = {
     "add-meal": ("add-meal-400", 140, 7),
     "dew": ("dew-400", 66, 6),
     "extra-bun": ("extra-bun-400", 220, 7),
+    "pepsi": ("pepsi-225", 66, 6),  # beat 2's add-on drink (sold at both branches; Dew is DHA only since 2026-12-07)
 }
 # Beat 2 "open" box: the half-broast cutout with its two buns masked away (canvas px of that cutout), so the buns can fly
 # out as their own layer without appearing twice. The mask follows real object edges (chicken crust, dip cup rim); the

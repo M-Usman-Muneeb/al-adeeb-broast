@@ -6,9 +6,6 @@ import "./menu.css";
 // Beat 3 (docs/scroll-script.md). Rendered on the server as plain sections; menu-motion.tsx adds the pinned category
 // column, hover preview (desktop) and tap-to-expand (touch, reduced motion). Every word and price is from data/menu.json.
 
-/** Their two Foodpanda descriptions disagree or are a copy error (data/menu-conflicts.md), so none is shown. */
-const NO_DESCRIPTION = new Set(["monster-chick", "big-arabian", "crispy-chick"]);
-
 type Item = (typeof menu.items)[number];
 const CATEGORIES = Array.from(new Set(menu.items.map((i) => i.category))).map((name) => ({
   name,
@@ -19,7 +16,7 @@ const rs = (n: number) => `Rs. ${n.toLocaleString("en-US")}`;
 const count = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
 /** "DHA only" when an item is listed on one branch. */
 const only = (item: Item) => (item.branches.length === 1 ? `${brand.branches.find((b) => b.id === item.branches[0])!.name} only` : null);
-const line = (item: Item) => (item.description && !NO_DESCRIPTION.has(item.id) ? item.description : item.includes?.join(", ")) || null;
+const line = (item: Item) => (item.description ? item.description : item.includes?.join(", ")) || null;
 
 function Row({ item }: { item: Item }) {
   const image = item.image;

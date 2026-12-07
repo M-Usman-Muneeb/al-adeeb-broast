@@ -18,7 +18,7 @@ Beat 1 and the header are built (Phase 5); nothing below the hero. Facts only fr
 |---|---|---|---|---|
 | H | Header + Order access | fixed, always | no | Order in two taps from anywhere |
 | 1 | Hero: food breaking out of the word | first screen | no | Make the food unmissable; cursor-reactive from frame one |
-| 2 | The exploded meal | after the hero | desktop pin 220vh, touch sticky | Show what Half Broast Rs. 1,900 is made of, then Order |
+| 2 | The exploded meal | after the hero | desktop pin 220vh, touch sticky | Show what Half Broast is made of (price from `data/menu.json`), then Order |
 | 3 | Menu | after beat 2, about 600vh | pinned on desktop | Real menu, real prices |
 | 4 | Branches | after the menu, about 200vh | no | Where, and order per branch |
 | 5 | Final Order + footer | after branches, to the end | no | Last tap; socials |
@@ -44,7 +44,7 @@ Replaces the v1 letters-only hero, which showed food only as fragments, left the
 3. **BROAST**, Big Shoulders Display 900 shapes in flat `--cream` with a hard `--ink` offset shadow (variant B, chosen 2026-12-07; the letter-window plate is removed).
 4. Whole dishes breaking out of the top edge of the word: Half Broast box (largest, centre), Monster Chick (left), Big Arabian over Arabian Nuggets (right). Stacked so each cut edge hides behind its neighbour. No letter has more than about 13 percent of its box covered.
 5. Small items, 4 on desktop (fries tray, garlic dip, fries-and-Pepsi cup, Dew), Dew only on phones; long side 120 to 220 CSS px, never above native resolution. The garlic dip also hides the burger's straight cut.
-5b. **Price tags**, one per large dish: hard-edged `--ink` label, item name (body face, caps) and list price (Big Shoulders 900) from `data/menu.json`: Half Broast Rs. 1,900, Monster Chick Rs. 1,050, Big Arabian Rs. 900, Arabian Nuggets Rs. 900. Phones show the three dishes they display.
+5b. **Price tags**, one per large dish: hard-edged `--ink` label, item name (body face, caps) and list price (Big Shoulders 900), both read from `data/menu.json` at build time (never typed here: the 2026-12-07 re-check changed them). Phones show the three dishes they display.
 6. **Info strip**, cream with ink text: "Saudi-style spicy injected broast. Karachi." · "Open late" (no hours: unverified) · "Order Hussainabad" and "Order DHA" (desktop; phones use the bottom bar).
 
 - **Fit:** the dishes and word sit on a fixed-ratio scene limited by width and height, so the strip is on the first screen at 1920, 1440, 1280x720, 390 and 360x740.
@@ -65,7 +65,7 @@ Replaces the v1 letters-only hero, which showed food only as fragments, left the
 ### 2. The exploded meal (after the hero; desktop pin of 220vh)
 Brief approved 2026-12-07. Replaces "letters open, three dishes land".
 
-**What it says:** this is what Rs. 1,900 is made of, per `data/menu.json` `half-broast.includes`: 1 leg, 1 thigh, 1 wing, 1 chest, 2 buns, fries, 2 garlic dips.
+**What it says:** this is what the Half Broast price is made of, per `data/menu.json` `half-broast.includes`: 1 leg, 1 thigh, 1 wing, 1 chest, 2 buns, fries, 2 garlic dips.
 
 **Hand-off (hero to beat 2).** The hero's Half Broast box and its tag leave the first screen and travel into the middle of beat 2, arriving as the pin starts. It is the same file in the same place at the same size at the first scroll pixel, so nothing jumps. The sandwich and nuggets (and the burger on phones) fade out in the first sixth of that travel, because the box was covering their straight cuts.
 
@@ -73,7 +73,7 @@ Brief approved 2026-12-07. Replaces "letters open, three dishes land".
 
 | Pin progress | What happens |
 |---|---|
-| 0 to 8 | Hold: the closed box (as in the hero), "Half Broast Rs. 1,900". |
+| 0 to 8 | Hold: the closed box (as in the hero), its name and price tag. |
 | 8 to 62 | The box opens: two buns come out from behind the chicken to the upper right, one garlic dip to the lower right, fries to the upper left, one after another. A drink, an add-on, slides in from the left edge and sits apart in the bottom-left corner. |
 | after each part settles | A thin ink leader line draws to it and its hard-edged label wipes in from a hard edge (desktop) or cuts in (touch). |
 | 56 to 68 | The chicken's label ("1 leg, 1 thigh, 1 wing, 1 chest"). |
@@ -82,18 +82,18 @@ Brief approved 2026-12-07. Replaces "letters open, three dishes land".
 **Labels** (names and prices from `data/menu.json`):
 | Part | Label | Price line |
 |---|---|---|
-| Box | Half Broast | Rs. 1,900 |
+| Box | Half Broast | its price |
 | Chicken | "1 leg, 1 thigh" / "1 wing, 1 chest" (two lines at every size) | none |
-| Buns | 2 buns | Extra Bun Rs. 50 each |
-| Dips | 2 included (one line, to the cup that flew out; no line crosses the box) | Garlic Dip Rs. 130 each |
-| Fries | Fries | Plain Fries Rs. 130 |
-| Drink (add-on, no leader line) | Add a drink | Rs. 150 |
+| Buns | the buns entry of `includes` ("2 buns") | Extra Bun price, "each" |
+| Dips | the count from the dips entry, "2 included" (one line, to the cup that flew out; no line crosses the box) | Garlic Dip price, "each" |
+| Fries | the fries entry, capitalised | Plain Fries price |
+| Drink (add-on, no leader line) | Add a drink | Pepsi price (Pepsi is sold at both branches; Dew became DHA only on 2026-12-07) |
 
 - **Pictures:** the box is the campaign cutout; for the open state its two buns are masked away (no inpainting), and one dip and the bed of fries stay in it. Bun, dip, fries and drink are cutouts of the menu photos, none shown above native size.
 - **Cursor (desktop):** once settled (from 66 percent), the box and parts tilt up to 6 degrees toward the cursor; the box's shadow shifts the other way. Leader lines and labels stay put.
 - **Touch:** no pin. A tall section with a sticky stage, driven by native scroll; same sequence, no tilt. The fixed Order bar is the pair of Order buttons; the stage ends on the copy line above it.
 - **Reduced motion:** no hand-off, no pin, no movement. One screen showing the open layout with all labels, lines, the copy and the buttons.
-- **Assets:** A9 (open box, extra bun, and the hero's dip, fries and Dew files).
+- **Assets:** A9 (open box, extra bun, Pepsi, and the hero's dip and fries files).
 - **Budget:** new images <= 60 KB on top of the hero's; transform and opacity only; no layout shift.
 
 ### 3. Menu (after beat 2, about 600vh)
@@ -155,7 +155,7 @@ Tier B (Three.js signature element) is **not part of this script**. If wanted la
 | A4 | Dish cutouts with hard shadow | Dropped 2026-12-07 with the old beat 2. | none |
 | A5 | Flame bands | Hero only (beat 2 uses one flat band drawn in CSS). | `components/hero/flames.tsx` |
 | A6 | Menu images | Already produced: `public/images/menu/*.{webp,avif}` at 400px (native width when smaller). | done (`scripts/assets/process-menu.py`) |
-| A9 | Layer cutouts | 4 dishes from the campaign creative, the open Half Broast (buns masked), 5 small items from the menu images (fries, dip, meal cup, Dew, extra bun), AVIF + WebP with alpha. Small items have a baked `--ink` shadow; dish shadows are drawn by the page. | `scripts/assets/hero-layers.py`, log `docs/qa/hero-layers.log` |
+| A9 | Layer cutouts | 4 dishes from the campaign creative, the open Half Broast (buns masked), 6 small items from the menu images (fries, dip, meal cup, Dew, extra bun, Pepsi), AVIF + WebP with alpha. Small items have a baked `--ink` shadow; dish shadows are drawn by the page. | `scripts/assets/hero-layers.py`, log `docs/qa/hero-layers.log` |
 | A7 | Wordmark | **Missing.** Needs the real logo or signboard file saved to `public/source/manual/brand/`. Until then a marked empty slot in the header. | owner |
 | A8 | Social/OG image | Later (Phase 8). | not now |
 
