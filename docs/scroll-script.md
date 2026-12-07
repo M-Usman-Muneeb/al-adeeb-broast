@@ -28,30 +28,31 @@ Mobile page length is about 60 percent of desktop because nothing is pinned. Ran
 ## 2. Beats
 
 ### H. Header and Order access (fixed)
-- **On screen:** wordmark slot at left (the real wordmark is not supplied yet: a marked empty slot, not a retyped imitation), anchors "Menu" and "Branches", and an **Order** button at right. On mobile the header button is replaced by a fixed bottom bar with **two direct links**, "Order Hussainabad" and "Order DHA", ink on cream, 56px tall.
+- **On screen:** "Al Adeeb Broast" in plain Instrument Sans 600 at left (the real wordmark is not supplied yet; this is the name in body type, not an imitation of the lettering), anchors "Menu" and "Branches", and an **Order** button at right. On mobile the header button is replaced by a fixed bottom bar with **two direct links**, "Order Hussainabad" and "Order DHA", ink on cream, 56px tall.
 - **Order behaviour (desktop header):** opens a hard-edged two-option panel: "Hussainabad" and "DHA", each linking to its `foodpandaUrl` from `data/brand.json`. No phone or WhatsApp option (both null).
 - **Moves:** nothing at rest. Panel opens with a 240ms clip-path wipe (UI transition, `motion`; not built yet). Header hides on scroll down inside pinned beats 1 and 2, returns on scroll up (not built yet).
 - **Cursor (desktop):** Order button magnetic: pull 0.25 within a 90px radius, `quickTo` 0.5s. Phase 6.
 - **Reduced motion:** panel opens instantly. **Touch:** bar always visible.
 - **Budget:** 0 images; JS shared; no layout shift (bar height reserved on mobile via `padding-bottom` on body).
 
-### 1. Hero v2: food breaking out of the word (first screen; STATIC composition, awaiting approval)
+### 1. Hero v3: food breaking out of the word (first screen; STATIC composition, letter variant A or B awaiting pick)
 Replaces the v1 letters-only hero, which showed food only as fragments, left the top third empty and carried no utility.
 
 **Layers, back to front**
 1. Field: flat `--red` with hard-edged flame bands (SVG): `--flame` tongues behind the dishes, sinking into a `--red-deep` base behind the word. Flat fills, no blur, no gradients.
 2. Small items at back depth.
-3. **BROAST**, Big Shoulders Display 900 letter windows over the food-only plate (A1 / A2), now with a resting hard `--ink` offset shadow.
+3. **BROAST**, Big Shoulders Display 900 with a resting hard `--ink` offset shadow. Two variants, switch `LETTER_VARIANT` in `components/hero/hero.tsx` (or `?letters=A` / `?letters=B` in the browser, no rebuild): **A** letter windows over the food-only plate (A1 / A2; the T's slice is nudged so it shows the sandwich, not the nuggets box), **B** flat `--cream` letters, no plate. Variant B still downloads the plate until one variant is chosen and the other removed.
 4. Whole dishes breaking out of the top edge of the word: Half Broast box (largest, centre), Monster Chick (left), Big Arabian over Arabian Nuggets (right). Stacked so each cut edge hides behind its neighbour. No letter has more than about 13 percent of its box covered.
-5. Small items at middle and front depth (8 in total on desktop: fries tray, nuggets-and-fries tray, garlic dip, bun, fries-and-Pepsi cup, 7Up, Mirinda, Dew), long side 120 to 220 CSS px, never above native resolution. The loose bun also hides the burger's straight cut.
-6. **Info strip**, cream with ink text: "Saudi-style spicy injected broast. Karachi." · "Open late" (no hours: unverified) · a price anchor computed in code from the large dishes that breakpoint actually shows (`data/menu.json`): desktop "These four from Rs. 900", phone "These three from Rs. 900". The menu has a cheaper main (Crispy Chick, Rs. 850), so the label names its scope · "Order Hussainabad" and "Order DHA".
+5. Small items, 4 on desktop (fries tray, garlic dip, fries-and-Pepsi cup, Dew), Dew only on phones; long side 120 to 220 CSS px, never above native resolution. The garlic dip also hides the burger's straight cut.
+5b. **Price tags**, one per large dish: hard-edged `--ink` label, item name (Instrument Sans caps) and list price (Big Shoulders 900) from `data/menu.json`: Half Broast Rs. 1,900, Monster Chick Rs. 1,050, Big Arabian Rs. 900, Arabian Nuggets Rs. 900. Phones show the three dishes they display.
+6. **Info strip**, cream with ink text: "Saudi-style spicy injected broast. Karachi." · "Open late" (no hours: unverified) · "Order Hussainabad" and "Order DHA" (desktop; phones use the bottom bar).
 
 - **Fit:** the dishes and word sit on a fixed-ratio scene limited by width and height, so the strip is on the first screen at 1920, 1440, 1280x720, 390 and 360x740.
-- **Mobile:** stacked BRO / AST; Half Broast, Monster Chick, Arabian Nuggets and 2 bottles only (the rest are not downloaded); strip without buttons, which live in the bottom bar.
+- **Mobile:** stacked BRO / AST; Half Broast, Monster Chick, Arabian Nuggets and the Dew bottle only (the rest are not downloaded); strip without buttons, which live in the bottom bar.
 - **Motion (unchanged from v1, letters only):** intro wipe, plate drift against the cursor and on scroll, per-letter hover lift and capped zoom, tap on touch. **The front layer is static**; its motion and cursor behaviour are to be written here after the composition is approved. Cutouts ignore pointer events so letter hover keeps working.
 - **Reduced motion:** fully static.
 - **Assets:** A1, A2, A3, A9.
-- **Budget:** images <= 200 KB for the beat (measured: 173 KB desktop, 114 KB mobile). JS unchanged. CLS 0 target. LCP element is the Half Broast cutout (preloaded).
+- **Budget:** images <= 200 KB for the beat (measured v3: 151 KB desktop, about 105 KB mobile). JS unchanged. CLS 0 target. LCP element is the Half Broast cutout (preloaded).
 
 ### 2. Letters open, dishes land, Order (150vh to 450vh, pinned 300vh)
 Progress is the pin's 0 to 100 percent. The pinned stage holds the hero word in the middle of a `--red` field.

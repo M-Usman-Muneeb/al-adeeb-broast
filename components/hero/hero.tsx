@@ -8,11 +8,17 @@ import "./hero.css";
 
 // Beat 1, "Through the Letters" (docs/scroll-script.md). BROAST is six windows (SVG-outline clip paths) over one
 // food-only plate (A1 desktop, A2 mobile). Layout comes from masks.generated.ts: one line on desktop, BRO / AST on mobile.
-// v2: the word sits at the bottom of a fixed-ratio "scene"; whole-dish cutouts (pieces.tsx) break out of it; flames behind; info strip below.
+// v3: letter variant A/B (LETTER_VARIANT). v2: the word sits at the bottom of a fixed-ratio "scene"; whole-dish cutouts (pieces.tsx) break out of it; flames behind; info strip below.
 const IMG = "/images/hero";
 const PLATE = { desktop: { w: 1155, h: 656 }, mobile: { w: 800, h: 656 } } as const;
 const LETTERS = MASKS.desktop.letters.map((d, i) => ({ d, m: MASKS.mobile.letters[i] }));
 const unique = Array.from(new Set(LETTERS.map((l) => l.d.ch)));
+/** Letter style. "A": windows onto the food plate. "B": flat cream letters with the ink shadow, no plate.
+ *  Change here to pick one at build time; `?letters=A` or `?letters=B` overrides it in the browser without a rebuild. */
+export const LETTER_VARIANT: "A" | "B" = "A";
+/** Per-letter plate offset (desktop, in word heights): the T would otherwise show the nuggets box and its slogan. */
+const PLATE_NUDGE: Record<number, number> = { 5: 0.34 };
+const VARIANT_SWITCH = `(function(s){var v=new URLSearchParams(location.search).get("letters");if(v==="A"||v==="B")s.dataset.letters=v})(document.currentScript.parentElement)`;
 const MOBILE_Q = "(max-width: 639px)";
 const DESKTOP_Q = "(min-width: 640px)";
 
@@ -37,7 +43,8 @@ export function Hero() {
   } as CSSProperties;
 
   return (
-    <section className="hero" data-hero style={stageVars}>
+    <section className="hero" data-hero data-letters={LETTER_VARIANT} style={stageVars} suppressHydrationWarning>
+      <script dangerouslySetInnerHTML={{ __html: VARIANT_SWITCH }} />
       {/* LCP candidates: the big box cutout and the plate. AVIF first, one plate preload per breakpoint. */}
       <link rel="preload" as="image" href="/images/hero/layers/half-broast.avif" type="image/avif" fetchPriority="high" />
       <link rel="preload" as="image" href={`${IMG}/hero-plate-desktop.avif`} type="image/avif" media={DESKTOP_Q} fetchPriority="high" />
@@ -62,7 +69,7 @@ export function Hero() {
             {LETTERS.map(({ d, m }, i) => {
               const clip = { clipPath: `url(#hm-${d.ch})` };
               const vars = {
-                "--i": i,
+                "--i": i, "--fy-d": PLATE_NUDGE[i] ?? 0,
                 "--dl": d.l, "--dt": d.t, "--dw": d.w, "--dh": d.h,
                 "--ml": m.l, "--mt": m.t, "--mw": m.w, "--mh": m.h,
               } as CSSProperties;

@@ -40,10 +40,27 @@
   width: calc(var(--w0) / var(--sw) * 100%);
 }
 .piece img { display: block; width: 100%; height: auto; }
+.piece[data-desktop="0"] { display: none; }
+
+/* Variant B: flat cream letters, same ink offset shadow, no plate. */
+.hero[data-letters="B"] .hl-win { background: var(--cream); }
+.hero[data-letters="B"] .hl-plate { display: none; }
+
+/* Price tags: hard-edged ink labels pinned to each large dish. Static. */
+.tag {
+  --x: var(--dx0); --y: var(--dy0);
+  position: absolute; z-index: 8; margin: 0; pointer-events: none;
+  left: calc(var(--x) / var(--sw) * 100%); top: calc(var(--y) / var(--sh) * 100%);
+  display: flex; flex-direction: column; padding: 6px 12px 8px;
+  background: var(--ink); color: var(--cream); border: 2px solid var(--cream);
+  box-shadow: 6px 6px 0 var(--ink); line-height: 1; white-space: nowrap;
+}
+.tag-name { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.tag-price { margin-top: 4px; font-family: var(--font-display), system-ui, sans-serif; font-size: 2rem; font-weight: 900; }
 
 /* One letter = one window. --l/--t/--w/--h are fractions of the word box, switched per breakpoint. */
 .hl {
-  --l: var(--dl); --t: var(--dt); --w: var(--dw); --h: var(--dh);
+  --l: var(--dl); --t: var(--dt); --w: var(--dw); --h: var(--dh); --fy: var(--fy-d);
   position: absolute;
   left: calc(var(--l) * 100%); top: calc(var(--t) * 100%);
   width: calc(var(--w) * 100%); height: calc(var(--h) * 100%);
@@ -57,7 +74,7 @@
 .hl-plate {
   position: absolute; left: 0; top: 0;
   width: calc(100% / var(--w)); height: calc(100% / var(--h));
-  transform: translate(calc(var(--l) * -100%), calc(var(--t) * -100%)); /* drift is added by hero-motion via `translate` */
+  transform: translate(calc(var(--l) * -100%), calc(var(--t) * -100% - var(--fy) * 100%)); /* drift is added by hero-motion via `translate` */
 }
 .hl-zoom {
   position: absolute; inset: 0;
@@ -80,9 +97,7 @@
 }
 .hero-line { margin: 0; max-width: 24ch; text-wrap: balance; font-size: 1.25rem; font-weight: 600; line-height: 1.2; }
 .hero-fact { margin: 0; padding-left: 16px; border-left: 4px solid var(--red); font-size: 1.0625rem; font-weight: 600; line-height: 1.25; }
-.hero-price { display: block; font-family: var(--font-display), system-ui, sans-serif; font-size: 2rem; font-weight: 900; line-height: 1; }
 .hero-strip .hero-order { margin-left: auto; } /* two classes: beats .order-links in header.css */
-.hero-fact--mobile { display: none; }
 .hero-order a { background: var(--ink); color: var(--cream); }
 .hero-order a:hover { background: var(--red-deep); }
 .hero-strip :focus-visible { outline-color: var(--ink); }
@@ -97,16 +112,17 @@
   .hero-scene { width: min(100%, calc((100svh - var(--header-h) - var(--bar-h) - var(--strip-h) - 24px) * var(--sw) / var(--sh))); }
   .hero-scene { min-width: min(100%, 260px); }
   .hero-stage { padding: 4px var(--edge) 16px; }
-  .hl { --l: var(--ml); --t: var(--mt); --w: var(--mw); --h: var(--mh); }
+  .hl { --l: var(--ml); --t: var(--mt); --w: var(--mw); --h: var(--mh); --fy: 0; }
   .hl[data-row="2"] { --px: 0.3; } /* AST looks at the broast box, BRO at the burger */
   .piece { --x: var(--mx0); --y: var(--my0); --w0: var(--mw0); }
-  .piece[data-mobile="0"] { display: none; }
+  .piece[data-mobile="0"], .tag[data-mobile="0"] { display: none; }
+  .piece[data-desktop="0"] { display: block; }
+  .tag { --x: var(--mx0); --y: var(--my0); padding: 3px 6px 4px; border-width: 1px; box-shadow: 3px 3px 0 var(--ink); }
+  .tag-name { font-size: 0.75rem; letter-spacing: 0.04em; }
+  .tag-price { margin-top: 2px; font-size: 1.125rem; }
   .hero-strip { gap: 6px 12px; padding-block: 10px; align-content: center; }
   .hero-fact { padding-left: 8px; font-size: 0.9375rem; }
   .hero-line { flex-basis: 100%; max-width: none; font-size: 1.0625rem; }
-  .hero-price { display: inline; font-size: 1.375rem; }
-  .hero-fact--desktop { display: none; }
-  .hero-fact--mobile { display: block; }
   .hero-strip .hero-order { display: none; } /* the fixed bottom bar carries both links on phones */
 }
 

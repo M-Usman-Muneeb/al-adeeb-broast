@@ -55,10 +55,10 @@ TRACE_ONLY = {"arabian-nuggets"}
 
 # id: (menu image, max CSS width, CSS shadow offset). Display sizes are capped to the trimmed (native) size below.
 SMALL = {
-    "plain-fries": ("plain-fries-400", 220, 7), "nugget-box": ("arabian-nuggets-400", 210, 7),
+    "plain-fries": ("plain-fries-400", 220, 7),
     "garlic-dip": ("garlic-dip-400", 130, 6),
-    "add-meal": ("add-meal-400", 140, 7), "bun": ("extra-bun-400", 150, 6),
-    "7up": ("7up-400", 62, 6), "mirinda": ("mirinda-400", 56, 6), "dew": ("dew-400", 66, 6),
+    "add-meal": ("add-meal-400", 140, 7),
+    "dew": ("dew-400", 66, 6),
 }
 
 sess = new_session("u2net")

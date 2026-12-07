@@ -39,7 +39,7 @@ Proposed pairing, replacing the earlier weight range:
 - **Swap test result (Phase 5, 2026-12-07; `docs/qa/hero/swap-test-1440.png`, `swap-test-390.png`):** **neither Big Shoulders Display 900 nor Anton matches the real lettering.** The real letters have rounded, pill-shaped counters and an interlocked BROAST that neither face has; Anton is heavier with very tight counters. Big Shoulders is kept because it gives tall letter windows for the hero plate, not because it matches. **The real wordmark file is still needed.**
 - Packaging text on the creative ("READY FOR THE FLAVOR HIT?") uses a different, stylised italic-leaning condensed face. It is not part of the system and is not reproduced.
 
-**Wordmark:** the real Al Adeeb logo/signboard lettering is used as supplied, never retyped (PRODUCT.md, Brand Commitments). Phase 3 sources it. Until then, a clearly marked slot, not an imitation.
+**Wordmark:** the real Al Adeeb logo/signboard lettering is used as supplied, never retyped (PRODUCT.md, Brand Commitments). Phase 3 sources it. Until then, the name set plainly in Instrument Sans 600 in the header (decided 2026-12-07, hero v3), never an imitation of the lettering.
 
 **Roman-Urdu seasoning:** set in the same faces (Latin script). Never faux-Urdu fonts or pseudo-Arabic styling.
 

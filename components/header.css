@@ -6,11 +6,9 @@
   padding-inline: var(--edge);
   background: var(--red-deep); color: var(--cream); /* cream on red-deep 6.01:1 for small text (DESIGN.md) */
 }
-.wordmark-slot {
-  display: inline-flex; align-items: center; justify-content: center;
-  height: 40px; min-width: 132px; padding-inline: 12px;
-  border: 2px dashed var(--cream); text-decoration: none;
-  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+.site-name {
+  display: inline-flex; align-items: center; min-height: 48px;
+  font-size: 1.25rem; font-weight: 600; line-height: 1; text-decoration: none; white-space: nowrap;
 }
 .site-nav { display: flex; gap: 8px; margin-left: auto; }
 .site-nav a {
@@ -56,7 +54,7 @@
 .order-bar { display: none; }
 @media (max-width: 639px) {
   .site-header { gap: 12px; }
-  .wordmark-slot { min-width: 0; flex: 1; }
+  .site-name { flex: 1; font-size: 1.0625rem; }
   .site-nav { margin-left: 0; }
   .site-nav a { padding-inline: 8px; }
   .order--header { display: none; }
