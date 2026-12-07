@@ -80,8 +80,8 @@ Dials: MOTION high, but every motion earns its place. Stack: Lenis (smooth scrol
 **What moves (and why)**
 - Hero: scroll scrubs the broast (layered cutout parallax or frame sequence per `docs/DECISIONS.md`), so scrolling feels like heating/assembling it. Job: make the food the event.
 - Section reveals: headlines and food enter once, from a hard edge (clip/translate), on first view. Job: guide the eye to the next thing.
-- Cursor (desktop, `(hover: hover) and (pointer: fine)` only): hero tilt/parallax, magnetic pull on the Order CTA, menu-row hover swaps the preview image. Job: make the page feel physical and responsive.
-- Menu: pinned scroll through categories with the active item preview changing. Job: show the real menu without a wall of cards.
+- Cursor (desktop, `(hover: hover) and (pointer: fine)` only): hero tilt/parallax, magnetic pull on the Order CTA, menu cutouts tilt toward the cursor (max 6 degrees). Job: make the page feel physical and responsive.
+- Menu (v2, 2026-12-07): sticky category bar; each category a lead at native size plus a staggered rest; Add snaps (150ms) into a stepper and a copy of the cutout flies to the cart (400ms, transform only). Cart drawer slides from the right (sheet from the bottom on phones, 280ms). Job: show all 23 items at once and make adding one feel physical. Detail in `docs/scroll-script.md`, beat 3.
 - Hero: three cursor depths (small items most, dishes less, the word least and the other way), dish tilt with a shadow that shifts away, and cursor-spawned heat specks on a 2D canvas (`docs/DECISIONS.md`). Detail in `docs/scroll-script.md`, beat 1.
 - Beat 2: the Half Broast box lifts out of the hero and, pinned (sticky on touch), comes apart into its listed parts with ink leader lines and hard-edged labels. Job: show what the price buys. Detail in `docs/scroll-script.md`.
 - Optional single Three.js element, only if approved in `docs/DECISIONS.md`.

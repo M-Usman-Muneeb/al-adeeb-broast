@@ -22,8 +22,9 @@ Single agent: Claude Code (ticks phases). Work one phase at a time; stop at each
 - [x] 3 Asset processing (tier D cutouts are 400px-source and soft; real wordmark still missing)
 - [x] 4 Art direction + scroll script
 - [x] 5 Hero spike (desktop Chromium measurements only; plate upscaled, wordmark still missing)
-- [ ] 6 Cursor + interaction layer (menu hover preview and magnetic Order buttons in beats 4 and 5 built with Phase 7; custom cursor not built)
+- [ ] 6 Cursor + interaction layer (menu cutout tilt and magnetic Order buttons in beats 4 and 5 built; the old menu hover preview was removed in 7b; custom cursor not built)
 - [x] 7 Remaining sections (facts from data files; "Food street, opposite Karachi Haleem" and "Open late" come from PRODUCT.md, as the scroll script says)
+- [x] 7b Menu v2 + cart, client only (prompt 08; checkout, backend and kitchen dashboard are prompt 09)
 - [ ] 8 Slop gate, perf, a11y, SEO
 - [ ] 9 Deploy
 

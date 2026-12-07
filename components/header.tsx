@@ -1,6 +1,4 @@
-import { OrderMenu } from "./order-menu";
-import { OrderLinks } from "./order-links";
-import brand from "@/data/brand.json";
+import { CartBar, CartButton } from "./cart/cart-buttons";
 
 export function Header() {
   return (
@@ -13,12 +11,13 @@ export function Header() {
           <a href="#menu">Menu</a>
           <a href="#branches">Branches</a>
         </nav>
-        {/* only these fields: the rest of brand.json (open facts, hidden ratings) must not reach the browser */}
-        <OrderMenu branches={brand.branches.map(({ id, name, foodpandaUrl }) => ({ id, name, foodpandaUrl }))} />
+        {/* Order goes to the menu; Foodpanda links live in Branches and the checkout panel. */}
+        <div className="order order--header">
+          <a href="#menu" className="order-btn">Order</a>
+          <CartButton />
+        </div>
       </header>
-      <div className="order-bar">
-        <OrderLinks className="bar-links" />
-      </div>
+      <CartBar />
     </>
   );
 }

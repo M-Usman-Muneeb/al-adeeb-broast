@@ -1,4 +1,4 @@
-/* Header, Order button and panel. Hard edges, no animation yet (Phase 6 adds the magnet). */
+/* Header, Order link and cart button. Hard edges. */
 .site-header {
   position: fixed; inset: 0 0 auto 0; z-index: 30;
   height: var(--header-h);
@@ -17,32 +17,14 @@
 }
 .site-nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 
-.order { position: relative; }
+.order { display: flex; gap: 8px; }
 .order-btn {
-  min-height: 48px; padding-inline: 24px; cursor: pointer;
+  display: inline-flex; align-items: center; min-height: 48px; padding-inline: 24px; text-decoration: none;
   font: 600 1.0625rem/1 var(--font-body), system-ui, sans-serif;
   border: 2px solid var(--ink); border-radius: 0;
   background: var(--cream); color: var(--ink);
 }
 .order-btn:hover { background: var(--ink); color: var(--cream); }
-.order-btn[aria-expanded="true"] { background: var(--ink); color: var(--cream); border-color: var(--cream); }
-.order-panel {
-  position: absolute; right: 0; z-index: 40; min-width: 240px;
-  background: var(--ink); color: var(--cream); border: 2px solid var(--cream);
-}
-.order--header .order-panel { top: calc(100% + 8px); }
-.order-panel-title {
-  margin: 0; padding: 12px 16px; border-bottom: 2px solid var(--cream-dim);
-  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cream-dim);
-}
-.order-panel ul { list-style: none; margin: 0; padding: 0; }
-.order-panel li + li { border-top: 2px solid var(--cream-dim); }
-.order-panel a {
-  display: flex; align-items: center; min-height: 56px; padding-inline: 16px;
-  font-size: 1.25rem; font-weight: 600; text-decoration: none;
-}
-.order-panel a:hover { background: var(--red); color: var(--cream); }
-
 /* Direct branch links: hero strip (desktop) and bottom bar (phones). */
 .order-links { display: flex; gap: 8px; list-style: none; margin: 0; padding: 0; }
 .order-links a {
@@ -63,7 +45,7 @@
     background: var(--ink); border-top: 2px solid var(--ink);
   }
   .order-bar { transition: translate 240ms var(--ease-snap), visibility 240ms; }
-  .order-bar[data-away] { translate: 0 100%; visibility: hidden; } /* beat 5 and the footer carry their own links */
+  .order-bar[data-away]:not([data-cart]) { translate: 0 100%; visibility: hidden; } /* beat 5 and the footer carry their own buttons; a filled cart stays */
   .bar-links { height: 100%; gap: 2px; }
   .bar-links li { flex: 1; }
   .bar-links a { height: 100%; min-height: 0; padding-inline: 8px; background: var(--cream); color: var(--ink); }

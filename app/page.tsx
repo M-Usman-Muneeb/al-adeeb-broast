@@ -6,6 +6,8 @@ import { Branches } from "@/components/branches/branches";
 import { Final, Footer } from "@/components/final/final";
 import { Reveals } from "@/components/motion/reveals";
 import { Magnet } from "@/components/motion/magnet";
+import { CartRoot } from "@/components/cart/cart-root";
+import brand from "@/data/brand.json";
 import "@/components/header.css";
 
 export default function Home() {
@@ -22,6 +24,8 @@ export default function Home() {
       <Footer />
       <Reveals />
       <Magnet />
+      {/* only these fields: the rest of brand.json (open facts, hidden ratings) must not reach the browser */}
+      <CartRoot branches={brand.branches.map(({ id, name, foodpandaUrl }) => ({ id, name, foodpandaUrl }))} />
     </>
   );
 }

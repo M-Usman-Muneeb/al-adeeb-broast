@@ -1,35 +1,39 @@
 {
  "environment": "headless desktop Chromium on a Mac, unthrottled. Not an Android phone.",
- "1440-pinned-column-with-hover-preview": {
-  "seconds": 15.3,
-  "scrollPx": 4637,
-  "frames": 911,
-  "avgFps": 59.7,
+ "1440-desktop-cursor-tilt": {
+  "seconds": 21.4,
+  "scrollPx": 7176,
+  "frames": 1276,
+  "avgFps": 59.8,
   "p50ms": 16.7,
-  "p95ms": 16.7,
-  "maxMs": 116.6,
+  "p95ms": 16.8,
+  "maxMs": 66.6,
   "over20ms": 1,
   "over33ms": 1,
-  "scriptMsPerFrame": 0.36,
+  "scriptMsPerFrame": 0.24,
   "recalcStyleMsPerFrame": 0.12,
   "layoutMsPerFrame": 0.01,
-  "taskMsPerFrame": 1.73,
-  "cls": 0
+  "taskMsPerFrame": 1.56,
+  "cls": 0,
+  "menuPictures": 21,
+  "menuPictureKB": 73.7
  },
- "390-touch-context-sticky-headings": {
-  "seconds": 3.2,
-  "scrollPx": 1882,
-  "frames": 187,
-  "avgFps": 59.3,
+ "390-touch-context": {
+  "seconds": 13.9,
+  "scrollPx": 10903,
+  "frames": 832,
+  "avgFps": 59.9,
   "p50ms": 16.7,
   "p95ms": 16.7,
   "maxMs": 16.8,
   "over20ms": 0,
   "over33ms": 0,
   "scriptMsPerFrame": 0.07,
-  "recalcStyleMsPerFrame": 0.03,
+  "recalcStyleMsPerFrame": 0.05,
   "layoutMsPerFrame": 0,
-  "taskMsPerFrame": 0.47,
-  "cls": 0
+  "taskMsPerFrame": 0.68,
+  "cls": 0,
+  "menuPictures": 21,
+  "menuPictureKB": 89.6
  }
 }

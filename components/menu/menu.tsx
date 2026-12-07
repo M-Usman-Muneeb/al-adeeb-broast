@@ -1,44 +1,64 @@
-import menu from "@/data/menu.json";
-import brand from "@/data/brand.json";
+import type { CSSProperties } from "react";
+import { CATEGORIES, BRANCH_NAME, detail, formatRs, type BranchId, type MenuItem } from "@/lib/menu";
+import { AddButton } from "../cart/add-button";
+import { CUTOUTS, FRAMED } from "./cutouts.generated";
 import { MenuMotion } from "./menu-motion";
 import "./menu.css";
 
-// Beat 3 (docs/scroll-script.md). Rendered on the server as plain sections; menu-motion.tsx adds the pinned category
-// column, hover preview (desktop) and tap-to-expand (touch, reduced motion). Every word and price is from data/menu.json.
+// Beat 3, menu v2 (docs/scroll-script.md). All 23 items visible at once: picture, name, price, Add. Every word and price
+// is data/menu.json (through lib/menu.ts). Cutouts: scripts/assets/menu-cutouts.py; never shown above native size.
+const DIR = "/images/cutouts/menu";
+/** Largest box a picture may fill, CSS px: [width, height]. Bottles are tall, so height caps them too. */
+const BOX = { lead: [400, 420], rest: [300, 260], phone: [400, 360] } as const;
 
-type Item = (typeof menu.items)[number];
-const CATEGORIES = Array.from(new Set(menu.items.map((i) => i.category))).map((name) => ({
-  name,
-  id: `menu-${name.toLowerCase()}`,
-  items: menu.items.filter((i) => i.category === name),
-}));
-const rs = (n: number) => `Rs. ${n.toLocaleString("en-US")}`;
-const count = (n: number) => `${n} ${n === 1 ? "item" : "items"}`;
-/** "DHA only" when an item is listed on one branch. */
-const only = (item: Item) => (item.branches.length === 1 ? `${brand.branches.find((b) => b.id === item.branches[0])!.name} only` : null);
-const line = (item: Item) => (item.description ? item.description : item.includes?.join(", ")) || null;
+function fit(id: string, [bw, bh]: readonly [number, number]) {
+  const { w, h, css } = CUTOUTS[id];
+  return Math.min(css, bw, Math.floor((bh * w) / h)); // width at which the height reaches the box
+}
 
-function Row({ item }: { item: Item }) {
-  const image = item.image;
-  const body = (
-    <>
-      <span className="menu-name">
-        {item.name}
-        {only(item) && <span className="menu-tag">{only(item)}</span>}
-      </span>
-      {line(item) && <span className="menu-line">{line(item)}</span>}
-      <span className="menu-price">{rs(item.priceRs)}</span>
-    </>
-  );
-  if (!image) return <div className="menu-row">{body}</div>; // no photo of this item exists: nothing to show
+function Picture({ item, lead }: { item: MenuItem; lead: boolean }) {
+  if (FRAMED.includes(item.id) && item.image) {
+    // did not cut cleanly: the plain photo, hard ink frame
+    return (
+      <div className="pic pic--framed">
+        <img src={item.image} alt="" width={400} height={400} loading="lazy" decoding="async" />
+      </div>
+    );
+  }
+  if (!CUTOUTS[item.id]) return null; // no photo exists: Dish sets the name itself as the tile
+  const { w, h } = CUTOUTS[item.id];
+  const vars = { "--wd": `${fit(item.id, lead ? BOX.lead : BOX.rest)}px`, "--wm": `${fit(item.id, BOX.phone)}px` } as CSSProperties;
   return (
-    <>
-      {/* data-w is the file's own width: a preview is never shown larger than that */}
-      <button type="button" className="menu-row" data-image={image.replace(/\.webp$/, "")} data-w={Number(image.match(/-(\d+)\.webp$/)![1])} data-name={item.name}>
-        {body}
-      </button>
-      <div className="menu-expand"><div /></div>
-    </>
+    <div className="pic" style={vars}>
+      <picture className="pic-tilt">
+        <source type="image/avif" srcSet={`${DIR}/${item.id}.avif`} />
+        <img src={`${DIR}/${item.id}.webp`} alt="" width={w} height={h} loading="lazy" decoding="async" draggable={false} data-fly={item.id} />
+      </picture>
+    </div>
+  );
+}
+
+function Dish({ item, lead }: { item: MenuItem; lead: boolean }) {
+  const only = item.branches.length === 1 ? `${BRANCH_NAME[item.branches[0] as BranchId]} only` : null;
+  const line = detail(item);
+  return (
+    <article className={`dish ${lead ? "dish--lead" : ""}`} aria-labelledby={`dish-${item.id}`}>
+      {CUTOUTS[item.id] || FRAMED.includes(item.id) ? (
+        <Picture item={item} lead={lead} />
+      ) : (
+        // type-only tile: no photo of this item exists, so its name stands in the picture's place; no stand-in image
+        <div className="pic pic--type"><h4 id={`dish-${item.id}`} className="dish-name">{item.name}</h4></div>
+      )}
+      <div className="dish-text">
+        {(CUTOUTS[item.id] || FRAMED.includes(item.id)) && <h4 id={`dish-${item.id}`} className="dish-name">{item.name}</h4>}
+        {only && <p className="dish-tag">{only}</p>}
+        {line && <p className="dish-line">{line}</p>}
+        <div className="dish-buy">
+          <p className="dish-price">{formatRs(item.priceRs)}</p>
+          <AddButton id={item.id} size={lead ? "l" : "m"} />
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -46,36 +66,31 @@ export function Menu() {
   return (
     <section id="menu" className="menu" aria-labelledby="menu-title" data-menu>
       <h2 id="menu-title" className="menu-title">Menu</h2>
-      <div className="menu-grid">
-        {/* Desktop only: the category name in the pinned column. The real headings are in the list. */}
-        <div className="menu-pin" aria-hidden>
-          {CATEGORIES.map(({ id, name, items }) => (
-            <p key={id} className="menu-pin-name" data-for={id}>
-              <span>{name}</span>
-              <small>{count(items.length)}</small>
-            </p>
+      <nav className="menu-bar" aria-label="Menu categories">
+        <ul>
+          {CATEGORIES.map(({ id, name, count }) => (
+            <li key={id}>
+              <a href={`#${id}`} data-cat={id}>
+                {name} <span className="menu-bar-n" aria-label={`, ${count} ${count === 1 ? "item" : "items"}`}>{count}</span>
+              </a>
+            </li>
           ))}
-        </div>
-        <div className="menu-list">
-          {CATEGORIES.map(({ id, name, items }, n) => (
-            <section key={id} id={id} className="menu-cat" aria-labelledby={`${id}-h`} data-next={CATEGORIES[n + 1]?.id}>
-              <h3 id={`${id}-h`} className="menu-head">
-                <span>{name}</span>
-                <small>{count(items.length)}</small>
-              </h3>
-              <ul data-reveal="rows">
-                {items.map((item, i) => (
-                  <li key={item.id} style={{ "--i": i } as React.CSSProperties}>
-                    <Row item={item} />
-                  </li>
-                ))}
-              </ul>
-              <span className="menu-mark" aria-hidden /> {/* 70% down: fetch the next category's pictures */}
-            </section>
-          ))}
-        </div>
-      </div>
-      <div className="menu-preview" aria-hidden data-impeccable-ignore="hard-offset-shadow" /> {/* filled on first hover */}
+        </ul>
+      </nav>
+      {CATEGORIES.map(({ id, name, lead, rest, count }, n) => (
+        <section key={id} id={id} className="cat" aria-labelledby={`${id}-h`}
+          data-side={n % 2 ? "right" : "left"} data-single={rest.length === 0 ? "" : undefined}>
+          <h3 id={`${id}-h`} className="cat-name">
+            {name} <small>{count} {count === 1 ? "item" : "items"}</small>
+          </h3>
+          <Dish item={lead} lead />
+          {rest.length > 0 && (
+            <ul className="cat-rest">
+              {rest.map((item) => <li key={item.id}><Dish item={item} lead={false} /></li>)}
+            </ul>
+          )}
+        </section>
+      ))}
       <MenuMotion />
     </section>
   );
