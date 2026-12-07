@@ -32,7 +32,7 @@ export function MenuMotion() {
     root.querySelectorAll(".cat").forEach((el) => line.observe(el));
     // above the first category nothing is current
     const top = new IntersectionObserver(([e]) => { if (e.isIntersecting && e.boundingClientRect.top > 0) show(null); }, { rootMargin: "-30% 0px -69% 0px" });
-    top.observe(root.querySelector(".menu-title")!);
+    top.observe(root.querySelector(".menu-bar")!);
     off.push(() => { line.disconnect(); top.disconnect(); });
 
     // ---- tilt toward the cursor (fine pointer, motion allowed); one listener, written once per frame ----
@@ -48,7 +48,7 @@ export function MenuMotion() {
       };
       const rest = (el: HTMLElement | null) => { if (el) el.style.transform = ""; };
       const move = (e: PointerEvent) => {
-        const pic = (e.target as Element).closest?.<HTMLElement>(".pic")?.querySelector<HTMLElement>(".pic-tilt") ?? null;
+        const pic = (e.target as Element).closest?.<HTMLElement>(".stage-pic")?.querySelector<HTMLElement>(".stage-tilt") ?? null;
         if (pic !== current) { rest(current); current = pic; }
         x = e.clientX; y = e.clientY;
         if (current && !frame) frame = requestAnimationFrame(write);

@@ -28,3 +28,23 @@ export const formatRs = (n: number) => `Rs. ${n.toLocaleString("en-US")}`;
 export const soldAt = (item: MenuItem, branch: BranchId) => (item.branches as string[]).includes(branch);
 /** The one line under a name: the description when there is one, else what the item includes. */
 export const detail = (item: MenuItem) => item.description || (item.includes.length ? item.includes.join(", ") : null);
+
+/** What an `includes` entry is, for the piece icons. Order is the order icons are drawn in. */
+export type PieceKind = "leg" | "thigh" | "wing" | "chest" | "bun" | "fries" | "dip";
+const KINDS: [PieceKind, RegExp][] = [
+  ["leg", /\blegs?\b/], ["thigh", /\bthighs?\b/], ["wing", /\bwings?\b/], ["chest", /\bchests?\b/],
+  ["bun", /\bbuns?\b/], ["fries", /\bfries\b/], ["dip", /\b(dips?|sauces?)\b/],
+];
+const CHICKEN: PieceKind[] = ["leg", "thigh", "wing", "chest"];
+
+/** "2 legs", "fries", "4 garlic sauces" -> { kind, n, label }. Entries without a number count as one serving. */
+export function pieces(item: MenuItem) {
+  return item.includes.flatMap((label) => {
+    const kind = KINDS.find(([, re]) => re.test(label))?.[0];
+    if (!kind) return [];
+    const n = Number(label.match(/^(\d+)\s/)?.[1] ?? 1);
+    return [{ kind, n, label }];
+  });
+}
+/** Chicken pieces only (legs, thighs, wings, chests): 2 for a Quarter, 4 for a Half, 8 for a Full. */
+export const chickenCount = (item: MenuItem) => pieces(item).filter((p) => CHICKEN.includes(p.kind)).reduce((s, p) => s + p.n, 0);

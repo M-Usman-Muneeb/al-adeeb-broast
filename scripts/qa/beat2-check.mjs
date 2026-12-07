@@ -80,8 +80,9 @@ for (const [name, opts] of [["desktop", D], ["touch", M]]) {
     await p.waitForTimeout(400);
     const deg = (await state(p)).tilted.map((v) => Math.hypot(...[...v.matchAll(/rotate[XY]\((-?[\d.]+)deg/g)].map((m) => +m[1])));
     check("desktop: settled box and parts tilt toward the cursor, within 6 degrees", deg.length === 6 && Math.max(...deg) <= 6.01, deg.map((d) => d.toFixed(1)).join(" "));
-    const href = await p.$$eval(".x-order a", (a) => a.map((e) => e.href.split("/").pop()));
-    check("desktop: both branch links", href.length === 2 && href[0].includes("hussainabad") && href[1].includes("dha"), href.join(" "));
+    // since prompt 08 both go to the menu and preset their branch
+    const links = await p.$$eval(".x-order a", (a) => a.map((e) => `${e.textContent.trim()} ${e.getAttribute("href")}`));
+    check("desktop: both branch Order links go to the menu", links.length === 2 && links[0] === "Order Hussainabad #menu" && links[1] === "Order DHA #menu", links.join(" | "));
   } else {
     check("touch: sticky stage, no pin spacer, no tilt", !s.spacer && s.tilted.length === 0);
   }
@@ -106,7 +107,9 @@ for (const [name, opts] of [["1440x900", D], ["1280x720", { viewport: { width: 1
     const vis = (e) => getComputedStyle(e).display !== "none" && e.getBoundingClientRect().width > 0;
     const header = document.querySelector(".site-header").getBoundingClientRect().bottom;
     const bar = document.querySelector(".order-bar");
-    const fold = innerHeight - (getComputedStyle(bar).display !== "none" ? bar.getBoundingClientRect().height : 0);
+    // the bottom bar / tray covers the screen only where it is actually shown (the desktop tray waits off-screen)
+    const shown = getComputedStyle(bar).display !== "none" && getComputedStyle(bar).visibility !== "hidden";
+    const fold = shown ? Math.min(innerHeight, bar.getBoundingClientRect().top) : innerHeight;
     const all = [...document.querySelectorAll(".x-title, .x-label, .x-item, .x-pick, .x-order")].filter(vis);
     const off = all.filter((e) => { const r = e.getBoundingClientRect(); return r.left < -0.5 || r.right > innerWidth + 0.5 || r.top < header - 0.5 || r.bottom > fold + 0.5; }).map((e) => e.className + " " + (e.dataset.key || ""));
     const text = [...document.querySelectorAll(".x-title, .x-label, .x-pick, .x-order")].filter(vis);

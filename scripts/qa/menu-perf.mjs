@@ -1,10 +1,11 @@
-// Frame timing through the menu v2 (sticky category bar, cursor sweeping the cutouts so they tilt, sticky leads on
-// desktop; sticky bar in the touch context). Also counts the menu picture bytes fetched over the whole read. Headless DESKTOP Chromium on this Mac, unthrottled:
+// Frame timing through the menu v3 stages (sticky category bar, the cursor sweeping the cutouts so they tilt, and an item
+// switch on the stage in view every 8 steps, so the 200 ms switch transition is inside the sample; fixed tray). Also counts the menu picture bytes fetched over the whole read. Headless DESKTOP Chromium on this Mac, unthrottled:
 // the "390 touch" row is that same engine at phone size, not a phone.
 // Run: PLAYWRIGHT_BROWSERS_PATH=0 node scripts/qa/menu-perf.mjs  (writes docs/qa/menu-perf.json)
 import { chromium } from "playwright";
 import { writeFileSync } from "node:fs";
 const BASE = process.env.BASE || "http://localhost:3100";
+const SWITCH = process.env.SWITCH !== "0"; // SWITCH=0: scroll only. Switches use real clicks/taps, so shifts right after them count as user input, as in real use
 const out = { environment: "headless desktop Chromium on a Mac, unthrottled. Not an Android phone." };
 const b = await chromium.launch();
 for (const [name, opts] of [["1440-desktop-cursor-tilt", { viewport: { width: 1440, height: 900 } }], ["390-touch-context", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }]]) {
@@ -29,6 +30,19 @@ for (const [name, opts] of [["1440-desktop-cursor-tilt", { viewport: { width: 14
     for (let k = 0; k < steps; k++) {
       await p.mouse.wheel(0, 90 * dir);
       if (!opts.hasTouch) await p.mouse.move(720 + ((k * 70) % 480), 200 + ((k * 130) % 600), { steps: 3 });
+      if (SWITCH && k % 8 === 4) { // switch the item of the stage under the middle of the screen, with a real click/tap
+        const has = await p.evaluate(() => {
+          document.querySelector("[data-perf-next]")?.removeAttribute("data-perf-next");
+          const cat = document.elementFromPoint(innerWidth / 2, innerHeight / 2)?.closest(".cat");
+          const tabs = cat ? Array.from(cat.querySelectorAll("[role=tab]")) : [];
+          const at = tabs.findIndex((t) => t.getAttribute("aria-selected") === "true");
+          const next = tabs[(at + 1) % (tabs.length || 1)];
+          const r = next?.getBoundingClientRect();
+          if (!next || r.bottom < 0 || r.top > innerHeight || r.right < 0 || r.left > innerWidth) return false;
+          next.setAttribute("data-perf-next", ""); return true;
+        });
+        if (has) await (opts.hasTouch ? p.tap("[data-perf-next]", { force: true, timeout: 1000 }) : p.click("[data-perf-next]", { force: true, timeout: 1000 })).catch(() => {});
+      }
       await p.waitForTimeout(40);
     }
     await p.waitForTimeout(500);

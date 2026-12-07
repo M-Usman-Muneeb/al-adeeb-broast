@@ -1,4 +1,4 @@
-import { CartBar, CartButton } from "./cart/cart-buttons";
+import { Tray } from "./cart/tray";
 
 export function Header() {
   return (
@@ -11,13 +11,12 @@ export function Header() {
           <a href="#menu">Menu</a>
           <a href="#branches">Branches</a>
         </nav>
-        {/* Order goes to the menu; Foodpanda links live in Branches and the checkout panel. */}
+        {/* Order goes to the menu; the tray along the bottom is the cart. Foodpanda links live in Branches and checkout. */}
         <div className="order order--header">
           <a href="#menu" className="order-btn">Order</a>
-          <CartButton />
         </div>
       </header>
-      <CartBar />
+      <Tray />
     </>
   );
 }

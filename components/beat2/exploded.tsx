@@ -15,14 +15,14 @@ type XYW = [number, number, number];
 
 const BOX: { d: XYW; m: XYW } = { d: [380, 215, 560], m: [48, 215, 270] };
 
-/** `from`: where the part starts, as a fraction of the box, plus its scale there; null slides in from the left edge.
+/** `from`: where the part starts, as a fraction of the box, plus its scale there; null rises into its own spot.
  *  `move`: pin-progress window of the flight. */
 const PARTS: { key: string; id: keyof typeof LAYERS; d: XYW; m: XYW; from: [number, number, number] | null; move: XY }[] = [
   { key: "bun-a", id: "extra-bun", d: [850, 70, 200], m: [150, 56, 104], from: [0.66, 0.25, 0.75], move: [0.08, 0.38] },
   { key: "bun-b", id: "extra-bun", d: [1010, 140, 200], m: [248, 100, 104], from: [0.79, 0.22, 0.75], move: [0.12, 0.42] },
   { key: "dip", id: "garlic-dip", d: [1040, 420, 130], m: [262, 406, 84], from: [0.62, 0.55, 0.8], move: [0.2, 0.48] },
   { key: "fries", id: "plain-fries", d: [110, 130, 227], m: [4, 96, 140], from: [0.4, 0.55, 0.8], move: [0.28, 0.56] },
-  // The drink is an add-on, not part of the meal: it comes from off stage and sits alone in the bottom-left corner.
+  // The drink is an add-on, not part of the meal: it rises in on its own and sits alone in the bottom-left corner.
   // Pepsi: sold at both branches (Dew is DHA only since the 2026-12-07 re-check). 54 px is the file's native width.
   { key: "drink", id: "pepsi", d: [16, 520, 54], m: [6, 438, 34], from: null, move: [0.36, 0.62] },
 ];

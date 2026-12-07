@@ -25,6 +25,7 @@ Single agent: Claude Code (ticks phases). Work one phase at a time; stop at each
 - [ ] 6 Cursor + interaction layer (menu cutout tilt and magnetic Order buttons in beats 4 and 5 built; the old menu hover preview was removed in 7b; custom cursor not built)
 - [x] 7 Remaining sections (facts from data files; "Food street, opposite Karachi Haleem" and "Open late" come from PRODUCT.md, as the scroll script says)
 - [x] 7b Menu v2 + cart, client only (prompt 08; checkout, backend and kitchen dashboard are prompt 09)
+- [x] 7c Menu v3 "Build your tray": stages on the red field, tray as the cart, Broast piece glyphs, beat 2 drink and link landing fixes (2026-12-08)
 - [ ] 8 Slop gate, perf, a11y, SEO
 - [ ] 9 Deploy
 

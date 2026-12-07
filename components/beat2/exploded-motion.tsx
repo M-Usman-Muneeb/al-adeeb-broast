@@ -44,8 +44,10 @@ export function ExplodedMotion() {
         const [a, b] = el.dataset.move!.split(",").map(Number);
         const edge = el.dataset.from === "edge";
         const [fx, fy, s] = edge ? [0, 0, 1] : el.dataset.from!.split(",").map(Number);
-        const dx = edge ? -(scene.offsetLeft + el.offsetLeft + el.offsetWidth) : box.offsetLeft + fx * box.offsetWidth - (el.offsetLeft + el.offsetWidth / 2);
-        const dy = edge ? 0 : box.offsetTop + fy * box.offsetHeight - (el.offsetTop + el.offsetHeight / 2);
+        // The add-on drink rises into its own spot instead of sliding in from the screen edge, so it is never shown cut
+        // off by that edge (it used to sit half off-screen through part of the pin on phones).
+        const dx = edge ? 0 : box.offsetLeft + fx * box.offsetWidth - (el.offsetLeft + el.offsetWidth / 2);
+        const dy = edge ? el.offsetHeight * 0.25 : box.offsetTop + fy * box.offsetHeight - (el.offsetTop + el.offsetHeight / 2);
         return { el, dx, dy, s, a, b, edge };
       });
       const hs = heroScene.getBoundingClientRect(), st = stage.getBoundingClientRect();

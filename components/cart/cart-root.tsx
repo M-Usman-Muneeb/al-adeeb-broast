@@ -21,7 +21,7 @@ function useDialog(open: boolean, onClosed: () => void) {
     const d = ref.current!;
     if (open && !d.open) {
       opener.current = document.activeElement as HTMLElement | null;
-      host.current = opener.current?.closest(".dish-buy, .line") ?? null;
+      host.current = opener.current?.closest(".stage-buy, .line") ?? null;
       d.showModal();
       getLenis()?.stop();
     } else if (!open && d.open) d.close();
@@ -34,7 +34,7 @@ function useDialog(open: boolean, onClosed: () => void) {
       const back = opener.current;
       opener.current = null;
       if (back?.isConnected) back.focus();
-      else host.current?.querySelector<HTMLButtonElement>("[data-plus], button")?.focus();
+      else (host.current?.querySelector<HTMLButtonElement>("[data-plus]") ?? host.current?.querySelector<HTMLButtonElement>("button"))?.focus();
     };
     d.addEventListener("close", closed);
     return () => d.removeEventListener("close", closed);
@@ -42,29 +42,27 @@ function useDialog(open: boolean, onClosed: () => void) {
   return ref;
 }
 
-/** A small copy of the cutout flies from the menu to the cart: transform only, 400 ms, skipped under reduced motion. */
-function fly(id: string) {
-  if (prefersReducedMotion()) return;
+const SNAP = "cubic-bezier(0.2, 0, 0, 1)";
+
+/** Add drops the item onto the tray: a copy of the stage cutout flies to that item's slot (transform only, 400 ms),
+ *  then the slot lands (a short drop and settle). Reduced motion: nothing moves, the slot simply appears. */
+function drop(id: string) {
+  if (prefersReducedMotion() || document.querySelector("dialog[open]")) return;
+  const slot = document.querySelector<HTMLElement>(`[data-tray-slot="${CSS.escape(id)}"]`);
+  if (!slot || !slot.getClientRects().length) return;
+  const land = () => slot.animate([{ transform: "translateY(-8px) scale(1.15)" }, { transform: "none" }], { duration: 180, easing: SNAP });
   const src = document.querySelector<HTMLImageElement>(`.menu img[data-fly="${CSS.escape(id)}"]`);
-  const target = Array.from(document.querySelectorAll<HTMLElement>("[data-cart-target]")).find((el) => el.getClientRects().length > 0 && el.offsetParent !== null);
-  if (!src || !target || !src.complete) return;
-  const a = src.getBoundingClientRect(), b = target.getBoundingClientRect();
-  if (a.bottom < 0 || a.top > innerHeight) return;
-  const size = Math.min(a.width, a.height, 160);
-  const k = size / Math.max(a.width, a.height);
+  const a = src?.getBoundingClientRect(), b = slot.getBoundingClientRect();
+  if (!src || !a || !src.complete || a.bottom < 0 || a.top > innerHeight || !a.width) { land(); return; }
   const copy = src.cloneNode() as HTMLImageElement;
   copy.removeAttribute("data-fly");
   copy.className = "fly";
   Object.assign(copy.style, { left: `${a.left}px`, top: `${a.top}px`, width: `${a.width}px`, height: `${a.height}px` });
   document.body.append(copy);
   const dx = b.left + b.width / 2 - (a.left + a.width / 2), dy = b.top + b.height / 2 - (a.top + a.height / 2);
-  copy.animate(
-    [
-      { transform: `translate(0, 0) scale(${k})` },
-      { transform: `translate(${dx}px, ${dy}px) scale(${Math.min(k, 40 / Math.max(a.width, a.height))})` },
-    ],
-    { duration: 400, easing: "cubic-bezier(0.64, 0, 0.78, 0)" },
-  ).finished.finally(() => copy.remove());
+  const k = Math.min(1, 48 / Math.max(a.width, a.height));
+  copy.animate([{ transform: "none" }, { transform: `translate(${dx}px, ${dy}px) scale(${k})` }], { duration: 400, easing: "cubic-bezier(0.64, 0, 0.78, 0)" })
+    .finished.finally(() => { copy.remove(); land(); });
 }
 
 function Thumb({ id, name }: { id: string; name: string }) {
@@ -85,8 +83,8 @@ export function CartRoot({ branches }: { branches: Branch[] }) {
   const branch = branches.find((b) => b.id === s.branch);
   const heading = useRef<HTMLHeadingElement>(null);
 
-  // after React has committed: on a phone the first add is what turns the bar into the cart target
-  useEffect(() => cart.onAdded((id) => requestAnimationFrame(() => fly(id))), []);
+  // after React has committed, so the item's tray slot exists
+  useEffect(() => cart.onAdded((id) => requestAnimationFrame(() => drop(id))), []);
   useEffect(() => { if (s.drawer) heading.current?.focus(); }, [s.view, s.drawer]);
 
   return (

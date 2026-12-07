@@ -1,17 +1,11 @@
-/* Beat 3, menu v2: cream field, 2px ink rules, hard edges. Every item shows its picture, name, price and Add at once.
-   Desktop (>= 1024): each category is a 12-column grid, lead 5 columns at native size, the rest a staggered pair of
-   columns; the lead swaps sides category by category. Phones: one column, pictures full width up to native size. */
-.menu { --bar-top: var(--header-h); background: var(--cream); color: var(--ink); padding: 0 var(--edge) 144px; scroll-margin-top: var(--header-h); }
-.menu :focus-visible { outline-color: var(--ink); }
-.menu-title, .cat-name, .dish-name { font-family: var(--font-display), system-ui, sans-serif; font-weight: 900; line-height: 0.9; text-transform: uppercase; }
-.menu-title { margin: 0; padding: 96px 0 32px; font-size: clamp(4.5rem, 13vw, 11rem); }
+/* Beat 3, menu v3 "Build your tray": the hero's world. Red field, one flame band per stage, ink and cream, hard edges.
+   Small text never sits on --red (cream on red is 4.04:1): it lives in ink or red-deep blocks. Display type on red is
+   large only. */
+.menu { position: relative; background: var(--red); color: var(--cream); scroll-margin-top: var(--header-h); }
+.menu :focus-visible { outline-color: var(--cream); }
 
 /* ---- sticky category bar ---- */
-.menu-bar {
-  position: sticky; top: var(--bar-top); z-index: 10;
-  margin-inline: calc(-1 * var(--edge)); padding-inline: var(--edge);
-  background: var(--cream); border-block: 2px solid var(--ink);
-}
+.menu-bar { position: sticky; top: var(--header-h); z-index: 10; background: var(--ink); padding-inline: var(--edge); }
 .menu-bar ul { display: flex; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
 .menu-bar ul::-webkit-scrollbar { display: none; }
 .menu-bar a {
@@ -21,85 +15,109 @@
 }
 .menu-bar li:first-child a { margin-left: -18px; }
 .menu-bar a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
-.menu-bar a[aria-current="true"] { background: var(--ink); color: var(--cream); text-decoration: none; }
-.menu-bar a[aria-current="true"]:focus-visible { outline-color: var(--red-deep); }
-.menu-bar-n { font-variant-numeric: tabular-nums; opacity: 0.75; }
+.menu-bar a[aria-current="true"] { background: var(--cream); color: var(--ink); text-decoration: none; }
+.menu-bar a[aria-current="true"]:focus-visible { outline-color: var(--red); outline-offset: -4px; }
+.menu-bar-n { font-variant-numeric: tabular-nums; opacity: 0.8; }
 
-/* ---- a category ---- */
-.cat { scroll-margin-top: calc(var(--header-h) + 56px); padding: 72px 0 96px; border-bottom: 2px solid var(--ink); }
-.cat-name { display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 40px; font-size: clamp(3.5rem, 9vw, 8.5rem); }
-.cat-name small, .dish-tag {
-  font-family: var(--font-body), system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+/* ---- a category: one stage on the red field, a flat flame band behind the food ---- */
+.cat { position: relative; overflow: hidden; scroll-margin-top: calc(var(--header-h) + 52px); padding: 32px var(--edge) 48px; border-bottom: 2px solid var(--ink); }
+.cat::before { content: ""; position: absolute; inset: 0; background: var(--flame); clip-path: polygon(0 74%, 100% 30%, 100% 52%, 0 96%); pointer-events: none; }
+.cat[data-band="1"]::before { clip-path: polygon(0 30%, 100% 72%, 100% 94%, 0 52%); }
+.stage { position: relative; display: flex; flex-direction: column; gap: 20px; }
+.stage-cat, .stage-title, .stage-type, .rail-name, .stage-price, .rail-price {
+  margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-weight: 900; line-height: 0.9; text-transform: uppercase;
 }
-.cat-rest { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 64px; }
+.stage-price, .rail-price { font-family: var(--font-price), var(--font-display), system-ui, sans-serif; font-weight: 800; text-transform: none; }
+.stage-cat { font-size: 1.75rem; } /* large display text: cream on red passes 3:1 */
+.stage-cat span { margin-left: 6px; color: var(--ink); }
 
-/* ---- an item ---- */
-.dish { display: flex; flex-direction: column; gap: 20px; }
-.pic { display: flex; align-items: flex-end; }
-.pic img { display: block; width: var(--wm); max-width: 100%; height: auto; }
-.pic-tilt { display: block; transition: transform 240ms var(--ease-out); }
-.pic--type {
-  width: min(100%, 300px); height: 220px; padding: 16px; align-items: flex-end;
-  border: 2px solid var(--ink); background: var(--cream);
-}
-.pic--type .dish-name { font-size: 3rem; overflow-wrap: anywhere; }
-.pic--framed img { width: min(100%, 300px); border: 2px solid var(--ink); }
-.dish-text { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
-.dish-name { margin: 0; font-size: 2rem; }
-.dish-tag { margin: 0; padding: 3px 8px; border: 2px solid currentColor; }
-.dish-line { margin: 0; max-width: 40ch; font-size: 1rem; line-height: 1.45; text-wrap: pretty; }
-.dish-buy { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 20px; margin-top: 6px; }
-.dish-price { margin: 0; font-family: var(--font-price), var(--font-display), system-ui, sans-serif; font-weight: 800; font-size: 2rem; line-height: 1; white-space: nowrap; }
-.dish--lead .dish-name { font-size: clamp(3rem, 5.6vw, 5.5rem); }
-.dish--lead .dish-line { font-size: 1.125rem; }
-.dish--lead .dish-price { font-size: clamp(2.5rem, 3.6vw, 3.25rem); color: var(--red); } /* large display text: red on cream passes 3:1 */
-
-/* ---- Add / stepper ---- */
-.add-btn, .step button { font: 600 1.0625rem/1 var(--font-body), system-ui, sans-serif; border-radius: 0; cursor: pointer; }
-.add-btn {
-  min-height: 48px; min-width: 104px; padding-inline: 24px;
-  border: 2px solid var(--ink); background: var(--ink); color: var(--cream);
-  transition: transform 150ms var(--ease-snap), background-color 150ms var(--ease-snap);
-}
-.add-btn:hover { background: var(--red-deep); border-color: var(--red-deep); }
-.add-btn:active, .step button:active { transform: scale(0.94); }
-.add-btn:focus-visible { outline-offset: 3px; }
-.add-btn:disabled { background: transparent; color: var(--ink); border-style: dashed; cursor: not-allowed; transform: none; }
-.step { display: inline-flex; align-items: stretch; border: 2px solid var(--ink); background: var(--cream); animation: snap-in 160ms var(--ease-snap); }
-.step button {
-  width: 48px; min-height: 44px; border: 0; background: var(--cream); color: var(--ink); font-size: 1.5rem;
-  transition: transform 150ms var(--ease-snap), background-color 150ms var(--ease-snap);
-}
-.step button:hover { background: var(--ink); color: var(--cream); }
-.step button:disabled { opacity: 0.4; cursor: not-allowed; }
-.step button:focus-visible { outline-offset: -5px; }
-.step-n { display: grid; place-items: center; min-width: 40px; border-inline: 2px solid var(--ink); font-weight: 600; font-size: 1.125rem; font-variant-numeric: tabular-nums; }
-.add--l .add-btn { min-height: 56px; min-width: 128px; font-size: 1.25rem; }
-.add--l .step button { width: 56px; min-height: 52px; }
-@keyframes snap-in { from { transform: scale(0.92); } }
-
-/* ---- tablet: two columns for the rest ---- */
-@media (min-width: 640px) {
-  .cat-rest { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 32px; }
-  .cat-rest > li:nth-child(even) { margin-top: 72px; } /* staggered, not a grid of equal cards */
+.stage-panel { display: flex; flex-direction: column; gap: 20px; touch-action: pan-y; }
+.stage-pic { --cap: calc(100svh - 160px); display: flex; align-items: center; justify-content: center; height: min(var(--box-h), var(--cap)); user-select: none; }
+/* --box-h (stage.tsx): the category's tallest item at native size, so a switch never moves what is below and nothing is
+   shown below native size unless the screen is too short (--cap) or too narrow (max-width). Never scaled up. */
+.stage-pic img { display: block; width: var(--w); max-width: 100%; height: auto; max-height: 100%; object-fit: contain; }
+.stage-tilt { display: flex; align-items: inherit; justify-content: center; height: 100%; transition: transform 240ms var(--ease-out); } /* gives the img's max-height: 100% a definite height */
+.stage-type { max-width: 7ch; font-size: clamp(4rem, 14vw, 8rem); color: var(--cream); text-shadow: 6px 6px 0 var(--ink); overflow-wrap: anywhere; }
+.stage-title { font-size: clamp(3.25rem, 7.5vw, 7rem); text-wrap: balance; }
+.stage-only { display: inline-block; margin: 12px 0 0; padding: 4px 10px; background: var(--ink); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+.stage-info { align-self: flex-start; max-width: 46ch; padding: 16px 18px; background: var(--ink); color: var(--cream); }
+.stage-info p { margin: 0; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
+.stage-info p + p, .pieces + p { margin-top: 10px; }
+.stage-buy { display: flex; align-items: center; flex-wrap: wrap; gap: 16px 24px; }
+.stage-price { font-size: clamp(3.25rem, 6vw, 5.5rem); line-height: 1; }
+.stage-steps { display: none; }
+@media (max-width: 1023px) {
+  /* phones: the rail sits above the stage, so a tap on it never moves it; then name, price and Add, picture, facts */
+  .stage-cat { order: -3; }
+  .rail { order: -2; }
+  .stage-name { order: -2; }
+  .stage-buy { order: -1; }
 }
 
-/* ---- desktop: full width, lead on one side, rest on the other ---- */
+/* piece glyphs (Broast): cream faces on the ink block, the offset in red */
+.pieces { display: flex; flex-wrap: wrap; gap: 14px 22px; list-style: none; margin: 0; padding: 0; }
+.piece-group { display: flex; flex-direction: column; gap: 6px; }
+.piece-row { display: flex; gap: 3px; }
+.glyph { display: block; width: 26px; height: 26px; }
+.glyph-face { fill: var(--cream); }
+.glyph-ink { fill: var(--red); }
+.piece-label { font-size: 0.875rem; font-weight: 600; line-height: 1.2; }
+
+/* the switch: the incoming picture and name enter from the side the choice came from */
+.stage-pic[data-dir="1"], .stage-name[data-dir="1"] { animation: in-next 200ms var(--ease-snap); }
+.stage-pic[data-dir="-1"], .stage-name[data-dir="-1"] { animation: in-prev 200ms var(--ease-snap); }
+@keyframes in-next { from { transform: translateX(32px); opacity: 0; } }
+@keyframes in-prev { from { transform: translateX(-32px); opacity: 0; } }
+
+/* ---- rail: every item of the category, a tablist ---- */
+.rail { display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--edge)); padding: 4px var(--edge); }
+.rail::-webkit-scrollbar { display: none; }
+.rail-item {
+  flex: 0 0 auto; display: grid; grid-template-columns: 56px auto; grid-template-rows: auto auto; align-items: center; column-gap: 12px;
+  min-height: 72px; padding: 8px 14px 8px 8px; cursor: pointer; text-align: left;
+  border: 2px solid var(--ink); border-radius: 0; background: var(--red-deep); color: var(--cream);
+  transition: background-color 150ms var(--ease-snap), transform 150ms var(--ease-snap);
+}
+.rail-item:hover { background: var(--ink); }
+.rail-item[aria-selected="true"] { background: var(--ink); border-color: var(--cream); }
+.rail-item:active { transform: scale(0.97); }
+.rail-item:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+.rail-pic, .rail-type { grid-row: 1 / span 3; display: grid; place-items: center; width: 56px; height: 56px; }
+.rail-pic img { display: block; max-width: 56px; max-height: 56px; width: auto; height: auto; }
+.rail-type { border: 2px solid var(--cream); font-family: var(--font-display), system-ui, sans-serif; font-weight: 900; font-size: 0.9375rem; text-transform: uppercase; }
+.rail-name { font-size: 1.75rem; white-space: nowrap; } /* 28px: the display face's floor */
+.rail-price { font-size: 1.25rem; line-height: 1.1; } /* on red-deep / ink: cream passes 6:1 and up */
+.rail-pcs { grid-column: 2; justify-self: start; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+
+/* ---- desktop: name, facts and Add on the left, the food in the middle, the rail on the right ---- */
 @media (min-width: 1024px) {
-  .cat { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; align-items: start; padding: 88px 0 120px; }
-  .cat-name { grid-column: 1 / -1; margin-bottom: 56px; }
-  .pic img { width: var(--wd); }
-  .cat-rest .pic { height: 260px; } /* names line up across a row; pictures stand on the same floor */
-  .cat[data-side="left"] .dish--lead { grid-column: 1 / span 5; }
-  .cat[data-side="left"] .cat-rest { grid-column: 7 / -1; }
-  .cat[data-side="right"] .cat-name { justify-content: flex-end; }
-  .cat[data-side="right"] .dish--lead { grid-column: 8 / -1; grid-row: 2; }
-  .cat[data-side="right"] .cat-rest { grid-column: 1 / span 6; grid-row: 2; }
-  .cat[data-single] .dish--lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; align-items: end; }
+  .menu { --tray-h: 76px; } /* the tray covers the bottom 76px here */
+  .cat { min-height: calc(100svh - var(--header-h) - 52px - var(--tray-h, 0px)); display: flex; align-items: center; padding-block: 40px 56px; }
+  .stage { flex: 1; display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 3fr); column-gap: 40px; row-gap: 0; align-items: center; }
+  .stage-cat { grid-column: 1 / -1; margin-bottom: 16px; }
+  .stage-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); grid-template-areas: "name pic" "info pic" "buy pic"; column-gap: 32px; row-gap: 24px; align-content: center; }
+  .stage-name { grid-area: name; }
+  .stage-info { grid-area: info; }
+  .stage-buy { grid-area: buy; }
+  /* food stands on the band; capped by the screen below header, bar, tray and the stage's own padding */
+  .stage-pic { --cap: calc(100svh - var(--header-h) - 52px - var(--tray-h) - 96px); grid-area: pic; align-items: flex-end; align-self: center; }
+  .stage-steps { grid-area: pic; display: flex; justify-content: space-between; align-self: end; pointer-events: none; }
+  .stage-steps button {
+    pointer-events: auto; width: 56px; height: 56px; cursor: pointer; border: 2px solid var(--ink); border-radius: 0;
+    background: var(--ink); color: var(--cream); font: 600 1.5rem/1 var(--font-body), system-ui, sans-serif;
+    transition: transform 150ms var(--ease-snap), background-color 150ms var(--ease-snap);
+  }
+  .stage-steps button:hover { background: var(--red-deep); }
+  .stage-steps button:active { transform: scale(0.94); }
+  .rail { flex-direction: column; overflow: visible; margin: 0; padding: 0; align-self: center; }
+  .rail-item { width: 100%; }
+  .rail-name { white-space: normal; }
+  .stage[data-single] { grid-template-columns: minmax(0, 1fr); }
+  .stage[data-single] .stage-panel { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .step { animation: none; }
-  .pic-tilt, .add-btn, .step button, .menu-bar a { transition: none; }
-  .add-btn:active, .step button:active { transform: none; }
+  .stage-pic[data-dir], .stage-name[data-dir] { animation: none; }
+  .stage-tilt, .rail-item, .menu-bar a, .stage-steps button { transition: none; }
+  .rail-item:active, .stage-steps button:active { transform: none; }
 }

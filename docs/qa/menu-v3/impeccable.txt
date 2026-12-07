@@ -1,0 +1,1 @@
+npx impeccable detect --json http://localhost:3100 (1280x800, 1440x900, 390x844): [] on 2026-12-08, menu v3
