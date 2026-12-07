@@ -1,6 +1,6 @@
 # DESIGN.md — Al Adeeb Broast
 
-Status: **Confirmed by owner 2026-12-06 (Phase 1).** Colour values sampled 2026-12-07 (Phase 3). Nothing here is built yet.
+Status: **Confirmed by owner 2026-12-06 (Phase 1).** Colour values sampled 2026-12-07 (Phase 3). Header and hero built (Phase 5).
 
 Mode: Persuade (marketing + menu). Surface: brand, mobile-first.
 
@@ -27,16 +27,16 @@ No default stack. Neither face is on the detector's overused list. Both loaded t
 **Scale** (fluid, `clamp`): display-xl 4.5–11rem · display-l 3–6.5rem · display-m 2–3.5rem · body-l 1.25rem · body 1.0625rem · label 0.8125rem (caps, +0.08em, Instrument Sans 600).
 Hierarchy by scale and weight contrast (at least 3:1 between display and body size), not by colour.
 
-**Pairing check against the real lettering (2026-12-07, CONFIRMED by owner; Phase 5 swap test still to run).**
+**Pairing check against the real lettering (2026-12-07, CONFIRMED by owner; Phase 5 swap test run, result below).**
 The campaign creative (`public/source/originals/brand/logo.jpeg`) sets "BROAST KA BOSS" in a custom, very heavy, tall condensed grotesque: flat terminals, racetrack-shaped O and S counters, tight spacing; "BROAST" itself is an interlocked ligature (the O and A stack inside the R-S-T frame). I rendered "KA BOSS" in Big Shoulders Display 900, Anton, League Gothic, Bebas Neue, Barlow Condensed 800, Oswald 700 and Saira Extra Condensed 900 beside the real crop and compared them.
 - Closest in structure: Big Shoulders Display (same tall condensed build, flat terminals, racetrack O). It is visibly lighter than the real lettering at weight 900.
 - Closest in weight: Anton, but its proportions are shorter and it is among the most common condensed faces on the web, so it would not stand apart from a template.
 - Too light, too round or too wide: League Gothic, Bebas Neue, Barlow Condensed, Oswald, Saira.
 Proposed pairing, replacing the earlier weight range:
-- **Display: Big Shoulders Display, weight 900 only** (drop 700/800 for headings; 800 allowed for small price labels). Role: everything we set ourselves. It is a cousin of the real lettering, not a copy, so the two read as one family without competing.
+- **Display: Big Shoulders Display, weight 900 only** (drop 700/800 for headings; 800 allowed for small price labels). Role: everything we set ourselves. It does not match the real lettering and is not meant to stand in for it; it is kept for its tall letter windows (swap test below).
 - **Body: Instrument Sans stays.** Plain and sturdy against a heavy condensed face; no reason to change.
 - **The real lettering is the mark, never retyped.** The BROAST interlock is used only as the supplied raster (or a traced vector if the owner supplies one). Our display type never appears at the same scale and colour as the real lettering in one view; where they meet, ours is at least 2x smaller.
-- **Swap test (Phase 5):** render the chosen hero headline in Big Shoulders 900 and in Anton beside the real crop at 1440px and on a 390px phone. Switch to Anton only if 900 reads weak next to the lettering; record the result here.
+- **Swap test result (Phase 5, 2026-12-07; `docs/qa/hero/swap-test-1440.png`, `swap-test-390.png`):** **neither Big Shoulders Display 900 nor Anton matches the real lettering.** The real letters have rounded, pill-shaped counters and an interlocked BROAST that neither face has; Anton is heavier with very tight counters. Big Shoulders is kept because it gives tall letter windows for the hero plate, not because it matches. **The real wordmark file is still needed.**
 - Packaging text on the creative ("READY FOR THE FLAVOR HIT?") uses a different, stylised italic-leaning condensed face. It is not part of the system and is not reproduced.
 
 **Wordmark:** the real Al Adeeb logo/signboard lettering is used as supplied, never retyped (PRODUCT.md, Brand Commitments). Phase 3 sources it. Until then, a clearly marked slot, not an imitation.
@@ -107,7 +107,7 @@ Checklist lives in `.claude/skills/al-adeeb-brand/SKILL.md`. Before committing U
 
 ## Open items before this is final
 
-1. Owner confirms type pairing (Big Shoulders Display + Instrument Sans).
+1. ~~Owner confirms type pairing~~ confirmed (Phase 1; swap test run in Phase 5).
 2. ~~Colour table filled~~ done 2026-12-07; re-sample if a real signboard photo arrives.
 3. Real wordmark asset still missing: the file fetched as `logo.jpeg` is a campaign creative, not a mark. Needs a saved logo/signboard photo in `public/source/manual/brand/`.
 4. Hero tier (D vs C) and the Three.js element decided in `docs/DECISIONS.md` (Phase 4).

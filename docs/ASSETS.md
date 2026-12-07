@@ -56,6 +56,9 @@ Start with tier D so the site can ship without owner assets; upgrade only if qua
 | public/images/cutouts/full-broast.png (+.webp) | — | 400x400 | public/source/originals/hussainabad/full-broast.jpeg | rembg u2net, no retouching; low-res (400px source), soft at hero scale | tier D candidate |
 | public/images/cutouts/monster-chick.png (+.webp) | — | 400x400 | public/source/originals/hussainabad/monster-chick.jpeg | rembg u2net, no retouching; low-res (400px source), soft at hero scale | tier D candidate |
 | public/images/cutouts/arabian-nuggets.png (+.webp) | — | 400x400 | public/source/originals/hussainabad/arabian-nuggets.jpeg | rembg u2net, no retouching; low-res (400px source), soft at hero scale | tier D candidate |
+| public/images/hero/hero-plate-desktop.{avif,webp} | — | 1155x656 / 63.7 KB AVIF, 120.7 KB WebP | public/source/originals/brand/logo.jpeg, crop x 90-1245, y 280-936 | pure crop (`scripts/assets/hero-plate.py`); packaging slogan partly visible through the T | hero A1 |
+| public/images/hero/hero-plate-mobile.{avif,webp} | — | 800x656 / 46.5 KB AVIF, 87.3 KB WebP | same source, crop x 90-890, y 280-936 | pure crop (same script) | hero A2 |
+| app/fonts/BigShouldersDisplay-900.woff | Google Fonts repository (`scripts/assets/fetch-fonts.sh`) | Latin subset | variable font instanced at wght 900 (`scripts/assets/glyph-masks.py`) | SIL Open Font License | self-hosted display face and hero letter masks |
 
 ## Sampled palette
 | Role | Hex | Sampled from |

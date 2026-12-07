@@ -1,0 +1,71 @@
+/* Header, Order button and panel. Hard edges, no animation yet (Phase 6 adds the magnet). */
+.site-header {
+  position: fixed; inset: 0 0 auto 0; z-index: 30;
+  height: var(--header-h);
+  display: flex; align-items: center; gap: 24px;
+  padding-inline: var(--edge);
+  background: var(--red-deep); color: var(--cream); /* cream on red-deep 6.01:1 for small text (DESIGN.md) */
+}
+.wordmark-slot {
+  display: inline-flex; align-items: center; justify-content: center;
+  height: 40px; min-width: 132px; padding-inline: 12px;
+  border: 2px dashed var(--cream); text-decoration: none;
+  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+}
+.site-nav { display: flex; gap: 8px; margin-left: auto; }
+.site-nav a {
+  display: inline-flex; align-items: center; min-height: 48px; padding-inline: 12px;
+  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
+}
+.site-nav a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
+
+.order { position: relative; }
+.order-btn {
+  min-height: 48px; padding-inline: 24px; cursor: pointer;
+  font: 600 1.0625rem/1 var(--font-body), system-ui, sans-serif;
+  border: 2px solid var(--ink); border-radius: 0;
+  background: var(--cream); color: var(--ink);
+}
+.order-btn:hover { background: var(--ink); color: var(--cream); }
+.order-btn[aria-expanded="true"] { background: var(--ink); color: var(--cream); border-color: var(--cream); }
+.order--hero .order-btn { min-height: 56px; padding-inline: 40px; background: var(--ink); color: var(--cream); border-color: var(--ink); }
+.order--hero .order-btn:hover { background: var(--cream); color: var(--ink); }
+
+.order-panel {
+  position: absolute; right: 0; z-index: 40; min-width: 240px;
+  background: var(--ink); color: var(--cream); border: 2px solid var(--cream);
+}
+.order--header .order-panel { top: calc(100% + 8px); }
+.order--hero .order-panel, .order--bar .order-panel { bottom: calc(100% + 8px); }
+.order-panel-title {
+  margin: 0; padding: 12px 16px; border-bottom: 2px solid var(--cream-dim);
+  font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cream-dim);
+}
+.order-panel ul { list-style: none; margin: 0; padding: 0; }
+.order-panel li + li { border-top: 2px solid var(--cream-dim); }
+.order-panel a {
+  display: flex; align-items: center; min-height: 56px; padding-inline: 16px;
+  font-size: 1.25rem; font-weight: 600; text-decoration: none;
+}
+.order-panel a:hover { background: var(--red); color: var(--cream); }
+
+/* Desktop: the bar is hidden. Mobile: the header button is hidden and the bar sits at the bottom. */
+.order-bar { display: none; }
+@media (max-width: 639px) {
+  .site-header { gap: 12px; }
+  .wordmark-slot { min-width: 0; flex: 1; }
+  .site-nav { margin-left: 0; }
+  .site-nav a { padding-inline: 8px; }
+  .order--header { display: none; }
+  .order-bar {
+    display: block; position: fixed; inset: auto 0 0 0; z-index: 30; height: var(--bar-h);
+    background: var(--cream);
+  }
+  .order--bar { height: 100%; }
+  .order--bar .order-btn {
+    width: 100%; height: 100%; font-size: 1.25rem;
+    background: var(--cream); color: var(--ink); border: 0; border-top: 2px solid var(--ink);
+  }
+  .order--bar .order-btn:hover, .order--bar .order-btn[aria-expanded="true"] { background: var(--ink); color: var(--cream); }
+  .order--bar .order-panel { left: 0; right: 0; bottom: 100%; margin: 0; border-inline: 0; }
+}

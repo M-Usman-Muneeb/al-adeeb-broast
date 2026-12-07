@@ -1,0 +1,152 @@
+{
+ "1440-unthrottled": {
+  "lcp": {
+   "t": 104,
+   "url": "http://localhost:3100/images/hero/hero-plate-desktop.avif",
+   "size": 54648,
+   "el": "IMG"
+  },
+  "cls": 0,
+  "kb": {
+   "images": 64,
+   "js": 190.2,
+   "css": 6.6,
+   "font": 29.5,
+   "doc": 6.6
+  },
+  "imageFiles": [
+   "hero-plate-desktop.avif 64.0KB"
+  ],
+  "scriptFiles": [
+   "0uyl-6artxdov.js 6.2KB",
+   "turbopack-2lihmh2pdnr2x.js 4.5KB",
+   "3yicejnwqh1uo.js 2.4KB",
+   "0shfrxva2nw7q.js 4.3KB",
+   "40x24_svp_9bi.js 50.3KB",
+   "1ns6smzz0vpvs.js 71.0KB",
+   "28ywa6xefua67.js 17.6KB",
+   "1bkayqb6ty8bt.js 27.3KB",
+   "1c5erzh7p8w8q.js 6.6KB"
+  ]
+ },
+ "390-unthrottled": {
+  "lcp": {
+   "t": 84,
+   "url": "http://localhost:3100/images/hero/hero-plate-mobile.avif",
+   "size": 23238,
+   "el": "IMG"
+  },
+  "cls": 0,
+  "kb": {
+   "images": 46.8,
+   "js": 183.6,
+   "css": 6.6,
+   "font": 29.5,
+   "doc": 6.6
+  },
+  "imageFiles": [
+   "hero-plate-mobile.avif 46.8KB"
+  ],
+  "scriptFiles": [
+   "0uyl-6artxdov.js 6.2KB",
+   "turbopack-2lihmh2pdnr2x.js 4.5KB",
+   "3yicejnwqh1uo.js 2.4KB",
+   "0shfrxva2nw7q.js 4.3KB",
+   "40x24_svp_9bi.js 50.3KB",
+   "1ns6smzz0vpvs.js 71.0KB",
+   "28ywa6xefua67.js 17.6KB",
+   "1bkayqb6ty8bt.js 27.3KB"
+  ]
+ },
+ "390-emulated-slow4g-cpu4x": {
+  "lcp": {
+   "t": 1408,
+   "url": "http://localhost:3100/images/hero/hero-plate-mobile.avif",
+   "size": 23238,
+   "el": "IMG"
+  },
+  "cls": 0,
+  "kb": {
+   "images": 46.8,
+   "js": 183.6,
+   "css": 6.6,
+   "font": 29.5,
+   "doc": 6.6
+  },
+  "imageFiles": [
+   "hero-plate-mobile.avif 46.8KB"
+  ],
+  "scriptFiles": [
+   "0uyl-6artxdov.js 6.2KB",
+   "turbopack-2lihmh2pdnr2x.js 4.5KB",
+   "0shfrxva2nw7q.js 4.3KB",
+   "3yicejnwqh1uo.js 2.4KB",
+   "40x24_svp_9bi.js 50.3KB",
+   "1ns6smzz0vpvs.js 71.0KB",
+   "28ywa6xefua67.js 17.6KB",
+   "1bkayqb6ty8bt.js 27.3KB"
+  ]
+ },
+ "1440-emulated-slow4g-cpu4x": {
+  "lcp": {
+   "t": 1528,
+   "url": "http://localhost:3100/images/hero/hero-plate-desktop.avif",
+   "size": 54648,
+   "el": "IMG"
+  },
+  "cls": 0,
+  "kb": {
+   "images": 64,
+   "js": 190.2,
+   "css": 6.6,
+   "font": 29.5,
+   "doc": 6.6
+  },
+  "imageFiles": [
+   "hero-plate-desktop.avif 64.0KB"
+  ],
+  "scriptFiles": [
+   "0uyl-6artxdov.js 6.2KB",
+   "turbopack-2lihmh2pdnr2x.js 4.5KB",
+   "0shfrxva2nw7q.js 4.3KB",
+   "3yicejnwqh1uo.js 2.4KB",
+   "40x24_svp_9bi.js 50.3KB",
+   "1ns6smzz0vpvs.js 71.0KB",
+   "28ywa6xefua67.js 17.6KB",
+   "1bkayqb6ty8bt.js 27.3KB",
+   "1c5erzh7p8w8q.js 6.6KB"
+  ]
+ },
+ "frames-1440-cursor-sweep-and-wheel-scroll": {
+  "seconds": 16.2,
+  "frames": 967,
+  "avgFps": 59.7,
+  "p50ms": 16.7,
+  "p95ms": 16.7,
+  "maxMs": 66.7,
+  "over20ms": 1,
+  "over33ms": 1,
+  "scriptMs": 201,
+  "taskMs": 1335,
+  "layoutMs": 8,
+  "recalcStyleMs": 264,
+  "recalcStyleMsPerFrame": 0.27,
+  "scriptMsPerFrame": 0.21
+ },
+ "frames-390-wheel-scroll-touch-ctx": {
+  "seconds": 6.1,
+  "frames": 359,
+  "avgFps": 58.9,
+  "p50ms": 16.7,
+  "p95ms": 16.8,
+  "maxMs": 33.4,
+  "over20ms": 4,
+  "over33ms": 2,
+  "scriptMs": 34,
+  "taskMs": 219,
+  "layoutMs": 0,
+  "recalcStyleMs": 22,
+  "recalcStyleMsPerFrame": 0.06,
+  "scriptMsPerFrame": 0.09
+ }
+}

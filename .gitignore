@@ -47,3 +47,10 @@ docs/qa/*.log
 .claude/settings.local.json
 .impeccable/hook.cache.json
 scripts/assets/.models
+
+scripts/assets/fonts
+
+# regenerable QA captures (scripts/qa, scripts/assets); the swap test images are cited by DESIGN.md
+docs/qa/hero/*.png
+docs/qa/hero/*.html
+!docs/qa/hero/swap-test-*.png

@@ -1,26 +1,60 @@
 @import "tailwindcss";
 
+/* Tokens: sampled from the real brand creative (DESIGN.md, docs/ASSETS.md). No other hex values. */
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --red: #dd0d01;
+  --red-deep: #ab0a01;
+  --ink: #160001;
+  --cream: #fae2be;
+  --cream-dim: #b69e85;
+  --edge: clamp(16px, 3vw, 48px); /* equal left/right page edge */
+  --header-h: 64px;
+  --bar-h: 56px; /* mobile Order bar */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.2, 0, 0, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-red: var(--red);
+  --color-red-deep: var(--red-deep);
+  --color-ink: var(--ink);
+  --color-cream: var(--cream);
+  --color-cream-dim: var(--cream-dim);
+  --font-body: var(--font-body);
+  --font-display: var(--font-display);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  background: var(--ink);
+  color: var(--cream);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1.0625rem;
+  line-height: 1.5;
+  min-height: 100svh;
+  margin: 0;
+  background: var(--ink);
+  color: var(--cream);
 }
+
+@media (max-width: 639px) {
+  body { padding-bottom: var(--bar-h); } /* room for the fixed Order bar, no layout shift */
+}
+
+/* Browser surfaces, themed from the palette */
+::selection { background: var(--ink); color: var(--cream); }
+:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+a { color: inherit; }
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+
+/* Lenis (desktop fine pointer only; the class is only added when Lenis runs) */
+html.lenis, html.lenis body { height: auto; }
+.lenis:not(.lenis-autoToggle).lenis-stopped { overflow: clip; }
+.lenis [data-lenis-prevent] { overscroll-behavior: contain; }

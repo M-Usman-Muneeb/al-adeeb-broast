@@ -21,7 +21,7 @@ Single agent: Claude Code (ticks phases). Work one phase at a time; stop at each
 - [~] 2 Menu and brand data (data + Hussainabad images done; DHA page blocked, DHA images and the 2 DHA-only items still open)
 - [x] 3 Asset processing (tier D cutouts are 400px-source and soft; real wordmark still missing)
 - [x] 4 Art direction + scroll script
-- [ ] 5 Hero spike
+- [x] 5 Hero spike (desktop Chromium measurements only; plate upscaled, wordmark still missing)
 - [ ] 6 Cursor + interaction layer
 - [ ] 7 Remaining sections
 - [ ] 8 Slop gate, perf, a11y, SEO
