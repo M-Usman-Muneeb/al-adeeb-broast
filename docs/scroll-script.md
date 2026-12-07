@@ -28,31 +28,30 @@ Mobile page length is about 60 percent of desktop because nothing is pinned. Ran
 ## 2. Beats
 
 ### H. Header and Order access (fixed)
-- **On screen:** wordmark slot at left (the real wordmark is not supplied yet: a marked empty slot, not a retyped imitation), anchors "Menu" and "Branches", and an **Order** button at right. On mobile the Order button becomes a fixed bottom bar, full width, ink on cream, 56px tall.
-- **Order behaviour:** opens a hard-edged two-option panel: "Hussainabad" and "DHA", each linking to its `foodpandaUrl` from `data/brand.json`. No phone or WhatsApp option (both null).
-- **Moves:** nothing at rest. Panel opens with a 240ms clip-path wipe (UI transition, `motion`). Header hides on scroll down inside pinned beats 1 and 2 to keep the plate clean, returns on scroll up.
+- **On screen:** wordmark slot at left (the real wordmark is not supplied yet: a marked empty slot, not a retyped imitation), anchors "Menu" and "Branches", and an **Order** button at right. On mobile the header button is replaced by a fixed bottom bar with **two direct links**, "Order Hussainabad" and "Order DHA", ink on cream, 56px tall.
+- **Order behaviour (desktop header):** opens a hard-edged two-option panel: "Hussainabad" and "DHA", each linking to its `foodpandaUrl` from `data/brand.json`. No phone or WhatsApp option (both null).
+- **Moves:** nothing at rest. Panel opens with a 240ms clip-path wipe (UI transition, `motion`; not built yet). Header hides on scroll down inside pinned beats 1 and 2, returns on scroll up (not built yet).
 - **Cursor (desktop):** Order button magnetic: pull 0.25 within a 90px radius, `quickTo` 0.5s. Phase 6.
 - **Reduced motion:** panel opens instantly. **Touch:** bar always visible.
 - **Budget:** 0 images; JS shared; no layout shift (bar height reserved on mobile via `padding-bottom` on body).
 
-### 1. Hero: Through the Letters (0 to 150vh)
-- **On screen:** one giant word, **BROAST**, Big Shoulders Display 900: the letters are windows (masks), and through them runs the food-only crop of the campaign image. The surrounding field is flat `--red`. Below the word, left-aligned and offset: one line, "Saudi-style spicy injected broast. Karachi." (from `positioning` in `data/brand.json`) and an Order button. No logo-sized extras. The real "BROAST KA BOSS" lettering is **not** visible anywhere in the crop (see asset A1).
-- **Layout:** desktop single line spanning about 90 percent of the width, sitting on the lower two thirds so the top third is red space; asymmetry from the sub line pinned to the left edge and the CTA hard right. Mobile: two stacked lines "BRO" over "AST", each about 390px wide at 3 letters.
-- **Frame-one behaviour (cursor-reactive immediately):**
-  - Pointer listener attaches before first paint settles; no scroll or timer gates it.
-  - The plate inside the letters **drifts against the cursor**: image translate = -(pointer offset from viewport centre) x 24px max on x, x 14px on y, lerped with `quickTo` (0.6s, `power3.out`). All six letters share one offset, plus a per-letter compensation for its own position, so the image reads as one continuous plate seen through six windows.
-  - Intro (first 900ms, plays once): letter windows wipe up from the baseline, staggered 60ms left to right (`cubic-bezier(0.22,1,0.36,1)`), while the plate settles from 40px offset to 0. The image is in the DOM and painted at load; the wipe only reveals it, and if JS fails the letters simply show.
-  - **Per-letter hover:** hovered letter lifts 10px, gets a hard `--ink` offset shadow 8px x 8px (no blur), and its image zooms 1.00 to 1.10 about the pointer position (120 to 180ms hard-snap ease; zoom capped at 1.10 because the source is 1280px). Neighbours do not move. Leaving reverses in 180ms. Letters are `aria-hidden` pieces of one `<h1>` that carries the accessible text "Al Adeeb Broast".
-  - Scroll (0 to 100vh unpinned, then pinned 100 to 150vh): plate drifts a further 40px up through the windows, scrubbed (`scrub: 0.6`), so scrolling is also a reaction. Job: tie scroll to the hero without hijacking it.
-- **Mobile / touch:** no pointer drift. The plate drifts on scroll only (same 40px, scrubbed, native scroll). Tap on a letter plays the hover lift for 600ms, then settles. No pinning: the hero is `min-height: 100svh` and normal flow; the plate drift is sticky-scroll-linked.
-- **Reduced motion:** static. No intro wipe, no drift, no lift. Hover and focus show a 2px cream outline on the letter (instant). The `<h1>` is fully visible at load.
-- **Assets:** A1 (desktop plate), A2 (mobile plate), A3 (six letter masks, desktop one line + mobile two lines).
-- **Budget:**
-  - Hero LCP element is the plate; **LCP < 2.5s on Slow 4G mid-range Android**. Plate preloaded with `fetchpriority="high"`; AVIF with WebP fallback.
-  - Bytes: desktop plate AVIF <= 110 KB, mobile <= 70 KB; masks inline SVG <= 12 KB total. Whole beat <= 200 KB images + shared JS.
-  - JS: GSAP core + ScrollTrigger + Lenis <= 70 KB gz for the whole site, loaded once. Hero interaction script <= 4 KB gz.
-  - Frame cost: <= 3 composited layers moving (the same drift is written straight to the 6 plate elements as `translate`; no inherited CSS variable), no `filter`, no `background-position` animation, no layout properties. <= 4 ms scripting per frame on mid-range Android.
-  - CLS 0: word box has fixed aspect ratio from the mask SVG viewBox.
+### 1. Hero v2: food breaking out of the word (first screen; STATIC composition, awaiting approval)
+Replaces the v1 letters-only hero, which showed food only as fragments, left the top third empty and carried no utility.
+
+**Layers, back to front**
+1. Field: flat `--red` with hard-edged flame bands (SVG): `--flame` tongues behind the dishes, sinking into a `--red-deep` base behind the word. Flat fills, no blur, no gradients.
+2. Small items at back depth.
+3. **BROAST**, Big Shoulders Display 900 letter windows over the food-only plate (A1 / A2), now with a resting hard `--ink` offset shadow.
+4. Whole dishes breaking out of the top edge of the word: Half Broast box (largest, centre), Monster Chick (left), Big Arabian over Arabian Nuggets (right). Stacked so each cut edge hides behind its neighbour. No letter has more than about 13 percent of its box covered.
+5. Small items at middle and front depth (8 in total on desktop: fries tray, nuggets-and-fries tray, garlic dip, bun, fries-and-Pepsi cup, 7Up, Mirinda, Dew), long side 120 to 220 CSS px, never above native resolution. The loose bun also hides the burger's straight cut.
+6. **Info strip**, cream with ink text: "Saudi-style spicy injected broast. Karachi." · "Open late" (no hours: unverified) · a price anchor computed in code from the large dishes that breakpoint actually shows (`data/menu.json`): desktop "These four from Rs. 900", phone "These three from Rs. 900". The menu has a cheaper main (Crispy Chick, Rs. 850), so the label names its scope · "Order Hussainabad" and "Order DHA".
+
+- **Fit:** the dishes and word sit on a fixed-ratio scene limited by width and height, so the strip is on the first screen at 1920, 1440, 1280x720, 390 and 360x740.
+- **Mobile:** stacked BRO / AST; Half Broast, Monster Chick, Arabian Nuggets and 2 bottles only (the rest are not downloaded); strip without buttons, which live in the bottom bar.
+- **Motion (unchanged from v1, letters only):** intro wipe, plate drift against the cursor and on scroll, per-letter hover lift and capped zoom, tap on touch. **The front layer is static**; its motion and cursor behaviour are to be written here after the composition is approved. Cutouts ignore pointer events so letter hover keeps working.
+- **Reduced motion:** fully static.
+- **Assets:** A1, A2, A3, A9.
+- **Budget:** images <= 200 KB for the beat (measured: 173 KB desktop, 114 KB mobile). JS unchanged. CLS 0 target. LCP element is the Half Broast cutout (preloaded).
 
 ### 2. Letters open, dishes land, Order (150vh to 450vh, pinned 300vh)
 Progress is the pin's 0 to 100 percent. The pinned stage holds the hero word in the middle of a `--red` field.
@@ -130,10 +129,13 @@ Tier B (Three.js signature element) is **not part of this script**. If wanted la
 | A4 | Dish cutouts with hard shadow | From existing `public/images/cutouts/{full-broast,monster-chick,arabian-nuggets}.png` (400 x 400, rembg u2net): bake a 14px x 14px `--ink` (#160001) offset silhouette, padded canvas, lossless WebP, each <= 130 KB. 400px source means a display ceiling of 400 CSS px, soft on 2x screens (accepted; upgrade path: re-cut from higher-res images once available). | `scripts/assets/cutout-shadows.py` |
 | A5 | Flame bands | 3 hard-edged SVG shapes, fills `#fb4402`, `#dd0d01`, `#ab0a01`, <= 3 KB, authored in code (no raster). | hand-authored SVG in the build |
 | A6 | Menu images | Already produced: `public/images/menu/*.{webp,avif}` at 400px (native width when smaller). | done (`scripts/assets/process-menu.py`) |
+| A9 | Hero v2 cutouts | 4 dishes from the campaign creative + 8 small items from the menu images, baked hard `--ink` shadow, AVIF + WebP with alpha. rembg (u2net) plus hand-traced box walls; no inpainting. | `scripts/assets/hero-layers.py`, log `docs/qa/hero-layers.log` |
 | A7 | Wordmark | **Missing.** Needs the real logo or signboard file saved to `public/source/manual/brand/`. Until then a marked empty slot in the header. | owner |
 | A8 | Social/OG image | Later (Phase 8). | not now |
 
 ## 5. Open facts and decisions this script depends on
+
+- **Beat 2 now repeats beat 1:** Monster Chick and Arabian Nuggets (and the flame bands) are already on the first screen. Beat 2 needs rethinking before it is built.
 
 - Hussainabad address conflict, hours, phone/WhatsApp, tagline ("Broast Ka Boss" is on the campaign image but `data/brand.json` tagline is `TODO(owner)`): see `docs/PROGRESS.md` Open facts. The script uses none of them.
 - Price note ("prices may vary on Foodpanda"): still open in `docs/DECISIONS.md`.

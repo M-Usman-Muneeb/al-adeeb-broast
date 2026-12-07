@@ -51,6 +51,7 @@ Three families only, sampled from the real brand creative (`public/source/origin
 |---|---|---|---|
 | `--red` | Signboard red: primary surface and accent, CTA fill | `#dd0d01` | campaign creative red (`docs/ASSETS.md`) |
 | `--red-deep` | Pressed/hover and shadow side of red, one step darker | `#ab0a01` | derived: 75% red + 25% ink |
+| `--flame` | Flame orange: hero flame bands only, never text | `#fb4402` | bright end of the creative's flame swirl (`docs/ASSETS.md`) |
 | `--ink` | Near-black: dark sections, body text on cream | `#160001` | BROAST lettering, same creative |
 | `--cream` | Warm cream: light sections, text on dark/red | `#fae2be` | KA BOSS lettering, same creative |
 | `--cream-dim` | Cream at reduced emphasis for secondary text on ink | `#b69e85` | derived: 70% cream + 30% ink |

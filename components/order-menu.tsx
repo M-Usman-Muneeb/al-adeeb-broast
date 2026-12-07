@@ -2,10 +2,8 @@
 import { useEffect, useId, useRef, useState } from "react";
 import brand from "@/data/brand.json";
 
-type Variant = "header" | "hero" | "bar";
-
 /** Order button + plain two-link list (Hussainabad, DHA) from data/brand.json foodpandaUrl. No animation yet (Phase 6). */
-export function OrderMenu({ variant }: { variant: Variant }) {
+export function OrderMenu() {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const panelId = useId();
@@ -30,7 +28,7 @@ export function OrderMenu({ variant }: { variant: Variant }) {
   }, [open]);
 
   return (
-    <div ref={root} className={`order order--${variant}`}>
+    <div ref={root} className="order order--header">
       <button type="button" className="order-btn" aria-expanded={open} aria-controls={panelId} onClick={() => setOpen((o) => !o)}>
         Order
       </button>

@@ -1,4 +1,5 @@
 import { OrderMenu } from "./order-menu";
+import { OrderLinks } from "./order-links";
 
 export function Header() {
   return (
@@ -13,10 +14,10 @@ export function Header() {
           <a href="#menu">Menu</a>
           <a href="#branches">Branches</a>
         </nav>
-        <OrderMenu variant="header" />
+        <OrderMenu />
       </header>
       <div className="order-bar">
-        <OrderMenu variant="bar" />
+        <OrderLinks className="bar-links" />
       </div>
     </>
   );
