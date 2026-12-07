@@ -43,12 +43,12 @@ Replaces the v1 letters-only hero, which showed food only as fragments, left the
 2. Small items at back depth.
 3. **BROAST**, Big Shoulders Display 900 shapes in flat `--cream` with a hard `--ink` offset shadow (variant B, chosen 2026-12-07; the letter-window plate is removed).
 4. Whole dishes breaking out of the top edge of the word: Half Broast box (largest, centre), Monster Chick (left), Big Arabian over Arabian Nuggets (right). Stacked so each cut edge hides behind its neighbour. No letter has more than about 13 percent of its box covered.
-5. Small items, 4 on desktop (fries tray, garlic dip, fries-and-Pepsi cup, Dew), Dew only on phones; long side 120 to 220 CSS px, never above native resolution. The garlic dip also hides the burger's straight cut.
+5. Small items, 4 on desktop (fries tray, garlic dip, fries-and-Pepsi cup, Pepsi bottle), the Pepsi bottle only on phones (it replaced Dew on 2026-12-08: Dew is DHA only); long side 120 to 220 CSS px, never above native resolution. The garlic dip also hides the burger's straight cut.
 5b. **Price tags**, one per large dish: hard-edged `--ink` label, item name (body face, caps) and list price (Big Shoulders 900), both read from `data/menu.json` at build time (never typed here: the 2026-12-07 re-check changed them). Phones show the three dishes they display.
 6. **Info strip**, cream with ink text: "Saudi-style spicy injected broast. Karachi." · "Open late" (no hours: unverified) · "Order Hussainabad" and "Order DHA" (desktop; phones use the bottom bar).
 
 - **Fit:** the dishes and word sit on a fixed-ratio scene limited by width and height, so the strip is on the first screen at 1920, 1440, 1280x720, 390 and 360x740.
-- **Mobile:** stacked BRO / AST; Half Broast, Monster Chick, Arabian Nuggets and the Dew bottle only (the rest are not downloaded); strip without buttons, which live in the bottom bar.
+- **Mobile:** stacked BRO / AST; Half Broast, Monster Chick, Arabian Nuggets and the Pepsi bottle only (the rest are not downloaded); strip without buttons, which live in the bottom bar.
 **Motion** (approved brief, 2026-12-07)
 - **Intro, once** (CSS, so it starts at first paint and ends visible without JS): letters wipe up from the baseline, 60ms apart; then dishes and small items drop in, 80ms apart, 600 to 900ms on the entrance curve; price tags snap in last (150ms). The Half Broast box drops without fading, so it still counts as the largest paint. Plays on every device without reduced motion.
 - **Cursor depth** (fine pointer): three layers, lerped with `quickTo` 0.6s, written to each element. At 1354px scene width: small items up to 18 x 12px against the cursor, dishes 10 x 6px against it, the word 5 x 3px with it. The garlic dip moves with the dishes, not the small items, because it covers the burger's straight cut.
@@ -163,7 +163,7 @@ Tier B (Three.js signature element) is **not part of this script**. If wanted la
 | A4 | Dish cutouts with hard shadow | Dropped 2026-12-07 with the old beat 2. | none |
 | A5 | Flame bands | Hero only (beat 2 uses one flat band drawn in CSS). | `components/hero/flames.tsx` |
 | A6 | Menu images | Already produced: `public/images/menu/*.{webp,avif}` at 400px (native width when smaller). | done (`scripts/assets/process-menu.py`) |
-| A9 | Layer cutouts | 4 dishes from the campaign creative, the open Half Broast (buns masked), 6 small items from the menu images (fries, dip, meal cup, Dew, extra bun, Pepsi), AVIF + WebP with alpha. Small items have a baked `--ink` shadow; dish shadows are drawn by the page. | `scripts/assets/hero-layers.py`, log `docs/qa/hero-layers.log` |
+| A9 | Layer cutouts | 4 dishes from the campaign creative, the open Half Broast (buns masked), 6 small items from the menu images (fries, dip, meal cup, Dew (no longer placed), extra bun, Pepsi), AVIF + WebP with alpha. Small items have a baked `--ink` shadow; dish shadows are drawn by the page. | `scripts/assets/hero-layers.py`, log `docs/qa/hero-layers.log` |
 | A7 | Wordmark | **Missing.** Needs the real logo or signboard file saved to `public/source/manual/brand/`. Until then a marked empty slot in the header. | owner |
 | A10 | Menu cutouts | 21 menu photos, rembg (shared `scripts/assets/cutlib.py`), 1px matte erosion against the red-backdrop fringe, baked `--ink` shadow (8 CSS px), AVIF + WebP; never shown above native size; contact sheets `docs/qa/menu-v2/cutouts-*.png`. All 21 cut cleanly (none framed). | `scripts/assets/menu-cutouts.py`, log `docs/qa/menu-cutouts.log` |
 | A8 | Social/OG image | Later (Phase 8). | not now |

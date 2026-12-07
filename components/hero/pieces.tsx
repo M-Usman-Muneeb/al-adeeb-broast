@@ -32,13 +32,14 @@ const PIECES: Piece[] = [
   // Small items (desktop 4, phones 1), three depths: back (z 1), middle (z 3), front (z 7). Long side stays 120-220 CSS px.
   { id: "plain-fries", z: 1, d: [300, 4, 196], depth: "small", rise: [40, 0] },
   { id: "add-meal", z: 3, d: [6, 40, 138], depth: "small", rise: [140, 0] },
-  { id: "dew", z: 3, d: [1294, 62, 58], m: [314, 10, 38], depth: "small", rise: [170, 56] },
+  // Pepsi, sold at both branches (Dew became DHA only on 2026-12-07). 54 px is its native width.
+  { id: "pepsi", z: 3, d: [1294, 62, 54], m: [314, 10, 38], depth: "small", rise: [170, 56] },
   { id: "garlic-dip", z: 7, d: [356, 236, 126], depth: "large", rise: [104, 0] }, // covers the burger's straight cut
 ];
 const BIG: Piece["id"][] = ["half-broast", "monster-chick", "big-arabian", "arabian-nuggets"];
 /** Intro order: the box lands first, small items last. The dip lands with the burger, whose straight cut it covers. */
 const DROP: Partial<Record<Piece["id"], number>> = {
-  "half-broast": 0, "monster-chick": 1, "garlic-dip": 1, "big-arabian": 2, "arabian-nuggets": 3, "plain-fries": 4, "add-meal": 5, "dew": 6,
+  "half-broast": 0, "monster-chick": 1, "garlic-dip": 1, "big-arabian": 2, "arabian-nuggets": 3, "plain-fries": 4, "add-meal": 5, "pepsi": 6,
 };
 const fmt = (rs: number) => `Rs. ${rs.toLocaleString("en-US")}`;
 

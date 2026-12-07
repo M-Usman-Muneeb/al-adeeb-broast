@@ -1,5 +1,6 @@
 // Menu v2 + cart checks and screenshots (docs/qa/menu-v2/), at 1440 (desktop, fine pointer) and 390 (touch).
-// Run against `next start`: PLAYWRIGHT_BROWSERS_PATH=0 node scripts/qa/menu-v2-check.mjs
+// Also the beat 4-5 facts that scripts/qa/phase7-check.mjs used to cover (that script tested the removed menu v1).
+// Run against the QA server (npm run build:qa && npm run start:qa): PLAYWRIGHT_BROWSERS_PATH=0 node scripts/qa/menu-v2-check.mjs
 import { chromium } from "playwright";
 import { mkdirSync, readFileSync, readdirSync } from "node:fs";
 const BASE = process.env.BASE || "http://localhost:3100";
@@ -20,8 +21,9 @@ const ok = (cond, msg) => { if (!cond) fails.push(msg); console.log(`${cond ? "o
 const lib = readFileSync("lib/menu.ts", "utf8");
 for (const b of brand.branches) ok(lib.includes(`${b.id}: "${b.name}"`), `lib/menu.ts BRANCH_NAME ${b.id} = "${b.name}" (brand.json)`);
 // brand.json's withheld facts must not reach the browser bundle
-const chunks = readdirSync(".next/static/chunks", { recursive: true }).filter((f) => f.endsWith(".js"));
-const leak = chunks.some((f) => /Madni|displayRatings|TODO\(owner\)/.test(readFileSync(`.next/static/chunks/${f}`, "utf8")));
+const DIST = process.env.NEXT_DIST_DIR || ".next-qa";
+const chunks = readdirSync(`${DIST}/static/chunks`, { recursive: true }).filter((f) => f.endsWith(".js"));
+const leak = chunks.some((f) => /Madni|displayRatings|TODO\(owner\)/.test(readFileSync(`${DIST}/static/chunks/${f}`, "utf8")));
 ok(!leak, "no withheld brand.json facts in client JS");
 
 const b = await chromium.launch();
@@ -37,6 +39,19 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   await p.reload({ waitUntil: "networkidle" });
   const noTodo = async (where) => ok(!(await p.evaluate(() => document.body.innerText.includes("TODO"))), `${name}: no "TODO" in rendered text (${where})`);
   await noTodo("page");
+  // beats 4-5 and the footer (carried over from phase7-check.mjs)
+  const sec = await p.evaluate(() => ({
+    headline: document.querySelector(".final-line")?.textContent.replace(/\s+/g, " ").trim(),
+    branchLinks: Array.from(document.querySelectorAll(".branch-order")).map((a) => a.href),
+    footer: document.querySelectorAll(".site-footer a").length,
+    foodpandaOutside: Array.from(document.querySelectorAll('a[href*="foodpanda"]')).filter((a) => !a.closest(".branches, dialog")).length,
+    html: document.documentElement.outerHTML,
+  }));
+  ok(sec.headline === "Hungry? Order abhi.", `${name}: final headline "${sec.headline}"`);
+  ok(JSON.stringify(sec.branchLinks) === JSON.stringify(brand.branches.map((x) => x.foodpandaUrl)) && sec.footer === 2, `${name}: Branches has each branch's Foodpanda link; footer has 2 social links`);
+  ok(sec.foodpandaOutside === 0, `${name}: Foodpanda links only in Branches and the checkout panel`);
+  ok(!/Madni|R 916|R-1100|displayRatings|4\.7 \(|4\.9 \(/.test(sec.html), `${name}: no disputed address or ratings in the HTML`);
+  ok(await p.evaluate(() => !document.querySelector('.piece[data-id="dew"]') && !!document.querySelector('.piece[data-id="pepsi"]')), `${name}: hero shows Pepsi, not Dew`);
 
   // every item visible with picture or type tile, name, price and an Add button
   const counts = await p.evaluate(() => ({

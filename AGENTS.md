@@ -47,7 +47,12 @@ Foodpanda blocks automated access (HTTP 403, bot detection). Do not try to bypas
 - Do not paste large files into replies. Edit in place. Keep replies short.
 - Long jobs (ffmpeg, batch conversion) are scripts in `scripts/assets/` that log to `docs/qa/*.log`. Report the log path, not the log.
 - One phase at a time. Stop at the phase gate and summarise in 10 lines or fewer. `/clear` between phases; state lives in `docs/PROGRESS.md`.
-- Code phases end with `npm run build` passing.
+- Code phases end with `npm run build:qa` passing.
+
+## Builds and the user's preview
+- The user's preview runs from `.next` (usually `npm run dev` on :3000). Never run `next build`, `npm run build` or `next start` against `.next` while it may be running: a build overwrites the chunks it serves and every CSS/JS request returns 500.
+- For every check, use `npm run build:qa` and `npm run start:qa` (folder `.next-qa`, port 3100). QA scripts default to `http://localhost:3100`.
+- Never restart, kill or `pkill` the user's server on :3000. Stop only the :3100 server you started.
 
 ## Installs and permissions
 - Never install skills, plugins, extensions or global packages, and never write outside this project folder. If something needs installing, stop and ask the user to run it in their own shell.

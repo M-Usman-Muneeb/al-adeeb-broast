@@ -4,8 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
+    "dev:clean": "rm -rf .next && next dev",
     "build": "next build",
+    "build:qa": "NEXT_DIST_DIR=.next-qa next build",
     "start": "next start",
+    "start:qa": "NEXT_DIST_DIR=.next-qa next start -p 3100",
     "lint": "eslint"
   },
   "dependencies": {

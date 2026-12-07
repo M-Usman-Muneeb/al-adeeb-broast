@@ -20,7 +20,7 @@ async function open(opts) {
 const state = (p) => p.evaluate(() => {
   const t = (s) => document.querySelector(s).style.translate;
   return {
-    word: t(".hero-word"), large: t('.piece[data-id="monster-chick"]'), small: t('.piece[data-id="dew"]'), tag: t('.tag[data-for="monster-chick"]'),
+    word: t(".hero-word"), large: t('.piece[data-id="monster-chick"]'), small: t('.piece[data-id="pepsi"]'), tag: t('.tag[data-for="monster-chick"]'),
     on: [...document.querySelectorAll("[data-on]")].map((e) => e.dataset.id || (e.dataset.for ? "tag:" + e.dataset.for : "letter")),
     tilted: [...document.querySelectorAll(".face")].filter((e) => e.style.transform).map((e) => e.closest(".piece").dataset.id),
     live: document.querySelector(".hero-heat").dataset.live,
@@ -80,7 +80,7 @@ const at = (p, sel, fx, fy) => p.$eval(sel, (e, [fx, fy]) => { const r = e.getBo
   await p.evaluate(() => scrollTo(0, 250));
   await p.waitForTimeout(1500);
   s = await state(p);
-  check("scroll drift on touch", xy(s.large)[1] < 0 && xy(s.small)[1] < xy(s.large)[1] && xy(s.large)[0] === 0, `dish ${s.large} dew ${s.small}`);
+  check("scroll drift on touch", xy(s.large)[1] < 0 && xy(s.small)[1] < xy(s.large)[1] && xy(s.large)[0] === 0, `dish ${s.large} pepsi ${s.small}`);
   check("no page errors (touch)", errors.length === 0, errors.join(" / "));
   await ctx.close();
 }
