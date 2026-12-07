@@ -1,0 +1,23 @@
+/* Beat 5. The headline is deliberately cut off by the right edge of the screen. */
+.final { background: var(--red); color: var(--cream); padding: 80px var(--edge) 96px; overflow-x: clip; border-top: 4px solid var(--ink); }
+/* Sized from the face's advance widths: the line is 8.08em, so this leaves 0.36em (the period, a slice of the i) off screen. */
+.final-line { margin: 0 0 40px; font-family: var(--font-display), system-ui, sans-serif; font-size: calc((100vw - var(--edge)) / 7.72); font-weight: 900; line-height: 0.86; text-transform: uppercase; white-space: nowrap; }
+.final-order a { background: var(--ink); color: var(--cream); min-height: 64px; padding-inline: 32px; }
+.final-order a:hover { background: var(--cream); color: var(--ink); }
+.final-order { flex-wrap: wrap; }
+.final-order a, .branch-order { transition: translate 150ms var(--ease-snap); }
+
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 48px var(--edge); background: var(--ink); color: var(--cream); }
+.footer-name { margin: 0; font-size: 1.25rem; font-weight: 600; }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; padding: 0; list-style: none; }
+.site-footer a { display: inline-flex; align-items: center; min-height: 48px; font-size: 1.0625rem; font-weight: 600; text-underline-offset: 6px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  .final[data-state] .final-line { transition: translate 600ms var(--ease-out); }
+  .final[data-state="armed"] .final-line { translate: 100% 0; }
+}
+@media (max-width: 639px) {
+  .final-line { font-size: calc((100vw - var(--edge)) / 3.15); white-space: normal; } /* three lines; "Hungry?" (3.39em) loses half its mark */
+  .final-line span { display: block; white-space: nowrap; }
+  .final-order { flex-direction: column; }
+}

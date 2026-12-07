@@ -62,6 +62,7 @@ Start with tier D so the site can ship without owner assets; upgrade only if qua
 | public/images/hero/layers/half-broast-open.{avif,webp} | — | 686x478 / 25.7 KB AVIF | hero half-broast cutout | its two buns masked away along the chicken and dip-cup edges (`hero-layers.py`); no pixel painted. One dip and the fries stay in the box | beat 2 |
 | public/images/hero/layers/extra-bun.{avif,webp} | — | 261x181 / 4.9 KB AVIF | public/images/menu/extra-bun-400 | rembg u2net, baked ink shadow; shown at 220 CSS px or less | beat 2 |
 | app/fonts/BigShouldersDisplay-900.woff | Google Fonts repository (`scripts/assets/fetch-fonts.sh`) | Latin subset | variable font instanced at wght 900 (`scripts/assets/glyph-masks.py`) | SIL Open Font License | self-hosted display face and hero letter masks |
+| app/fonts/BigShouldersDisplay-800-price.woff | same variable font | 2.9 KB, digits and "Rs. ," only | instanced at wght 800 (`scripts/assets/glyph-masks.py`) | SIL Open Font License | menu prices |
 
 ## Sampled palette
 | Role | Hex | Sampled from |

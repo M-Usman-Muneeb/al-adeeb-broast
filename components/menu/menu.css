@@ -1,0 +1,70 @@
+/* Beat 3: the menu. Cream field, 2px ink rules, hard edges. Plain sections by default. */
+.menu { background: var(--cream); color: var(--ink); padding: 0 var(--edge) 96px; scroll-margin-top: var(--header-h); }
+.menu :focus-visible { outline-color: var(--ink); }
+.menu-title, .menu-head, .menu-pin-name span, .branches-title { font-family: var(--font-display), system-ui, sans-serif; font-weight: 900; line-height: 0.9; text-transform: uppercase; }
+.menu-title { margin: 0; padding: 64px 0 24px; font-size: clamp(3rem, 7vw, 6rem); }
+.menu-list { max-width: 880px; }
+.menu-cat { position: relative; padding-bottom: 48px; }
+.menu-cat ul { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+.menu-cat li { border-bottom: 2px solid var(--ink); overflow: hidden; }
+.menu-mark { position: absolute; left: 0; top: 70%; width: 1px; height: 1px; }
+.menu-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0; padding: 12px 0; background: var(--cream); font-size: clamp(2rem, 5vw, 3.5rem); }
+.menu small { font-family: var(--font-body), system-ui, sans-serif; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
+
+.menu-row {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 24px;
+  width: 100%; min-height: 72px; padding: 14px 12px; border: 0; background: none; color: inherit; font: inherit; text-align: left;
+}
+button.menu-row { cursor: pointer; }
+.menu-name { grid-column: 1; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; font-size: 1.25rem; font-weight: 600; line-height: 1.25; }
+.menu-tag { padding: 2px 8px; border: 2px solid currentColor; font-size: 0.8125rem; letter-spacing: 0.06em; text-transform: uppercase; }
+.menu-line { grid-column: 1; max-width: 52ch; font-size: 0.9375rem; line-height: 1.4; }
+.menu-price { grid-column: 2; grid-row: 1 / span 2; justify-self: end; font-family: var(--font-price), var(--font-display), system-ui, sans-serif; font-size: 2rem; font-weight: 800; line-height: 1; white-space: nowrap; }
+
+/* Expanded picture (touch and reduced motion): never wider than the file. */
+.menu-expand { display: grid; grid-template-rows: 0fr; transition: grid-template-rows 240ms var(--ease-snap); }
+.menu-expand > div { overflow: hidden; min-height: 0; }
+.menu-expand[data-open] { grid-template-rows: 1fr; }
+.menu-expand img { display: block; width: 100%; height: auto; margin: 0 auto; } /* max-width (the file's own) is set inline */
+.menu-expand picture { display: block; border-top: 2px solid var(--ink); }
+
+.menu-pin { display: none; }
+.menu-preview {
+  position: fixed; left: 0; top: 0; z-index: 20; pointer-events: none; visibility: hidden;
+  border: 2px solid var(--ink); background: var(--cream); box-shadow: 10px 10px 0 var(--ink);
+}
+.menu-preview[data-on] { visibility: visible; }
+.menu-preview picture, .menu-preview img { display: block; }
+.menu-preview img { max-width: none; }
+
+@media (hover: hover) and (pointer: fine) {
+  button.menu-row:hover, button.menu-row:focus-visible { background: var(--red-deep); color: var(--cream); } /* red-deep: cream on --red fails for small text */
+  button.menu-row:focus-visible { outline-offset: -4px; outline-color: var(--cream); }
+}
+
+/* Desktop, live: pinned category column on the left, rows on the right, each category about 85vh of scroll. */
+@media (min-width: 900px) {
+  .menu[data-live] .menu-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 48px; }
+  .menu[data-live] .menu-list { max-width: none; }
+  .menu[data-live] .menu-title { padding-bottom: 0; font-size: 1.5rem; }
+  .menu[data-live] .menu-pin { display: block; position: sticky; top: var(--header-h); height: calc(100svh - var(--header-h)); }
+  .menu[data-live] .menu-cat { min-height: 85vh; padding: 32px 0 0; }
+  .menu[data-live] .menu-head { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); } /* the pinned column shows it */
+  .menu-pin-name { position: absolute; left: 0; top: 32px; margin: 0; display: flex; flex-direction: column; gap: 12px; clip-path: inset(0 0 100% 0); }
+  .menu-pin-name span { font-size: clamp(5rem, 11vw, 11rem); }
+  .menu-pin-name[data-active] { clip-path: inset(0); transition: clip-path 240ms var(--ease-snap); } /* only the incoming name animates */
+
+  /* Rows come up from a hard edge, top to bottom, once (reveals.tsx sets data-state). */
+  .menu[data-live] ul[data-state] li > .menu-row { transition: transform 600ms var(--ease-out) calc(var(--i) * 60ms); }
+  .menu[data-live] ul[data-state="armed"] li > .menu-row { transform: translateY(101%); }
+}
+
+@media (max-width: 899px), (pointer: coarse) {
+  .menu-head { position: sticky; top: var(--header-h); z-index: 2; } /* the only sticky element on small screens */
+}
+@media (max-width: 639px) {
+  .menu-row { column-gap: 12px; padding-inline: 0; }
+  .menu-name { font-size: 1.0625rem; }
+  .menu-price { font-size: 1.625rem; }
+}
+@media (prefers-reduced-motion: reduce) { .menu-expand { transition: none; } }

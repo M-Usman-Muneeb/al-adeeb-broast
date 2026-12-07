@@ -29,6 +29,10 @@ os.makedirs(os.path.dirname(WOFF), exist_ok=True)
 opts = subset.Options(); opts.flavor = "woff"; opts.layout_features = ["kern", "liga", "lnum", "tnum"]; opts.notdef_outline = True
 sub = subset.Subsetter(opts); sub.populate(unicodes=list(range(0x20, 0x7f)) + [0xa0, 0x2013, 0x2014, 0x2018, 0x2019, 0x201c, 0x201d, 0x2022, 0x2026])
 f2 = TTFont(INST); sub.subset(f2); f2.flavor = "woff"; f2.save(WOFF)
+# Menu prices are set at weight 800 (docs/scroll-script.md, beat 3): only the characters of "Rs. 1,050".
+PRICE = os.path.join(ROOT, "app/fonts/BigShouldersDisplay-800-price.woff")
+p800 = subset.Subsetter(opts); p800.populate(text="Rs. ,0123456789")
+f8 = instancer.instantiateVariableFont(TTFont(SRC), {"wght": 800}); p800.subset(f8); f8.flavor = "woff"; f8.save(PRICE)
 upm = font["head"].unitsPerEm
 gs = font.getGlyphSet()
 cmap = font.getBestCmap()

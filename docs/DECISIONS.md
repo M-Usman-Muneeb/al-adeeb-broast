@@ -20,3 +20,4 @@
 - 2026-12-07 Heat: a 2D canvas of at most 60 hard-edged specks, cursor movement only. No Three.js.
 - 2026-12-07 The four dish shadows are drawn by the page (CSS mask of the same image) instead of baked, so they can shift on hover.
 - 2026-12-07 Beat 2 is "the exploded meal" (replaces the shutters-and-landing beat). The box's buns are masked out so they can fly; one garlic dip stays in the box (removing it left a hole) and one flies, so the count stays 2. The drink is an add-on: "Add a drink, Rs. 150", placed apart from the meal (revised the same day).
+- 2026-12-07 Phase 7 build: menu is server-rendered sections with a CSS sticky column (no second ScrollTrigger pin); hover preview, tap-to-expand, reveals and magnet are plain code plus GSAP quickTo (no `motion` library). Small text on hover sits on `--red-deep`.

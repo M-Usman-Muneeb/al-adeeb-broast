@@ -1,9 +1,8 @@
 "use client";
 import { useEffect, useId, useRef, useState } from "react";
-import brand from "@/data/brand.json";
 
 /** Order button + plain two-link list (Hussainabad, DHA) from data/brand.json foodpandaUrl. No animation yet (Phase 6). */
-export function OrderMenu() {
+export function OrderMenu({ branches }: { branches: { id: string; name: string; foodpandaUrl: string }[] }) {
   const [open, setOpen] = useState(false);
   const root = useRef<HTMLDivElement>(null);
   const panelId = useId();
@@ -36,7 +35,7 @@ export function OrderMenu() {
         <div id={panelId} className="order-panel">
           <p className="order-panel-title">Order on Foodpanda</p>
           <ul>
-            {brand.branches.map((b) => (
+            {branches.map((b) => (
               <li key={b.id}>
                 <a href={b.foodpandaUrl} target="_blank" rel="noopener noreferrer">
                   {b.name}

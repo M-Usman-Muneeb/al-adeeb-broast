@@ -1,0 +1,35 @@
+{
+ "environment": "headless desktop Chromium on a Mac, unthrottled. Not an Android phone.",
+ "1440-pinned-column-with-hover-preview": {
+  "seconds": 15.3,
+  "scrollPx": 4637,
+  "frames": 911,
+  "avgFps": 59.7,
+  "p50ms": 16.7,
+  "p95ms": 16.7,
+  "maxMs": 116.6,
+  "over20ms": 1,
+  "over33ms": 1,
+  "scriptMsPerFrame": 0.36,
+  "recalcStyleMsPerFrame": 0.12,
+  "layoutMsPerFrame": 0.01,
+  "taskMsPerFrame": 1.73,
+  "cls": 0
+ },
+ "390-touch-context-sticky-headings": {
+  "seconds": 3.2,
+  "scrollPx": 1882,
+  "frames": 187,
+  "avgFps": 59.3,
+  "p50ms": 16.7,
+  "p95ms": 16.7,
+  "maxMs": 16.8,
+  "over20ms": 0,
+  "over33ms": 0,
+  "scriptMsPerFrame": 0.07,
+  "recalcStyleMsPerFrame": 0.03,
+  "layoutMsPerFrame": 0,
+  "taskMsPerFrame": 0.47,
+  "cls": 0
+ }
+}

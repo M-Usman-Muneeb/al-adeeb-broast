@@ -1,0 +1,48 @@
+/* Beat 4: two branches, asymmetric. Wide ink block, narrower cream block set lower. */
+.branches { background: var(--red); color: var(--cream); padding: 64px var(--edge) 112px; overflow-x: clip; scroll-margin-top: var(--header-h); }
+.branches-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
+.branches-title { margin: 0; font-size: clamp(3rem, 7vw, 6rem); }
+.branches-late { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.1; } /* 24px: large text on --red */
+.branches-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; }
+.branch-wrap:nth-child(2) { margin-top: 128px; }
+.branch { display: flex; flex-direction: column; align-items: flex-start; gap: 20px; padding: clamp(24px, 4vw, 56px); }
+.branch--ink { background: var(--ink); color: var(--cream); min-height: 460px; }
+.branch--cream { background: var(--cream); color: var(--ink); min-height: 380px; }
+.branch-name { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(2.75rem, 6.4vw, 6.5rem); font-weight: 900; line-height: 0.9; text-transform: uppercase; overflow-wrap: anywhere; }
+.branch-line { margin: 0; max-width: 40ch; font-size: 1.25rem; line-height: 1.45; text-wrap: pretty; }
+.branch-todo { margin: 0; padding: 6px 10px; border: 2px dashed currentColor; font-size: 0.8125rem; } /* development only */
+.branch-order { display: inline-flex; align-items: center; min-height: 56px; margin-top: auto; padding-inline: 28px; font-size: 1.0625rem; font-weight: 600; text-decoration: none; }
+.branch--ink .branch-order { background: var(--cream); color: var(--ink); }
+.branch--cream .branch-order { background: var(--ink); color: var(--cream); }
+.branch--cream :focus-visible { outline-color: var(--ink); }
+
+@media (hover: hover) and (pointer: fine) {
+  @media (prefers-reduced-motion: no-preference) {
+    .branch { transition: background-color 150ms var(--ease-snap), color 150ms var(--ease-snap); }
+    .branch .branch-order { transition: background-color 150ms var(--ease-snap), color 150ms var(--ease-snap), translate 150ms var(--ease-snap); }
+    .branch--ink:hover, .branch--ink:focus-within { background: var(--red-deep); }
+    .branch--cream:hover, .branch--cream:focus-within { background: var(--ink); color: var(--cream); }
+    .branch--cream:hover .branch-order, .branch--cream:focus-within .branch-order { background: var(--cream); color: var(--ink); }
+    .branch--cream:focus-within :focus-visible { outline-color: var(--cream); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .branch:hover, .branch:focus-within { outline: 4px solid var(--cream); outline-offset: 4px; }
+  }
+}
+
+/* Enter once, from opposite edges, hard clip (reveals.tsx sets data-state). Small screens: a short fade up. */
+@media (min-width: 900px) and (prefers-reduced-motion: no-preference) {
+  .branch-wrap[data-state] .branch { transition: clip-path 600ms var(--ease-out), background-color 150ms var(--ease-snap), color 150ms var(--ease-snap); }
+  .branch-wrap[data-state="armed"] .branch { clip-path: inset(0 100% 0 0); }
+  .branch-wrap[data-reveal="from-right"][data-state="armed"] .branch { clip-path: inset(0 0 0 100%); }
+}
+@media (max-width: 899px) {
+  .branches-grid { grid-template-columns: minmax(0, 1fr); }
+  .branch-wrap:nth-child(2) { margin-top: 0; }
+  .branch--ink, .branch--cream { min-height: 0; }
+  .branch-order { align-self: stretch; justify-content: center; margin-top: 8px; }
+}
+@media (max-width: 899px) and (prefers-reduced-motion: no-preference) {
+  .branch-wrap[data-state] .branch { transition: opacity 300ms var(--ease-out), translate 300ms var(--ease-out); }
+  .branch-wrap[data-state="armed"] .branch { opacity: 0; translate: 0 32px; }
+}

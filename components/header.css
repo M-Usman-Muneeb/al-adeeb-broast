@@ -62,6 +62,8 @@
     display: block; position: fixed; inset: auto 0 0 0; z-index: 30; height: var(--bar-h);
     background: var(--ink); border-top: 2px solid var(--ink);
   }
+  .order-bar { transition: translate 240ms var(--ease-snap), visibility 240ms; }
+  .order-bar[data-away] { translate: 0 100%; visibility: hidden; } /* beat 5 and the footer carry their own links */
   .bar-links { height: 100%; gap: 2px; }
   .bar-links li { flex: 1; }
   .bar-links a { height: 100%; min-height: 0; padding-inline: 8px; background: var(--cream); color: var(--ink); }

@@ -14,6 +14,8 @@ const display = localFont({
   display: "swap",
   preload: true,
 });
+// Menu prices only (weight 800, digits subset); not preloaded, it is far below the first screen.
+const price = localFont({ src: "./fonts/BigShouldersDisplay-800-price.woff", weight: "800", variable: "--font-price", display: "swap", preload: false });
 const body = Schibsted_Grotesk({
   weight: ["400", "500", "600"],
   subsets: ["latin"],
@@ -28,7 +30,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${display.variable} ${body.variable}`}>
+    <html lang="en" className={`${display.variable} ${price.variable} ${body.variable}`}>
       <body>
         {children}
         <SmoothScroll />
