@@ -113,9 +113,19 @@ for (const [name, opts] of [["1440x900", D], ["1280x720", { viewport: { width: 1
     const clash = [];
     text.forEach((a, i) => text.slice(i + 1).forEach((c) => { const x = a.getBoundingClientRect(), y = c.getBoundingClientRect(); if (x.left < y.right && y.left < x.right && x.top < y.bottom && y.top < x.bottom) clash.push(`${a.dataset.key || a.className} x ${c.dataset.key || c.className}`); }));
     const up = [...document.querySelectorAll(".x-item img")].filter((i) => i.getBoundingClientRect().width > i.naturalWidth + 0.5).map((i) => i.src.split("/").pop());
-    return { off, clash, up, animations: document.getAnimations().length, live: document.querySelector("[data-exploded]").hasAttribute("data-live"), over: document.documentElement.scrollWidth - innerWidth };
+    // no leader line crosses the box, except the chicken's, which points into it
+    const box = document.querySelector(".x-box").getBoundingClientRect();
+    const svg = [...document.querySelectorAll(".x-lines")].find(vis), s = svg.getBoundingClientRect(), vb = svg.viewBox.baseVal;
+    const crossing = [...svg.querySelectorAll("line")].filter((l) => l.dataset.line !== "0.64").filter((l) => {
+      for (let i = 0; i <= 60; i++) {
+        const t = i / 60, x = s.left + ((l.x1.baseVal.value + (l.x2.baseVal.value - l.x1.baseVal.value) * t) / vb.width) * s.width, y = s.top + ((l.y1.baseVal.value + (l.y2.baseVal.value - l.y1.baseVal.value) * t) / vb.height) * s.height;
+        if (x > box.left && x < box.right && y > box.top && y < box.bottom) return true;
+      }
+      return false;
+    }).length;
+    return { crossing, off, clash, up, animations: document.getAnimations().length, live: document.querySelector("[data-exploded]").hasAttribute("data-live"), over: document.documentElement.scrollWidth - innerWidth };
   });
-  check(`${name} static layout (reduced motion): on screen, no overlaps, nothing upscaled`, !r.off.length && !r.clash.length && !r.up.length && !r.over && !r.live && !r.animations, JSON.stringify(r));
+  check(`${name} static layout (reduced motion): on screen, no overlaps, nothing upscaled`, !r.crossing && !r.off.length && !r.clash.length && !r.up.length && !r.over && !r.live && !r.animations, JSON.stringify(r));
   await ctx.close();
 }
 await b.close();

@@ -74,7 +74,7 @@ Brief approved 2026-12-07. Replaces "letters open, three dishes land".
 | Pin progress | What happens |
 |---|---|
 | 0 to 8 | Hold: the closed box (as in the hero), "Half Broast Rs. 1,900". |
-| 8 to 62 | The box opens: two buns come out from behind the chicken to the upper right, one garlic dip to the lower right, fries to the upper left, one after another. A drink slides in from the left edge (it is not in the box). |
+| 8 to 62 | The box opens: two buns come out from behind the chicken to the upper right, one garlic dip to the lower right, fries to the upper left, one after another. A drink, an add-on, slides in from the left edge and sits apart in the bottom-left corner. |
 | after each part settles | A thin ink leader line draws to it and its hard-edged label wipes in from a hard edge (desktop) or cuts in (touch). |
 | 56 to 68 | The chicken's label ("1 leg, 1 thigh, 1 wing, 1 chest"). |
 | 80 to 100 | "Two branches. Pick yours." and the two Order buttons. Hold. |
@@ -83,11 +83,11 @@ Brief approved 2026-12-07. Replaces "letters open, three dishes land".
 | Part | Label | Price line |
 |---|---|---|
 | Box | Half Broast | Rs. 1,900 |
-| Chicken | 1 leg, 1 thigh, 1 wing, 1 chest | none |
+| Chicken | "1 leg, 1 thigh" / "1 wing, 1 chest" (two lines at every size) | none |
 | Buns | 2 buns | Extra Bun Rs. 50 each |
-| Dips | 2 garlic dips (lines to the flown cup and the one still in the box) | Garlic Dip Rs. 130 each |
+| Dips | 2 included (one line, to the cup that flew out; no line crosses the box) | Garlic Dip Rs. 130 each |
 | Fries | Fries | Plain Fries Rs. 130 |
-| Drink | Dew, "not in the box" | Rs. 150 |
+| Drink (add-on, no leader line) | Add a drink | Rs. 150 |
 
 - **Pictures:** the box is the campaign cutout; for the open state its two buns are masked away (no inpainting), and one dip and the bed of fries stay in it. Bun, dip, fries and drink are cutouts of the menu photos, none shown above native size.
 - **Cursor (desktop):** once settled (from 66 percent), the box and parts tilt up to 6 degrees toward the cursor; the box's shadow shifts the other way. Leader lines and labels stay put.
@@ -161,7 +161,7 @@ Tier B (Three.js signature element) is **not part of this script**. If wanted la
 
 ## 5. Open facts and decisions this script depends on
 
-- **Half Broast has no drink** in `data/menu.json` `includes`; beat 2 shows Dew marked "not in the box". Confirm with the owner.
+- Half Broast has no drink in `data/menu.json` `includes`; beat 2 offers one as an add-on ("Add a drink").
 
 - Hussainabad address conflict, hours, phone/WhatsApp, tagline ("Broast Ka Boss" is on the campaign image but `data/brand.json` tagline is `TODO(owner)`): see `docs/PROGRESS.md` Open facts. The script uses none of them.
 - Price note ("prices may vary on Foodpanda"): still open in `docs/DECISIONS.md`.
