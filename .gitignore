@@ -56,3 +56,5 @@ docs/qa/hero/*.html
 !docs/qa/hero/swap-test-*.png
 docs/qa/beat2/*.png
 docs/qa/phase7/*.png
+
+__pycache__/

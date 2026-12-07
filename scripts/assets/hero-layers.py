@@ -9,18 +9,15 @@ same padding and the page draws the shadow as a CSS mask of the same file, so it
 Outputs public/images/hero/layers/*.{avif,webp}, components/hero/layers.generated.ts, contact sheets in docs/qa/hero/.
 Log: docs/qa/hero-layers.log
 Run: scripts/assets/.venv/bin/python scripts/assets/hero-layers.py"""
-import json, os
-ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
-os.environ["U2NET_HOME"] = os.path.join(ROOT, "scripts/assets/.models")
+import json, os, sys
+sys.path.insert(0, os.path.dirname(__file__))
+from cutlib import ROOT, INK, main_blobs, poly_mask, cut, shadowed  # shared with menu-cutouts.py
 import numpy as np
-from PIL import Image, ImageDraw, ImageFilter
-from rembg import remove, new_session
-from scipy import ndimage
+from PIL import Image, ImageDraw
 
 SRC = os.path.join(ROOT, "public/source/originals/brand/logo.jpeg")
 OUT = os.path.join(ROOT, "public/images/hero/layers")
 PREV = os.path.join(ROOT, "docs/qa/hero")
-INK = (0x16, 0x00, 0x01)
 os.makedirs(OUT, exist_ok=True); os.makedirs(PREV, exist_ok=True)
 
 # id: (crop box, keep polygon, max CSS width on screen, CSS shadow offset). Polygons are in source-image px.
@@ -70,47 +67,7 @@ BUNS = [(366,0),(367,33),(385,52),(383,68),(374,84),(372,110),(374,128),(379,143
         (423,147),(437,152),(452,160),(461,172),(473,182),(480,196),(485,212),(489,227),(495,217),(502,211),(514,205),
         (536,200),(560,199),(583,203),(601,209),(614,214),(640,190),(640,0)]
 
-sess = new_session("u2net")
 log = ["model=u2net"]
-
-def main_blobs(alpha, min_frac=0.04):
-    """Drop stray islands: keep components at least min_frac of the largest, with a 3px soft rim."""
-    lab, n = ndimage.label(alpha > 110)
-    if n == 0:
-        return alpha
-    sizes = ndimage.sum(np.ones_like(lab), lab, range(1, n + 1))
-    keep = np.isin(lab, [i + 1 for i, s in enumerate(sizes) if s >= sizes.max() * min_frac])
-    keep = ndimage.binary_dilation(keep, iterations=3)
-    return np.where(keep, alpha, 0).astype(np.uint8)
-
-def poly_mask(size, pts, ox, oy):
-    s = 4  # supersample for an antialiased cut line
-    m = Image.new("L", (size[0] * s, size[1] * s), 0)
-    ImageDraw.Draw(m).polygon([((x - ox) * s, (y - oy) * s) for x, y in pts], fill=255)
-    return np.asarray(m.resize(size, Image.LANCZOS))
-
-def cut(rgb, keep=None, trace=None, trace_only=False):
-    a = np.asarray(remove(rgb, session=sess).convert("RGBA"))[..., 3].astype(float)
-    # firm up the matte: u2net leaves a faint halo of backdrop colour
-    a = np.clip((a - 40) * (255.0 / 190), 0, 255)
-    if trace is not None:
-        a = trace.astype(float) if trace_only else np.maximum(a, trace)
-    if keep is not None:
-        a = a * (keep / 255.0)
-    a = main_blobs(a.astype(np.uint8))
-    a = np.where(ndimage.binary_fill_holes(a > 128) & (a <= 128), 255, a).astype(np.uint8)
-    rgba = rgb.convert("RGBA")
-    rgba.putalpha(Image.fromarray(a))
-    return rgba.crop(Image.fromarray(a).point(lambda v: 255 if v > 16 else 0).getbbox())
-
-def shadowed(img, off, bake=True):
-    w, h = img.size
-    sil = img.getchannel("A").point(lambda v: 255 if v > 128 else 0).filter(ImageFilter.GaussianBlur(0.6))
-    canvas = Image.new("RGBA", (w + off, h + off), (0, 0, 0, 0))
-    if bake:
-        canvas.paste(Image.new("RGBA", (w, h), INK + (255,)), (off, off), sil)
-    canvas.alpha_composite(img, (0, 0))
-    return canvas
 
 meta, pieces = {}, {"big": [], "small": []}
 
