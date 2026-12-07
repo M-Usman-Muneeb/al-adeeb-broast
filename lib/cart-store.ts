@@ -81,7 +81,7 @@ export const cart = {
   add(id: string) {
     const item = itemById(id);
     if (!item) return;
-    if (!state.branch) return set({ picker: id, notice: null });
+    if (!state.branch) return set({ picker: id, notice: null, announce: "" });
     if (!soldAt(item, state.branch)) return set({ announce: say(`${item.name} is ${item.branches.length === 1 ? BRANCH_NAME[item.branches[0] as BranchId] : ""} only.`) });
     const qty = (state.lines.find((l) => l.id === id)?.qty ?? 0) + 1;
     if (qty > MAX_QTY) return;
@@ -120,7 +120,7 @@ export const cart = {
     try { if (old) localStorage.removeItem(cartKey(old)); } catch { /* ignore */ }
     set({ branch, lines, notice, announce: say(`Branch: ${BRANCH_NAME[branch]}. ${notice ?? ""} ${summary(lines, branch)}`.replace(/\s+/g, " ")) }, true);
   },
-  open(view: View = "cart") { set({ drawer: true, view, notice: null }); },
+  open(view: View = "cart") { set({ drawer: true, view, notice: null, announce: "" }); }, // nothing stale is read on open
   close() { set({ drawer: false, view: "cart" }); },
   view(view: View) { set({ view }); },
   cancelPick() { set({ picker: null, notice: null }); },

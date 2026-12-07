@@ -61,7 +61,7 @@ function fly(id: string) {
   copy.animate(
     [
       { transform: `translate(0, 0) scale(${k})` },
-      { transform: `translate(${dx}px, ${dy}px) scale(${Math.min(k, 40 / Math.max(a.width, a.height))})`, opacity: 0.6 },
+      { transform: `translate(${dx}px, ${dy}px) scale(${Math.min(k, 40 / Math.max(a.width, a.height))})` },
     ],
     { duration: 400, easing: "cubic-bezier(0.64, 0, 0.78, 0)" },
   ).finished.finally(() => copy.remove());
@@ -85,14 +85,16 @@ export function CartRoot({ branches }: { branches: Branch[] }) {
   const branch = branches.find((b) => b.id === s.branch);
   const heading = useRef<HTMLHeadingElement>(null);
 
-  useEffect(() => cart.onAdded(fly), []);
+  // after React has committed: on a phone the first add is what turns the bar into the cart target
+  useEffect(() => cart.onAdded((id) => requestAnimationFrame(() => fly(id))), []);
   useEffect(() => { if (s.drawer) heading.current?.focus(); }, [s.view, s.drawer]);
 
   return (
     <>
-      <p className="sr-only" aria-live="polite" aria-atomic="true">{s.announce}</p>
+      <p className="sr-only" aria-live="polite" aria-atomic="true">{s.drawer || s.picker !== null ? "" : s.announce}</p>
 
       <dialog ref={picker} className="picker" aria-labelledby="picker-title">
+        <p className="sr-only" aria-live="polite" aria-atomic="true">{s.picker !== null ? s.announce : ""}</p>
         <h2 id="picker-title" className="picker-title">Which branch?</h2>
         <p className="picker-line">Same prices at both. You can change it in the cart.</p>
         {s.notice && <p className="cart-notice" role="status">{s.notice}</p>}
@@ -107,6 +109,8 @@ export function CartRoot({ branches }: { branches: Branch[] }) {
       </dialog>
 
       <dialog ref={drawer} className="drawer" aria-labelledby="drawer-title">
+        {/* inside the dialog: while it is modal, the page (and any live region in it) is inert and goes unheard */}
+        <p className="sr-only" aria-live="polite" aria-atomic="true">{s.drawer ? s.announce : ""}</p>
         {s.view === "cart" || ORDERING_LIVE ? (
           <div className="drawer-in">
             <header className="drawer-head">

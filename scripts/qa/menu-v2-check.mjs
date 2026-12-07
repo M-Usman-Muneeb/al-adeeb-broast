@@ -63,7 +63,8 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   await p.click('#dish-half-broast >> xpath=ancestor::article//button[contains(@class,"add-btn")]');
   await p.waitForSelector("dialog.picker[open]");
   await p.click('dialog.picker >> text="Hussainabad"');
-  await p.waitForTimeout(300);
+  ok(await p.waitForSelector("img.fly", { state: "attached", timeout: 1500 }).then(() => true, () => false), `${name}: first add flies a cutout copy to the cart`);
+  await p.waitForTimeout(500);
   ok(await p.evaluate(() => !!document.querySelector('[aria-label="Add one Half Broast"]')), `${name}: Add became a stepper`);
   for (const id of ["monster-chick", "plain-fries"]) await p.click(`#dish-${id} >> xpath=ancestor::article//button[contains(@class,"add-btn")]`);
   await p.waitForTimeout(500);
@@ -87,6 +88,15 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   await p.waitForSelector("dialog.drawer[open]");
   await p.waitForTimeout(450);
   ok((await p.textContent(".drawer-sub strong")) === want, `${name}: subtotal ${want} (priceCart = menu.json sum)`);
+  // the drawer is modal, so the page is inert: its announcements must come from a live region the AX tree still exposes
+  await p.click('dialog.drawer [aria-label="Add one Plain Fries"]');
+  await p.waitForTimeout(200);
+  const cdp = await ctx.newCDPSession(p);
+  const { nodes } = await cdp.send("Accessibility.getFullAXTree");
+  const heard = nodes.some((n) => !n.ignored && /Plain Fries added/.test(n.name?.value ?? "") );
+  ok(heard, `${name}: stepper change inside the open drawer is announced from an exposed live region`);
+  await p.click('dialog.drawer [aria-label="Remove one Plain Fries"]');
+  await p.waitForTimeout(200);
   await noTodo("drawer");
   await p.screenshot({ path: `${OUT}/${name}-cart-3-items.png` });
   await p.keyboard.press("Escape");
@@ -117,6 +127,17 @@ for (const [name, opts] of Object.entries(VIEWS)) {
 
   ok(errors.length === 0, `${name}: no console errors ${errors.join(" | ")}`);
   await ctx.close();
+}
+// other widths: header fit and the Drinks lead (7up at native size) on a short screen
+for (const [w, h] of [[768, 1024], [1024, 768], [1280, 720]]) {
+  const p = await b.newPage({ viewport: { width: w, height: h } });
+  await p.goto(BASE, { waitUntil: "networkidle" });
+  const over = await p.evaluate(() => { const hd = document.querySelector(".site-header"); return hd.scrollWidth > hd.clientWidth + 1 || document.documentElement.scrollWidth > innerWidth; });
+  ok(!over, `${w}x${h}: header and page fit without sideways overflow`);
+  await p.evaluate(() => { document.querySelectorAll(".menu img").forEach((i) => (i.loading = "eager")); document.getElementById("menu-drinks").scrollIntoView(); });
+  await p.waitForTimeout(1200);
+  await p.screenshot({ path: `${OUT}/${w}x${h}-drinks.png` });
+  await p.close();
 }
 await b.close();
 console.log(fails.length ? `\n${fails.length} FAILED` : "\nall passed");

@@ -96,7 +96,6 @@
   .cat[data-side="right"] .dish--lead { grid-column: 8 / -1; grid-row: 2; }
   .cat[data-side="right"] .cat-rest { grid-column: 1 / span 6; grid-row: 2; }
   .cat[data-single] .dish--lead { grid-column: 1 / -1; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: 32px; align-items: end; }
-  .dish--lead { position: sticky; top: calc(var(--header-h) + 88px); } /* the lead stays beside a long list (Drinks) */
 }
 
 @media (prefers-reduced-motion: reduce) {

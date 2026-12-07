@@ -9,7 +9,7 @@ import "./menu.css";
 // is data/menu.json (through lib/menu.ts). Cutouts: scripts/assets/menu-cutouts.py; never shown above native size.
 const DIR = "/images/cutouts/menu";
 /** Largest box a picture may fill, CSS px: [width, height]. Bottles are tall, so height caps them too. */
-const BOX = { lead: [400, 420], rest: [300, 260], phone: [400, 360] } as const;
+const BOX = { lead: [400, 600], rest: [300, 260], phone: [400, 600] } as const; // leads (7up: 145 x 566) at native size
 
 function fit(id: string, [bw, bh]: readonly [number, number]) {
   const { w, h, css } = CUTOUTS[id];
