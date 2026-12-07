@@ -1,12 +1,10 @@
-// Hero v2 layout facts at several viewports, plus screenshots at 1440 and 390 (docs/qa/hero/v2-*.png).
+// Hero layout facts at several viewports, plus screenshots at 1440 and 390 (docs/qa/hero/layout-*.png).
 // Reports: is the strip on the first screen, horizontal overflow, share of each letter's box covered by pieces
 // (bounding boxes, so it over-counts transparent corners), displayed piece sizes vs native, images fetched.
 // Run: PLAYWRIGHT_BROWSERS_PATH=0 node scripts/qa/hero-layout-check.mjs  (against `next start`)
 import { chromium } from "playwright";
 const BASE = process.env.BASE || "http://localhost:3100";
-const VARIANT = process.env.VARIANT || ""; // A or B: loads ?letters=VARIANT and names screenshots v3-VARIANT-*
-const URL_ = VARIANT ? `${BASE}/?letters=${VARIANT}` : BASE;
-const PREFIX = VARIANT ? `v3-${VARIANT}` : "v2";
+const PREFIX = "layout";
 const VIEWS = [
   ["1440", { viewport: { width: 1440, height: 900 } }, true],
   ["390", { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 }, true],
@@ -20,7 +18,7 @@ for (const [name, opts, shot] of VIEWS) {
   const p = await ctx.newPage();
   const imgs = [];
   p.on("response", async (r) => { if (r.request().resourceType() === "image" && r.url().startsWith("http")) { try { imgs.push((await r.body()).length); } catch {} } });
-  await p.goto(URL_, { waitUntil: "networkidle" });
+  await p.goto(BASE, { waitUntil: "networkidle" });
   await p.waitForTimeout(1500);
   const r = await p.evaluate(() => {
     const box = (e) => e.getBoundingClientRect();
@@ -44,7 +42,7 @@ for (const [name, opts, shot] of VIEWS) {
     return {
       stripBottom: Math.round(strip.bottom), fold: Math.round(fold), xOverflow: document.documentElement.scrollWidth - innerWidth,
       coveredPct: "BROAST".split("").map((c, i) => `${c}:${letters[i]}`).join(" "),
-      tags, variant: document.querySelector("[data-hero]").dataset.letters, pieces: sizes.length, upscaled: sizes.filter((s) => s.over).map((s) => s.id),
+      tags, pieces: sizes.length, upscaled: sizes.filter((s) => s.over).map((s) => s.id),
       sizes: sizes.map((s) => `${s.id} ${s.long}`).join(", "),
     };
   });

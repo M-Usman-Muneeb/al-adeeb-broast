@@ -6,7 +6,7 @@ import { writeFileSync } from "node:fs";
 const BASE = process.env.BASE || "http://localhost:3100";
 const SLOW4G = { offline: false, latency: 150, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 };
 const b = await chromium.launch();
-const out = {};
+const out = { environment: "headless desktop Chromium on a Mac; throttled runs are CDP emulation. Not an Android phone." };
 
 async function load(name, ctxOpts, { throttle }) {
   const ctx = await b.newContext(ctxOpts); const p = await ctx.newPage(); const cdp = await ctx.newCDPSession(p);
@@ -31,13 +31,14 @@ async function load(name, ctxOpts, { throttle }) {
 async function frames(name, ctxOpts, desktop) {
   const ctx = await b.newContext(ctxOpts); const p = await ctx.newPage(); const cdp = await ctx.newCDPSession(p);
   await cdp.send("Performance.enable");
-  await p.goto(BASE, { waitUntil: "networkidle" }); await p.waitForTimeout(1500);
+  await p.goto(BASE, { waitUntil: "networkidle" }); await p.waitForTimeout(2500); // past the intro
   await p.evaluate(() => { window.__f = []; let last = performance.now(); const tick = (t) => { window.__f.push(t - last); last = t; window.__raf = requestAnimationFrame(tick); }; window.__raf = requestAnimationFrame(tick); });
   const m = async () => Object.fromEntries((await cdp.send("Performance.getMetrics")).metrics.map((x) => [x.name, x.value]));
   const a = await m(); const t0 = Date.now();
   if (desktop) {
     for (let i = 0; i < 3; i++) { // cursor sweep across the word, wheel scroll down and back (Lenis path)
-      await p.mouse.move(60, 560, { steps: 40 }); await p.mouse.move(1380, 560, { steps: 80 }); await p.mouse.move(700, 450, { steps: 40 });
+      await p.mouse.move(60, 250, { steps: 40 }); await p.mouse.move(1380, 250, { steps: 80 }); // over the dishes: tilt and specks
+      await p.mouse.move(1380, 560, { steps: 20 }); await p.mouse.move(60, 560, { steps: 80 }); await p.mouse.move(700, 450, { steps: 40 });
       for (let k = 0; k < 12; k++) { await p.mouse.wheel(0, 90); await p.waitForTimeout(40); }
       await p.waitForTimeout(500);
       for (let k = 0; k < 12; k++) { await p.mouse.wheel(0, -90); await p.waitForTimeout(40); }

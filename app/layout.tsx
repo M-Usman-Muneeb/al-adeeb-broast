@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Instrument_Sans } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
@@ -14,7 +14,7 @@ const display = localFont({
   display: "swap",
   preload: true,
 });
-const body = Instrument_Sans({
+const body = Schibsted_Grotesk({
   weight: ["400", "500", "600"],
   subsets: ["latin"],
   variable: "--font-body",

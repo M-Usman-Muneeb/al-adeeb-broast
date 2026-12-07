@@ -1,85 +1,151 @@
 "use client";
 import { useEffect } from "react";
 import { isFinePointer, loadEngine, prefersReducedMotion } from "../motion/engine";
+import { createHeat } from "./heat";
+import { createPicker, type Drift } from "./hit";
 
-const DRIFT_X = 24; // px, max, against the cursor
-const DRIFT_Y = 14;
-const SCROLL_DRIFT = -40; // px over the first 100vh
-const TAP_MS = 600;
+// Cursor depth, px at the desktop design width, per unit of pointer offset from the viewport centre (-1..1).
+// Pieces move against the cursor, the word (least) with it.
+const DEPTH: Record<string, [number, number]> = { small: [-18, -12], large: [-10, -6], word: [5, 3] };
+const TILT = 6; // degrees
+const SHADE = 10; // px the dish shadow shifts away from the cursor
+const TAP_MS = 900;
 
-/** Wires beat 1: cursor-reactive plate drift, scroll drift, zoom origin per hovered letter, tap on touch. Renders nothing. */
+/** Wires beat 1: cursor depth, dish and letter hover, heat specks, scroll drift, tap on touch. Renders nothing. */
 export function HeroMotion() {
   useEffect(() => {
     const root = document.querySelector<HTMLElement>("[data-hero]");
-    if (!root || prefersReducedMotion()) return; // reduced motion: static hero, nothing attached
-    const word = root.querySelector<HTMLElement>(".hero-word")!;
+    if (!root) return;
+    const scene = root.querySelector<HTMLElement>(".hero-scene")!;
+    const canvas = root.querySelector<HTMLCanvasElement>(".hero-heat")!;
     const fine = isFinePointer();
+    const still = prefersReducedMotion(); // static hero: hover and tap only switch outlines on
+    const mobile = matchMedia("(max-width: 639px)");
     const off: Array<() => void> = [];
-    const pos = { x: 0, y: 0, s: 0 };
-    let dirty = false;
-    // Written straight to the six plates, not as a CSS variable on the word: an inherited variable restyles the whole subtree.
-    // `translate` composes with the per-letter `transform` in hero.css.
-    const plates = Array.from(root.querySelectorAll<HTMLElement>(".hl-plate"));
-    const apply = () => {
-      const t = `${pos.x.toFixed(2)}px ${(pos.y + pos.s).toFixed(2)}px`;
-      for (const plate of plates) plate.style.translate = t;
-      dirty = false;
+    const listen = <K extends keyof HTMLElementEventMap>(el: HTMLElement, type: K, fn: (e: HTMLElementEventMap[K]) => void) => {
+      el.addEventListener(type, fn, { passive: true });
+      off.push(() => el.removeEventListener(type, fn));
     };
-    const mark = () => { if (!dirty) { dirty = true; requestAnimationFrame(apply); } };
 
-    // Pointer: attach now, before gsap arrives, so the first move is never missed.
-    let tx = 0, ty = 0, setX: ((v: number) => void) | null = null, setY: ((v: number) => void) | null = null;
+    // ---- drift: written straight onto each element's `translate`, never through an inherited CSS variable ----
+    const drift = new Map<HTMLElement, Drift>();
+    const movers = Array.from(root.querySelectorAll<HTMLElement>("[data-depth]"), (el) => ({
+      el, depth: DEPTH[el.dataset.depth!], rise: (el.dataset.rise ?? "0,0").split(",").map(Number),
+    }));
+    const pos = { x: 0, y: 0, p: 0 }; // pointer -1..1, scroll progress 0..1
+    let scale = 1, dirty = false;
+    const apply = () => {
+      if (!dirty) return;
+      dirty = false;
+      for (const { el, depth, rise } of movers) {
+        const d = { x: pos.x * depth[0] * scale, y: pos.y * depth[1] * scale - pos.p * rise[mobile.matches ? 1 : 0] * scale };
+        drift.set(el, d);
+        el.style.translate = `${d.x.toFixed(2)}px ${d.y.toFixed(2)}px`;
+      }
+    };
+    const mark = () => { dirty = true; };
+
+    // ---- hover and tap ----
+    const picker = createPicker(scene, drift);
+    let on: HTMLElement[] = [];
+    const release = () => {
+      for (const el of on) {
+        delete el.dataset.on;
+        el.querySelector<HTMLElement>(".face")?.style.removeProperty("transform");
+        el.querySelector<HTMLElement>(".shade")?.style.removeProperty("translate");
+      }
+      on = [];
+    };
+    const hold = (els: HTMLElement[]) => {
+      if (els[0] === on[0]) return;
+      release();
+      on = els;
+      for (const el of els) el.dataset.on = "1";
+    };
+    const tagFor = (dish: HTMLElement) => scene.querySelector<HTMLElement>(`.tag[data-for="${dish.dataset.id}"]`)!;
+    const letterAt = (target: EventTarget | null) => (target as Element | null)?.closest?.(".hl-hit")?.parentElement ?? null;
+
+    const heat = createHeat(canvas, ["--cream", "--flame"].map((v) => getComputedStyle(root).getPropertyValue(v).trim()));
+    let canvasAt = { x: 0, y: 0 };
+    const measure = () => {
+      scale = scene.offsetWidth / Number(mobile.matches ? scene.dataset.wm : scene.dataset.wd);
+      picker.measure();
+      const r = canvas.getBoundingClientRect();
+      canvasAt = { x: r.left + scrollX, y: r.top + scrollY };
+      if (fine && !still) heat.resize();
+      mark();
+    };
+    const sizes = new ResizeObserver(measure);
+    sizes.observe(scene);
+    sizes.observe(root);
+    for (const piece of scene.querySelectorAll<HTMLElement>(".piece")) sizes.observe(piece); // height arrives with the image
+    off.push(() => sizes.disconnect(), () => heat.stop(), release);
+
+    let aim: ((x: number, y: number) => void) | null = null;
+    let wanted = { x: 0, y: 0 };
     if (fine) {
-      const onMove = (e: PointerEvent) => {
-        tx = -(e.clientX / innerWidth - 0.5) * 2 * DRIFT_X;
-        ty = -(e.clientY / innerHeight - 0.5) * 2 * DRIFT_Y;
-        setX?.(tx); setY?.(ty);
+      let mouse: { x: number; y: number; target: EventTarget | null } | null = null;
+      const hover = () => {
+        if (!mouse) return;
+        const x = mouse.x + scrollX, y = mouse.y + scrollY;
+        const hit = picker.pick(x, y);
+        const letter = hit ? null : letterAt(mouse.target);
+        if (hit?.dish) {
+          hold([hit.dish, tagFor(hit.dish)]);
+          if (still) return;
+          // Tilt toward the cursor; the shadow shifts the other way. The vector is capped so a corner never exceeds TILT.
+          let nx = hit.u * 2 - 1, ny = hit.v * 2 - 1;
+          const m = Math.max(1, Math.hypot(nx, ny));
+          nx /= m; ny /= m;
+          hit.dish.querySelector<HTMLElement>(".face")!.style.transform = `perspective(900px) rotateY(${(nx * TILT).toFixed(2)}deg) rotateX(${(-ny * TILT).toFixed(2)}deg)`;
+          hit.dish.querySelector<HTMLElement>(".shade")!.style.translate = `${(-nx * SHADE).toFixed(1)}px ${(-ny * SHADE).toFixed(1)}px`;
+        } else if (letter) hold([letter]);
+        else release();
       };
-      const onLeave = () => { tx = ty = 0; setX?.(0); setY?.(0); };
-      addEventListener("pointermove", onMove, { passive: true });
-      document.documentElement.addEventListener("pointerleave", onLeave);
-      off.push(() => removeEventListener("pointermove", onMove), () => document.documentElement.removeEventListener("pointerleave", onLeave));
-
-      // Zoom about the pointer inside the hovered window.
-      root.querySelectorAll<HTMLElement>(".hl").forEach((hl) => {
-        const hit = hl.querySelector<HTMLElement>(".hl-hit")!;
-        let rect = word.getBoundingClientRect();
-        const origin = (e: PointerEvent) => {
-          hl.style.setProperty("--ox", `${e.clientX - rect.left}px`);
-          hl.style.setProperty("--oy", `${e.clientY - rect.top}px`);
-        };
-        const enter = (e: PointerEvent) => { rect = word.getBoundingClientRect(); origin(e); };
-        hit.addEventListener("pointerenter", enter);
-        hit.addEventListener("pointermove", origin);
-        off.push(() => hit.removeEventListener("pointerenter", enter), () => hit.removeEventListener("pointermove", origin));
+      listen(root, "pointermove", (e) => {
+        mouse = { x: e.clientX, y: e.clientY, target: e.target };
+        wanted = { x: (e.clientX / innerWidth - 0.5) * 2, y: (e.clientY / innerHeight - 0.5) * 2 };
+        aim?.(wanted.x, wanted.y);
+        if (!still) heat.move(e.clientX + scrollX - canvasAt.x, e.clientY + scrollY - canvasAt.y);
+        hover();
       });
+      listen(root, "pointerleave", () => { mouse = null; wanted = { x: 0, y: 0 }; aim?.(0, 0); release(); });
+      // Scrolling under a resting cursor changes what it is over.
+      const onScroll = () => { if (mouse) { mouse.target = document.elementFromPoint(mouse.x, mouse.y); hover(); } };
+      addEventListener("scroll", onScroll, { passive: true });
+      off.push(() => removeEventListener("scroll", onScroll));
     } else {
-      // Touch: a tap plays the hover lift for 600ms, then settles.
-      root.querySelectorAll<HTMLElement>(".hl").forEach((hl) => {
-        const hit = hl.querySelector<HTMLElement>(".hl-hit")!;
-        let t = 0;
-        const tap = () => { hl.dataset.on = "1"; clearTimeout(t); t = window.setTimeout(() => delete hl.dataset.on, TAP_MS); };
-        hit.addEventListener("pointerdown", tap);
-        off.push(() => { hit.removeEventListener("pointerdown", tap); clearTimeout(t); });
+      // Touch: tapping a dish pops its tag. `click` never fires for a scroll gesture.
+      let timer = 0;
+      listen(root, "click", (e) => {
+        const dish = picker.pick(e.pageX, e.pageY)?.dish;
+        if (!dish) return;
+        release();
+        hold(still ? [dish, tagFor(dish)] : [tagFor(dish)]);
+        clearTimeout(timer);
+        timer = window.setTimeout(release, TAP_MS);
       });
+      off.push(() => clearTimeout(timer));
     }
 
     let dead = false;
-    loadEngine().then(({ gsap, ScrollTrigger }) => {
-      if (dead) return;
-      if (fine) {
-        setX = gsap.quickTo(pos, "x", { duration: 0.6, ease: "power3.out", onUpdate: mark });
-        setY = gsap.quickTo(pos, "y", { duration: 0.6, ease: "power3.out", onUpdate: mark });
-        if (tx || ty) { setX(tx); setY(ty); }
-      }
-      // Scroll drift: the plate moves a further 40px up through the windows while the hero scrolls away. Native scroll on touch.
-      const tween = gsap.to(pos, {
-        s: SCROLL_DRIFT, ease: "none", onUpdate: mark,
-        scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
+    if (!still) {
+      loadEngine().then(({ gsap }) => {
+        if (dead) return;
+        if (fine) {
+          const x = gsap.quickTo(pos, "x", { duration: 0.6, ease: "power3.out", onUpdate: mark });
+          const y = gsap.quickTo(pos, "y", { duration: 0.6, ease: "power3.out", onUpdate: mark });
+          aim = (a, b) => { x(a); y(b); };
+          if (wanted.x || wanted.y) aim(wanted.x, wanted.y);
+        }
+        const tween = gsap.to(pos, {
+          p: 1, ease: "none", onUpdate: mark,
+          scrollTrigger: { trigger: root, start: "top top", end: "bottom top", scrub: 0.6 },
+        });
+        gsap.ticker.add(apply); // runs after the tweens in the same frame; does nothing unless something changed
+        off.push(() => { gsap.ticker.remove(apply); tween.scrollTrigger?.kill(); tween.kill(); });
       });
-      off.push(() => { tween.scrollTrigger?.kill(); tween.kill(); });
-      void ScrollTrigger;
-    });
+    }
     return () => { dead = true; off.forEach((f) => f()); };
   }, []);
   return null;

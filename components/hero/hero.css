@@ -1,9 +1,6 @@
 /* Beat 1 styles. Only transform / opacity move after the intro. Cursor effects are gated to fine pointers. */
 .hero {
-  --pw: 1.06;           /* plate width as a multiple of the word box (slack for drift) */
-  --focus: 0.25;        /* which band of the plate shows: 0 = top, 1 = bottom */
-  --px: 0.5;            /* horizontal anchor of the plate: 0 = left edge flush, 0.5 = centred */
-  --sa: var(--sa-d); --pa: var(--pa-d);
+  --sa: var(--sa-d);
   --sw: var(--sw-d); --sh: var(--sh-d);   /* scene design size */
   --strip-h: 104px;
   --word-w: 1;          /* word width as a share of the scene */
@@ -15,7 +12,9 @@
 }
 .hero-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
 
-.hero-flames { position: absolute; left: 0; top: var(--header-h); width: 100%; height: calc(100% - var(--header-h) - var(--strip-h)); z-index: -1; }
+.hero-flames, .hero-heat { position: absolute; left: 0; top: var(--header-h); width: 100%; height: calc(100% - var(--header-h) - var(--strip-h)); }
+.hero-flames { z-index: -1; }
+.hero-heat { z-index: 7; pointer-events: none; } /* over the food, under the price tags */
 .flame-deep { fill: var(--red-deep); }
 .flame-hot { fill: var(--flame); }
 
@@ -32,21 +31,27 @@
   width: calc(var(--word-w) * 100%); aspect-ratio: var(--sa);
 }
 
-/* Cutouts: placed in scene design px, shadow already baked into the file. They never take pointer events. */
+/* Cutouts: placed in scene design px. They never take pointer events (hit.ts reads their alpha instead).
+   Four writers, four targets: hero-motion moves .piece (`translate`), the intro moves .drop, hover tilts .face and
+   shifts .shade. */
 .piece {
   --x: var(--dx0); --y: var(--dy0); --w0: var(--dw0);
   position: absolute; display: block; pointer-events: none; user-select: none;
   left: calc(var(--x) / var(--sw) * 100%); top: calc(var(--y) / var(--sh) * 100%);
   width: calc(var(--w0) / var(--sw) * 100%);
 }
-.piece img { display: block; width: 100%; height: auto; }
+.drop { position: relative; }
+.face { display: block; position: relative; transition: transform 150ms var(--ease-snap); }
+.face img { display: block; width: 100%; height: auto; }
+.shade {
+  position: absolute; inset: 0; background: var(--ink);
+  -webkit-mask-image: var(--mask); mask-image: var(--mask); /* prefixed pair: Chromium before 120 reads only -webkit- */
+  -webkit-mask-size: 100% 100%; mask-size: 100% 100%; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat;
+  transform: translate(var(--sx), var(--sy)); transition: translate 150ms var(--ease-snap);
+}
 .piece[data-desktop="0"] { display: none; }
 
-/* Variant B: flat cream letters, same ink offset shadow, no plate. */
-.hero[data-letters="B"] .hl-win { background: var(--cream); }
-.hero[data-letters="B"] .hl-plate { display: none; }
-
-/* Price tags: hard-edged ink labels pinned to each large dish. Static. */
+/* Price tags: hard-edged ink labels pinned to each large dish. They travel with it and pop on hover or tap. */
 .tag {
   --x: var(--dx0); --y: var(--dy0);
   position: absolute; z-index: 8; margin: 0; pointer-events: none;
@@ -54,13 +59,14 @@
   display: flex; flex-direction: column; padding: 6px 12px 8px;
   background: var(--ink); color: var(--cream); border: 2px solid var(--cream);
   box-shadow: 6px 6px 0 var(--ink); line-height: 1; white-space: nowrap;
+  transition: scale 140ms var(--ease-snap);
 }
 .tag-name { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .tag-price { margin-top: 4px; font-family: var(--font-display), system-ui, sans-serif; font-size: 2rem; font-weight: 900; }
 
-/* One letter = one window. --l/--t/--w/--h are fractions of the word box, switched per breakpoint. */
+/* One letter. --l/--t/--w/--h are fractions of the word box, switched per breakpoint. */
 .hl {
-  --l: var(--dl); --t: var(--dt); --w: var(--dw); --h: var(--dh); --fy: var(--fy-d);
+  --l: var(--dl); --t: var(--dt); --w: var(--dw); --h: var(--dh);
   position: absolute;
   left: calc(var(--l) * 100%); top: calc(var(--t) * 100%);
   width: calc(var(--w) * 100%); height: calc(var(--h) * 100%);
@@ -68,27 +74,7 @@
 .hl-hit { position: absolute; inset: 0; z-index: 2; } /* static glyph-shaped hit area, so a lifted letter never flickers */
 .hl-lift { position: absolute; inset: 0; transition: transform 180ms var(--ease-snap); }
 .hl-shadow { position: absolute; inset: 0; background: var(--ink); transform: translate(var(--shadow), var(--shadow)); pointer-events: none; }
-.hl-win { position: absolute; inset: 0; background: var(--red-deep); overflow: hidden; pointer-events: none; }
-
-/* The plate is one stage-sized picture; each window shows its own slice, so six windows read as one image. */
-.hl-plate {
-  position: absolute; left: 0; top: 0;
-  width: calc(100% / var(--w)); height: calc(100% / var(--h));
-  transform: translate(calc(var(--l) * -100%), calc(var(--t) * -100% - var(--fy) * 100%)); /* drift is added by hero-motion via `translate` */
-}
-.hl-zoom {
-  position: absolute; inset: 0;
-  transform-origin: var(--ox, 50%) var(--oy, 50%); transform: scale(var(--z, 1));
-  transition: transform 180ms var(--ease-snap);
-}
-.hl-zoom picture, .hl-zoom img { display: block; }
-.hl-zoom img {
-  position: absolute; max-width: none; user-select: none; -webkit-user-drag: none;
-  width: calc(var(--pw) * 100%);
-  height: calc(var(--pw) * var(--sa) / var(--pa) * 100%);
-  left: calc((1 - var(--pw)) * 100% * var(--px));
-  top: calc((1 - var(--pw) * var(--sa) / var(--pa)) * 100% * var(--focus));
-}
+.hl-fill { position: absolute; inset: 0; background: var(--cream); pointer-events: none; }
 
 .hero-strip {
   display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px;
@@ -104,16 +90,15 @@
 
 @media (max-width: 639px) {
   .hero {
-    --sa: var(--sa-m); --pa: var(--pa-m); --sw: var(--sw-m); --sh: var(--sh-m);
-    --pw: 2; --focus: 0; --px: 0.04; --lift: -6px; --shadow: 5px;
+    --sa: var(--sa-m); --sw: var(--sw-m); --sh: var(--sh-m);
+    --lift: -6px; --shadow: 5px;
     --word-w: 0.9; --strip-h: 92px;
     min-height: calc(100svh - var(--bar-h)); /* the fixed Order bar takes the rest of the first screen */
   }
   .hero-scene { width: min(100%, calc((100svh - var(--header-h) - var(--bar-h) - var(--strip-h) - 24px) * var(--sw) / var(--sh))); }
   .hero-scene { min-width: min(100%, 260px); }
   .hero-stage { padding: 4px var(--edge) 16px; }
-  .hl { --l: var(--ml); --t: var(--mt); --w: var(--mw); --h: var(--mh); --fy: 0; }
-  .hl[data-row="2"] { --px: 0.3; } /* AST looks at the broast box, BRO at the burger */
+  .hl { --l: var(--ml); --t: var(--mt); --w: var(--mw); --h: var(--mh); }
   .piece { --x: var(--mx0); --y: var(--my0); --w0: var(--mw0); }
   .piece[data-mobile="0"], .tag[data-mobile="0"] { display: none; }
   .piece[data-desktop="0"] { display: block; }
@@ -126,28 +111,41 @@
   .hero-strip .hero-order { display: none; } /* the fixed bottom bar carries both links on phones */
 }
 
-/* Hover and tap: lift, hard ink shadow, capped zoom. Fine pointer + motion allowed; JS adds [data-on] for a 600ms tap on touch. */
+/* Hover and tap: JS sets [data-on] on the one thing under the pointer, so a dish over a letter wins cleanly. */
 @media (prefers-reduced-motion: no-preference) {
-  @media (hover: hover) and (pointer: fine) {
-    .hl-hit:hover ~ .hl-lift { transform: translateY(var(--lift)); }
-    .hl-hit:hover ~ .hl-lift .hl-shadow { transform: translate(calc(var(--shadow) * 1.75), calc(var(--shadow) * 1.75)); }
-    .hl-hit:hover ~ .hl-lift .hl-zoom { --z: 1.1; }
-  }
   .hl[data-on] .hl-lift { transform: translateY(var(--lift)); }
   .hl[data-on] .hl-lift .hl-shadow { transform: translate(calc(var(--shadow) * 1.75), calc(var(--shadow) * 1.75)); }
-  .hl[data-on] .hl-lift .hl-zoom { --z: 1.1; }
+  .tag[data-on] { scale: 1.14; }
+  @media (hover: hover) and (pointer: fine) {
+    .piece, .tag, .hero-word { will-change: translate; }
+    .piece[data-dish] .face { will-change: transform; } /* no layer churn each time a hover starts or ends */
+    .piece[data-dish] .shade { will-change: translate; }
+  }
 
-  /* Intro, once, CSS only: starts at first paint, ends visible without JS. Windows wipe up from the baseline; the plate settles. */
+  /* Intro, once, CSS only: starts at first paint, ends visible without JS.
+     Letters wipe up from the baseline, dishes drop in, price tags snap in last. */
   .hl { animation: hl-wipe 600ms var(--ease-out) calc(var(--i) * 60ms) backwards; }
-  .hl-zoom img { animation: hl-settle 900ms var(--ease-out) backwards; }
+  .drop { animation: drop-in 600ms var(--ease-out) calc(150ms + var(--n) * 80ms) backwards; }
+  .piece[data-dish] .drop, .piece[data-id="garlic-dip"] .drop { animation-duration: 750ms; }
+  .piece[data-dish] .drop[data-solid] { animation-name: drop-solid; animation-duration: 900ms; }
+  .tag { animation: tag-in 150ms var(--ease-snap) calc(1150ms + var(--n) * 70ms) backwards; }
 }
-@keyframes hl-wipe { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
-@keyframes hl-settle { from { transform: translateY(40px); } to { transform: none; } }
+/* The negative insets keep the offset shadow inside the wipe. */
+@keyframes hl-wipe { from { clip-path: inset(calc(100% + 30px) -30px -30px -30px); } to { clip-path: inset(-30px -30px -30px -30px); } }
+@keyframes drop-in { from { translate: 0 -90px; opacity: 0; } 30% { opacity: 1; } }
+@keyframes drop-solid { from { translate: 0 -56px; } } /* no fade: an invisible element does not count as a paint */
+@keyframes tag-in { from { opacity: 0; scale: 1.4; } }
 
-/* Reduced motion: static. Hover shows a cream rim instead of movement. */
+/* Reduced motion: static. Hover and tap draw a hard outline instead of moving anything. */
 @media (prefers-reduced-motion: reduce) {
-  .hl-lift, .hl-zoom { transition: none; }
-  .hl-hit:hover ~ .hl-lift .hl-shadow { background: var(--cream); }
+  .hl-lift, .face, .shade, .tag { transition: none; }
+  /* Ink gap, then a cream ring: ink alone is too faint on the deep-red field. */
+  .hl[data-on] .hl-lift {
+    filter: drop-shadow(4px 0 0 var(--ink)) drop-shadow(-4px 0 0 var(--ink)) drop-shadow(0 4px 0 var(--ink)) drop-shadow(0 -4px 0 var(--ink))
+      drop-shadow(3px 0 0 var(--cream)) drop-shadow(-3px 0 0 var(--cream)) drop-shadow(0 3px 0 var(--cream)) drop-shadow(0 -3px 0 var(--cream));
+  }
+  .piece[data-on] .face { filter: drop-shadow(3px 0 0 var(--cream)) drop-shadow(-3px 0 0 var(--cream)) drop-shadow(0 3px 0 var(--cream)) drop-shadow(0 -3px 0 var(--cream)); }
+  .tag[data-on] { outline: 3px solid var(--cream); outline-offset: 3px; }
 }
 
 /* Placeholder below the hero so the scroll range exists for the spike. Not beat 2. */

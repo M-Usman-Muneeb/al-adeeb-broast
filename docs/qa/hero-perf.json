@@ -1,39 +1,35 @@
 {
+ "environment": "headless desktop Chromium on a Mac; throttled runs are CDP emulation. Not an Android phone.",
  "1440-unthrottled": {
   "lcp": {
-   "t": 140,
+   "t": 128,
    "url": "http://localhost:3100/images/hero/layers/half-broast.avif",
    "size": 191260,
    "el": "IMG"
   },
   "cls": 0,
   "kb": {
-   "images": 172.8,
-   "js": 190.2,
-   "css": 7,
-   "font": 39.1,
-   "doc": 9.3
+   "images": 89.6,
+   "js": 191.9,
+   "css": 7.2,
+   "font": 55.7,
+   "doc": 9.2
   },
   "imageFiles": [
-   "half-broast.avif 25.6KB",
-   "hero-plate-desktop.avif 64.0KB",
-   "arabian-nuggets.avif 15.3KB",
-   "big-arabian.avif 12.1KB",
-   "monster-chick.avif 16.7KB",
+   "half-broast.avif 26.1KB",
+   "arabian-nuggets.avif 15.5KB",
+   "big-arabian.avif 12.0KB",
+   "monster-chick.avif 16.8KB",
    "plain-fries.avif 5.4KB",
-   "mirinda.avif 3.4KB",
-   "7up.avif 5.6KB",
    "add-meal.avif 6.3KB",
    "dew.avif 4.1KB",
-   "nugget-box.avif 5.6KB",
-   "garlic-dip.avif 3.3KB",
-   "bun.avif 5.1KB"
+   "garlic-dip.avif 3.3KB"
   ],
   "scriptFiles": [
    "0uyl-6artxdov.js 6.2KB",
-   "0shfrxva2nw7q.js 4.3KB",
-   "2_g3mb7vh52kt.js 2.4KB",
    "turbopack-2lihmh2pdnr2x.js 4.5KB",
+   "0shfrxva2nw7q.js 4.3KB",
+   "3ks_edygczjxx.js 4.0KB",
    "40x24_svp_9bi.js 50.3KB",
    "1ns6smzz0vpvs.js 71.0KB",
    "28ywa6xefua67.js 17.6KB",
@@ -43,68 +39,64 @@
  },
  "390-unthrottled": {
   "lcp": {
-   "t": 112,
+   "t": 104,
    "url": "http://localhost:3100/images/hero/layers/half-broast.avif",
    "size": 57800,
    "el": "IMG"
   },
   "cls": 0,
   "kb": {
-   "images": 114.2,
-   "js": 183.6,
-   "css": 7,
-   "font": 39.1,
-   "doc": 9.3
+   "images": 62.5,
+   "js": 185.3,
+   "css": 7.2,
+   "font": 55.7,
+   "doc": 9.2
   },
   "imageFiles": [
+   "half-broast.avif 26.1KB",
    "wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw== 0.0KB",
-   "half-broast.avif 25.6KB",
-   "hero-plate-mobile.avif 46.8KB",
-   "arabian-nuggets.avif 15.3KB",
-   "monster-chick.avif 16.7KB",
-   "7up.avif 5.6KB",
+   "arabian-nuggets.avif 15.5KB",
+   "monster-chick.avif 16.8KB",
    "dew.avif 4.1KB"
   ],
   "scriptFiles": [
    "0uyl-6artxdov.js 6.2KB",
    "turbopack-2lihmh2pdnr2x.js 4.5KB",
+   "3ks_edygczjxx.js 4.0KB",
    "0shfrxva2nw7q.js 4.3KB",
-   "2_g3mb7vh52kt.js 2.4KB",
-   "40x24_svp_9bi.js 50.3KB",
    "1ns6smzz0vpvs.js 71.0KB",
+   "40x24_svp_9bi.js 50.3KB",
    "28ywa6xefua67.js 17.6KB",
    "1bkayqb6ty8bt.js 27.3KB"
   ]
  },
  "390-emulated-slow4g-cpu4x": {
   "lcp": {
-   "t": 936,
+   "t": 900,
    "url": "http://localhost:3100/images/hero/layers/half-broast.avif",
    "size": 57800,
    "el": "IMG"
   },
-  "cls": 0,
+  "cls": 0.00015511262619368905,
   "kb": {
-   "images": 114.2,
-   "js": 183.6,
-   "css": 7,
-   "font": 39.1,
-   "doc": 9.3
+   "images": 62.5,
+   "js": 185.3,
+   "css": 7.2,
+   "font": 55.7,
+   "doc": 9.2
   },
   "imageFiles": [
    "wAAACH5BAEAAAAALAAAAAABAAEAAAICRAEAOw== 0.0KB",
-   "half-broast.avif 25.6KB",
-   "hero-plate-mobile.avif 46.8KB",
-   "monster-chick.avif 16.7KB",
-   "7up.avif 5.6KB",
-   "arabian-nuggets.avif 15.3KB",
+   "half-broast.avif 26.1KB",
+   "arabian-nuggets.avif 15.5KB",
+   "monster-chick.avif 16.8KB",
    "dew.avif 4.1KB"
   ],
   "scriptFiles": [
    "0uyl-6artxdov.js 6.2KB",
-   "turbopack-2lihmh2pdnr2x.js 4.5KB",
-   "2_g3mb7vh52kt.js 2.4KB",
    "0shfrxva2nw7q.js 4.3KB",
+   "turbopack-2lihmh2pdnr2x.js 4.5KB",
+   "3ks_edygczjxx.js 4.0KB",
    "40x24_svp_9bi.js 50.3KB",
    "1ns6smzz0vpvs.js 71.0KB",
    "28ywa6xefua67.js 17.6KB",
@@ -113,76 +105,71 @@
  },
  "1440-emulated-slow4g-cpu4x": {
   "lcp": {
-   "t": 988,
+   "t": 964,
    "url": "http://localhost:3100/images/hero/layers/half-broast.avif",
    "size": 191260,
    "el": "IMG"
   },
-  "cls": 0.0009423686211982381,
+  "cls": 0.00024635056651341734,
   "kb": {
-   "images": 172.8,
-   "js": 190.2,
-   "css": 7,
-   "font": 39.1,
-   "doc": 9.3
+   "images": 89.6,
+   "js": 191.9,
+   "css": 7.2,
+   "font": 55.7,
+   "doc": 9.2
   },
   "imageFiles": [
-   "half-broast.avif 25.6KB",
-   "hero-plate-desktop.avif 64.0KB",
-   "arabian-nuggets.avif 15.3KB",
+   "half-broast.avif 26.1KB",
+   "arabian-nuggets.avif 15.5KB",
+   "big-arabian.avif 12.0KB",
+   "monster-chick.avif 16.8KB",
    "plain-fries.avif 5.4KB",
-   "dew.avif 4.1KB",
-   "bun.avif 5.1KB",
-   "monster-chick.avif 16.7KB",
-   "nugget-box.avif 5.6KB",
-   "7up.avif 5.6KB",
-   "add-meal.avif 6.3KB",
    "garlic-dip.avif 3.3KB",
-   "big-arabian.avif 12.1KB",
-   "mirinda.avif 3.4KB"
+   "add-meal.avif 6.3KB",
+   "dew.avif 4.1KB"
   ],
   "scriptFiles": [
    "0uyl-6artxdov.js 6.2KB",
+   "0shfrxva2nw7q.js 4.3KB",
+   "turbopack-2lihmh2pdnr2x.js 4.5KB",
+   "3ks_edygczjxx.js 4.0KB",
    "40x24_svp_9bi.js 50.3KB",
    "1ns6smzz0vpvs.js 71.0KB",
-   "turbopack-2lihmh2pdnr2x.js 4.5KB",
-   "0shfrxva2nw7q.js 4.3KB",
-   "2_g3mb7vh52kt.js 2.4KB",
    "28ywa6xefua67.js 17.6KB",
    "1bkayqb6ty8bt.js 27.3KB",
    "1c5erzh7p8w8q.js 6.6KB"
   ]
  },
  "frames-1440-cursor-sweep-and-wheel-scroll": {
-  "seconds": 16.2,
-  "frames": 966,
-  "avgFps": 59.7,
+  "seconds": 22.9,
+  "frames": 1338,
+  "avgFps": 58.4,
   "p50ms": 16.7,
   "p95ms": 16.8,
-  "maxMs": 66.8,
-  "over20ms": 1,
-  "over33ms": 1,
-  "scriptMs": 203,
-  "taskMs": 1476,
-  "layoutMs": 11,
-  "recalcStyleMs": 275,
-  "recalcStyleMsPerFrame": 0.28,
-  "scriptMsPerFrame": 0.21
+  "maxMs": 100.1,
+  "over20ms": 30,
+  "over33ms": 8,
+  "scriptMs": 395,
+  "taskMs": 3833,
+  "layoutMs": 8,
+  "recalcStyleMs": 1054,
+  "recalcStyleMsPerFrame": 0.79,
+  "scriptMsPerFrame": 0.3
  },
  "frames-390-wheel-scroll-touch-ctx": {
-  "seconds": 6.3,
-  "frames": 368,
-  "avgFps": 58.8,
+  "seconds": 7.3,
+  "frames": 438,
+  "avgFps": 59.9,
   "p50ms": 16.7,
   "p95ms": 16.7,
-  "maxMs": 33.5,
-  "over20ms": 6,
-  "over33ms": 1,
-  "scriptMs": 37,
-  "taskMs": 240,
+  "maxMs": 16.8,
+  "over20ms": 0,
+  "over33ms": 0,
+  "scriptMs": 53,
+  "taskMs": 484,
   "layoutMs": 0,
-  "recalcStyleMs": 25,
-  "recalcStyleMsPerFrame": 0.07,
-  "scriptMsPerFrame": 0.1
+  "recalcStyleMs": 234,
+  "recalcStyleMsPerFrame": 0.53,
+  "scriptMsPerFrame": 0.12
  }
 }

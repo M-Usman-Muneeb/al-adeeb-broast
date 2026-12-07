@@ -2,7 +2,7 @@
 
 ## Open
 - [ ] Show prices as list prices with a small "prices may vary on apps" note?
-- [ ] One signature Three.js element: spice/heat particles reacting to cursor, or skip.
+- [ ] One signature Three.js element, or skip. (Heat specks are now a 2D canvas, below.)
 - [ ] Display ratings? (blocked until sources agree)
 
 ## Decided
@@ -15,3 +15,7 @@
 - 2026-12-07 Hero: Concept 3 "Through the Letters" (BROAST as letter windows over a food-only crop of the campaign image), tier D. Cursor-reactive from frame one (lerped counter-drift, per-letter hover), touch and reduced-motion fallbacks. Second beat from Concept 2: letters part like shutters, Full Broast, Monster Chick and Arabian Nuggets land as hard-edged cutouts with baked hard offset shadows, ends on per-branch Foodpanda Order buttons. Tier C rejected (Higgsfield balance 10 credits; a 5 s clip quotes 35). Tier B Three.js element not in the script. See `docs/scroll-script.md`.
 - 2026-12-07 Type pairing confirmed: Big Shoulders Display 900 + Instrument Sans; Phase 5 swap test against Anton.
 - 2026-12-07 Primary CTA: "Order on Foodpanda" per branch, no call/WhatsApp (no numbers exist).
+- 2026-12-07 Hero letters: variant B, flat cream. Plate images and the A/B switch removed.
+- 2026-12-07 Body face: Schibsted Grotesk replaces Instrument Sans (see `DESIGN.md`).
+- 2026-12-07 Heat: a 2D canvas of at most 60 hard-edged specks, cursor movement only. No Three.js.
+- 2026-12-07 The four dish shadows are drawn by the page (CSS mask of the same image) instead of baked, so they can shift on hover.
