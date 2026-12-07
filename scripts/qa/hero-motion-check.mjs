@@ -20,7 +20,7 @@ async function open(opts) {
 const state = (p) => p.evaluate(() => {
   const t = (s) => document.querySelector(s).style.translate;
   return {
-    word: t(".hero-word"), large: t('.piece[data-id="half-broast"]'), small: t('.piece[data-id="dew"]'), tag: t('.tag[data-for="half-broast"]'),
+    word: t(".hero-word"), large: t('.piece[data-id="monster-chick"]'), small: t('.piece[data-id="dew"]'), tag: t('.tag[data-for="monster-chick"]'),
     on: [...document.querySelectorAll("[data-on]")].map((e) => e.dataset.id || (e.dataset.for ? "tag:" + e.dataset.for : "letter")),
     tilted: [...document.querySelectorAll(".face")].filter((e) => e.style.transform).map((e) => e.closest(".piece").dataset.id),
     live: document.querySelector(".hero-heat").dataset.live,
@@ -63,14 +63,14 @@ const at = (p, sel, fx, fy) => p.$eval(sel, (e, [fx, fy]) => { const r = e.getBo
 
   await p.mouse.wheel(0, 300);
   await p.waitForTimeout(1500);
-  const rises = await p.$$eval(".piece", (els) => els.filter((e) => e.offsetWidth).map((e) => [e.dataset.id, parseFloat(e.style.translate.split(" ")[1])]));
+  const rises = await p.$$eval(".piece", (els) => els.filter((e) => e.offsetWidth && e.dataset.id !== "half-broast").map((e) => [e.dataset.id, parseFloat(e.style.translate.split(" ")[1])])); // the box lifts off into beat 2 instead
   check("pieces drift up at different rates on scroll", rises.every(([, y]) => y < 0) && new Set(rises.map(([, y]) => Math.round(y))).size >= 5, rises.map(([i, y]) => `${i} ${y}`).join(", "));
   check("no page errors", errors.length === 0, errors.join(" / "));
   await ctx.close();
 }
 { // touch
   const { ctx, p, errors, images } = await open({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true, deviceScaleFactor: 2 });
-  check("phones: each hero image once, no desktop-only pieces", new Set(images).size === images.length && !images.some((i) => /big-arabian|plain-fries|garlic|add-meal/.test(i)), images.join(" "));
+  check("phones: each image once, desktop-only dishes not fetched", new Set(images).size === images.length && !images.some((i) => /big-arabian|add-meal/.test(i)), images.join(" "));
   await p.touchscreen.tap(...(await at(p, '.piece[data-id="half-broast"]', 0.4, 0.4)));
   await p.waitForTimeout(250);
   let s = await state(p);

@@ -1,5 +1,6 @@
 import { Header } from "@/components/header";
 import { Hero } from "@/components/hero/hero";
+import { Exploded } from "@/components/beat2/exploded";
 import "@/components/header.css";
 
 export default function Home() {
@@ -8,8 +9,7 @@ export default function Home() {
       <Header />
       <main>
         <Hero />
-        {/* Spike only: gives the page its scroll range. Beat 2 (scroll-script.md) replaces this in Phase 7. */}
-        <div className="beat-2-placeholder" aria-hidden />
+        <Exploded />
       </main>
     </>
   );

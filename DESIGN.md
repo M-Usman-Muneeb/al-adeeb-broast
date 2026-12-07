@@ -83,6 +83,7 @@ Dials: MOTION high, but every motion earns its place. Stack: Lenis (smooth scrol
 - Cursor (desktop, `(hover: hover) and (pointer: fine)` only): hero tilt/parallax, magnetic pull on the Order CTA, menu-row hover swaps the preview image. Job: make the page feel physical and responsive.
 - Menu: pinned scroll through categories with the active item preview changing. Job: show the real menu without a wall of cards.
 - Hero: three cursor depths (small items most, dishes less, the word least and the other way), dish tilt with a shadow that shifts away, and cursor-spawned heat specks on a 2D canvas (`docs/DECISIONS.md`). Detail in `docs/scroll-script.md`, beat 1.
+- Beat 2: the Half Broast box lifts out of the hero and, pinned (sticky on touch), comes apart into its listed parts with ink leader lines and hard-edged labels. Job: show what the price buys. Detail in `docs/scroll-script.md`.
 - Optional single Three.js element, only if approved in `docs/DECISIONS.md`.
 
 **What never moves**

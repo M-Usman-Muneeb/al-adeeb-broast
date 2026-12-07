@@ -26,7 +26,7 @@ export function createPicker(scene: HTMLElement, drift: Map<HTMLElement, Drift>)
   /** Position inside the element as 0..1, or null if outside (or hidden at this breakpoint). */
   const inside = (el: HTMLElement, x: number, y: number) => {
     const d = drift.get(el), box = boxes.get(el);
-    if (!box?.w) return null;
+    if (!box?.w || el.style.visibility === "hidden") return null; // hidden: handed off to beat 2
     const u = (x - box.x - (d?.x ?? 0)) / box.w;
     const v = (y - box.y - (d?.y ?? 0)) / box.h;
     return u >= 0 && u < 1 && v >= 0 && v < 1 ? { u, v } : null;

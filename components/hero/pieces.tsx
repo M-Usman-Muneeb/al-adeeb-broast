@@ -27,7 +27,7 @@ const PIECES: Piece[] = [
   // They overlap only the top sliver of the word, so every letter stays readable.
   { id: "arabian-nuggets", z: 4, d: [966, 4, 372], m: [0, 6, 182], tag: { d: [1186, 26], m: [118, 0] }, depth: "large", rise: [54, 18] },
   { id: "big-arabian", z: 5, d: [926, 132, 360], tag: { d: [930, 246] }, depth: "large", rise: [66, 0] },
-  { id: "half-broast", z: 6, d: [466, 0, 524], m: [66, 30, 292], tag: { d: [480, 250], m: [250, 124] }, depth: "large", rise: [72, 24] },
+  { id: "half-broast", z: 6, d: [466, 0, 524], m: [66, 30, 292], tag: { d: [480, 250], m: [250, 124] }, depth: "large", rise: [0, 0] }, // no drift: it lifts off into beat 2
   { id: "monster-chick", z: 5, d: [150, 84, 312], m: [0, 90, 152], tag: { d: [182, 72], m: [0, 170] }, depth: "large", rise: [104, 32] },
   // Small items (desktop 4, phones 1), three depths: back (z 1), middle (z 3), front (z 7). Long side stays 120-220 CSS px.
   { id: "plain-fries", z: 1, d: [300, 4, 196], depth: "small", rise: [40, 0] },
@@ -37,7 +37,7 @@ const PIECES: Piece[] = [
 ];
 const BIG: Piece["id"][] = ["half-broast", "monster-chick", "big-arabian", "arabian-nuggets"];
 /** Intro order: the box lands first, small items last. The dip lands with the burger, whose straight cut it covers. */
-const DROP: Record<Piece["id"], number> = {
+const DROP: Partial<Record<Piece["id"], number>> = {
   "half-broast": 0, "monster-chick": 1, "garlic-dip": 1, "big-arabian": 2, "arabian-nuggets": 3, "plain-fries": 4, "add-meal": 5, "dew": 6,
 };
 const fmt = (rs: number) => `Rs. ${rs.toLocaleString("en-US")}`;
@@ -53,7 +53,7 @@ function limits(id: Piece["id"]): CSSProperties {
 /** The dish shadow is the dish's own alpha as a mask over flat ink: no extra bytes, and it can move on its own.
  *  A plain AVIF url on purpose: a mask that fails to load hides its element, so the worst case is no shadow. An
  *  image-set() value that an old browser rejects would drop the mask and leave a solid ink box. */
-function shade(id: Piece["id"]): CSSProperties {
+export function shade(id: Piece["id"]): CSSProperties {
   const { w, h, off } = LAYERS[id];
   return {
     "--mask": `url("${DIR}/${id}.avif")`,

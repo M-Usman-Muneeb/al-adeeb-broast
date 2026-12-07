@@ -17,11 +17,11 @@ Beat 1 and the header are built (Phase 5); nothing below the hero. Facts only fr
 | # | Section | Scroll range (desktop, from page top) | Pinned? | Job |
 |---|---|---|---|---|
 | H | Header + Order access | fixed, always | no | Order in two taps from anywhere |
-| 1 | Hero: Through the Letters | 0 to 150vh | pinned 100vh to 150vh | Make the food unmissable; cursor-reactive from frame one |
-| 2 | Letters open, dishes land, Order | 150vh to 450vh | pinned 300vh | Turn the poster into an order moment |
-| 3 | Menu | 450vh to about 1050vh | pinned on desktop | Real menu, real prices |
-| 4 | Branches | about 1050vh to 1250vh | no | Where, and order per branch |
-| 5 | Final Order + footer | about 1250vh to end | no | Last tap; socials |
+| 1 | Hero: food breaking out of the word | first screen | no | Make the food unmissable; cursor-reactive from frame one |
+| 2 | The exploded meal | after the hero | desktop pin 220vh, touch sticky | Show what Half Broast Rs. 1,900 is made of, then Order |
+| 3 | Menu | after beat 2, about 600vh | pinned on desktop | Real menu, real prices |
+| 4 | Branches | after the menu, about 200vh | no | Where, and order per branch |
+| 5 | Final Order + footer | after branches, to the end | no | Last tap; socials |
 
 Mobile page length is about 60 percent of desktop because nothing is pinned. Ranges below give desktop vh and mobile equivalents.
 
@@ -62,25 +62,41 @@ Replaces the v1 letters-only hero, which showed food only as fragments, left the
 - **Assets:** A9 (A1 and A2, the plates, removed 2026-12-07).
 - **Budget:** images <= 200 KB for the beat (measured without the plate: 89 KB desktop, 62 KB phones). Hero interaction script <= 4 KB gz. CLS 0 target. LCP element is the Half Broast cutout (preloaded).
 
-### 2. Letters open, dishes land, Order (150vh to 450vh, pinned 300vh)
-> Not built. Written before the layered hero: it refers to letter windows and repeats dishes beat 1 now shows. Rewrite and approve before building.
-Progress is the pin's 0 to 100 percent. The pinned stage holds the hero word in the middle of a `--red` field.
+### 2. The exploded meal (after the hero; desktop pin of 220vh)
+Brief approved 2026-12-07. Replaces "letters open, three dishes land".
 
-| Progress | What happens |
+**What it says:** this is what Rs. 1,900 is made of, per `data/menu.json` `half-broast.includes`: 1 leg, 1 thigh, 1 wing, 1 chest, 2 buns, fries, 2 garlic dips.
+
+**Hand-off (hero to beat 2).** The hero's Half Broast box and its tag leave the first screen and travel into the middle of beat 2, arriving as the pin starts. It is the same file in the same place at the same size at the first scroll pixel, so nothing jumps. The sandwich and nuggets (and the burger on phones) fade out in the first sixth of that travel, because the box was covering their straight cuts.
+
+**Stage:** `--red` field with one flat `--flame` diagonal band. Heading "What's in the box". Open, asymmetric layout along a diagonal.
+
+| Pin progress | What happens |
 |---|---|
-| 0 to 15 | Hold. The hero word is still fully cursor-reactive (drift and letter hover continue). Job: let the person play before it changes. |
-| 15 to 45 | **Letters open.** The six letter windows part like shutters: B, O, S translate up -110vh, R, A, T translate down +110vh, staggered 40ms of scroll apart, each carrying its image so nothing is stretched. Behind them, three flat hard-edged flame bands (SVG, `#fb4402` / `#dd0d01` / `#ab0a01`) slide in from the left over the plain red. Job: reveal the stage; no scaling, so the 1280px plate is never upscaled (a push-through zoom was rejected for softness). |
-| 45 to 85 | **Three dishes land**, one after another, 13 percent each: **Full Broast**, **Monster Chick**, **Arabian Nuggets** (all in `data/menu.json`). Each drops from above on the fall curve (`cubic-bezier(0.64,0,0.78,0)`, scrubbed), stops dead (no bounce), and on landing a hard `--ink` offset shadow 14px x 14px snaps in (time-based, 120ms). A label wipes in beside it: name in Big Shoulders 900, price in Big Shoulders 800 (`Rs. 3,500`, `Rs. 1,050`, `Rs. 900`). Job: show the three flagship items and their real prices as objects, not cards. |
-| 85 to 100 | **Order lands.** Two hard-edged buttons rise from the bottom edge, left side, stacked tight: "Order on Foodpanda: Hussainabad" and "Order on Foodpanda: DHA". Copy line above: "Two branches. Pick yours." Hold to the end of the pin. |
+| 0 to 8 | Hold: the closed box (as in the hero), "Half Broast Rs. 1,900". |
+| 8 to 62 | The box opens: two buns come out from behind the chicken to the upper right, one garlic dip to the lower right, fries to the upper left, one after another. A drink slides in from the left edge (it is not in the box). |
+| after each part settles | A thin ink leader line draws to it and its hard-edged label wipes in from a hard edge (desktop) or cuts in (touch). |
+| 56 to 68 | The chicken's label ("1 leg, 1 thigh, 1 wing, 1 chest"). |
+| 80 to 100 | "Two branches. Pick yours." and the two Order buttons. Hold. |
 
-- **Composition (desktop):** diagonal, not a row of three equal cards. Full Broast largest, lower left, overlapping the flame bands; Monster Chick higher, centre-right, partly overlapping Full Broast; Arabian Nuggets smallest, right edge, lowest. Size ceiling is the 400px source: displayed at most 400 / 360 / 340 CSS px. Labels set large so the type carries the scale the photos cannot.
-- **Cursor (desktop, fine pointer):** a landed dish tilts up to 6 degrees toward the cursor (perspective plane, `quickTo` 0.6s) and its hard shadow shifts the opposite way by up to 6px; leaving eases back. Order buttons are magnetic (pull 0.25, 90px). Phase 6 for the magnet, Phase 5/6 for the tilt.
-- **Mobile / touch:** no pin. The section is a 300svh tall wrapper with a `position: sticky` stage; same table, driven by native scroll position (scroll-linked transforms, no Lenis, no `scrub` pinning). Dishes 260 / 240 / 220 CSS px, stacked on a diagonal inside the stage. Letter shutters use the mobile two-line word. No tilt. Order buttons full width, stacked.
-- **Reduced motion:** no pin, no shutters, no fall. The hero word is followed by a plain section on `--red`: the three dishes placed in the same diagonal at rest with their shadows, labels and prices visible, then the two Order buttons. Hover and focus use outlines only.
-- **Assets:** A4 (three cutouts with baked hard shadow), A5 (flame band SVG), existing hero masks A3.
-- **Budget:** images <= 350 KB (three cutouts, lossless WebP with baked shadow, about 70 to 130 KB each) loaded after hero LCP (`loading="lazy"` near 100vh, decoded before the pin starts). Concurrent animated layers <= 8 (6 letters + 3 dishes at different times, never all at once). Shadows are baked into the images, **no CSS `filter: drop-shadow` on scroll**. Pin spacing computed once, `ScrollTrigger.refresh` only on resize.
+**Labels** (names and prices from `data/menu.json`):
+| Part | Label | Price line |
+|---|---|---|
+| Box | Half Broast | Rs. 1,900 |
+| Chicken | 1 leg, 1 thigh, 1 wing, 1 chest | none |
+| Buns | 2 buns | Extra Bun Rs. 50 each |
+| Dips | 2 garlic dips (lines to the flown cup and the one still in the box) | Garlic Dip Rs. 130 each |
+| Fries | Fries | Plain Fries Rs. 130 |
+| Drink | Dew, "not in the box" | Rs. 150 |
 
-### 3. Menu (450vh to about 1050vh)
+- **Pictures:** the box is the campaign cutout; for the open state its two buns are masked away (no inpainting), and one dip and the bed of fries stay in it. Bun, dip, fries and drink are cutouts of the menu photos, none shown above native size.
+- **Cursor (desktop):** once settled (from 66 percent), the box and parts tilt up to 6 degrees toward the cursor; the box's shadow shifts the other way. Leader lines and labels stay put.
+- **Touch:** no pin. A tall section with a sticky stage, driven by native scroll; same sequence, no tilt. The fixed Order bar is the pair of Order buttons; the stage ends on the copy line above it.
+- **Reduced motion:** no hand-off, no pin, no movement. One screen showing the open layout with all labels, lines, the copy and the buttons.
+- **Assets:** A9 (open box, extra bun, and the hero's dip, fries and Dew files).
+- **Budget:** new images <= 60 KB on top of the hero's; transform and opacity only; no layout shift.
+
+### 3. Menu (after beat 2, about 600vh)
 - **On screen (desktop):** left column pinned: current category name huge (Big Shoulders 900), with the count of items in small body type (derived from `menu.json`). Right: item rows, each with name, `includes` line where present, and price right-aligned in Big Shoulders 800. Row dividers 2px `--ink`, hard edges, on a `--cream` field. Categories in this order from `menu.json`: **Broast, Burgers, Nuggets, Dips, Fries, Drinks, Extras**.
 - **What moves:** each category owns about 85vh of scroll. As it enters, the category name swaps with a hard clip-path wipe (240ms, `cubic-bezier(0.2,0,0,1)`) and its rows reveal top to bottom from a hard edge (60ms stagger, once). No continuous scrub. Job: pace a 23-item menu without a card grid.
 - **Cursor:** hovering a row shows that item's image (A6, 400px WebP/AVIF at native size) in a hard-edged frame on the right, following the pointer with 0.35s lerp, clamped to the column; row background flips to `--red`, text to cream. Fine pointer only. Phase 6.
@@ -90,7 +106,7 @@ Progress is the pin's 0 to 100 percent. The pinned stage holds the hero word in 
 - **Assets:** A6 (existing `public/images/menu/*`, AVIF + WebP; `pepsi`, `sting`, `water` at native 225 to 265px; two DHA-only items have no image: show the row without a preview).
 - **Budget:** images lazy, only the visible category's previews fetched (prefetch next category at 70 percent). Menu total images on disk 444 KB; over the wire per session <= 150 KB typical. No images above 400px displayed width. Frame: pinned column is one composited layer; row reveals are transform/opacity only.
 
-### 4. Branches (about 1050vh to 1250vh)
+### 4. Branches (after the menu, about 200vh)
 - **On screen:** two blocks, asymmetric: Hussainabad wide on a `--ink` field with cream text, DHA narrower and offset down on `--cream` with ink text. Each: branch name in Big Shoulders 900, a line of body type, and an "Order on Foodpanda" button linking to that branch's `foodpandaUrl`.
 - **Facts used:**
   - Hussainabad: "Food street, opposite Karachi Haleem" (`PRODUCT.md`). **Address not shown**: it conflicts (Foodpanda "Plot No. R-1100, Block-3, FB Area" vs Google "R 916, Town, Main Madni Masjid Rd"); blocked on the owner (see Open facts). Placeholder in dev: `TODO(owner)`.
@@ -104,7 +120,7 @@ Progress is the pin's 0 to 100 percent. The pinned stage holds the hero word in 
 - **Assets:** none (type and colour only).
 - **Budget:** 0 images, 0 extra JS beyond shared.
 
-### 5. Final Order and footer (about 1250vh to end)
+### 5. Final Order and footer (to the end)
 - **On screen:** `--red` field, one huge line in Big Shoulders 900, left-aligned and cut off by the viewport edge on purpose: "Hungry? Order abhi." (one Roman-Urdu word, the one deliberate Roman-Urdu moment, per the light-Roman-Urdu decision and PRODUCT.md "a word, not a sentence"). Under it the two Foodpanda buttons again. Footer on `--ink`: name "Al Adeeb Broast", Facebook link (`https://www.facebook.com/AladeebBroast/`), Instagram `@al_adeeb.pk`. No phone, no WhatsApp (both null), no address repeat.
 - **What moves:** the headline slides in from the right edge once as the section enters (600ms). Nothing else. Job: close on the single action.
 - **Cursor:** magnetic buttons (fine pointer only).
@@ -122,7 +138,7 @@ Progress is the pin's 0 to 100 percent. The pinned stage holds the hero word in 
 | INP | < 200 ms |
 | Total JS (gz) for site | <= 70 KB animation libs + app code, Three.js not loaded |
 | Hero images | desktop <= 110 KB, mobile <= 70 KB (well under the 6 MB / 2.5 MB ceilings) |
-| Beat 2 images | <= 350 KB, lazy, decoded before the pin |
+| Beat 2 images | <= 60 KB beyond the hero's (marked lazy, but close enough that Chrome fetches them with the page) |
 | Menu images | lazy, <= 150 KB typical per session |
 | Frame scripting on mid-range Android | <= 4 ms, transform/opacity only |
 | Lenis | desktop fine-pointer only; off on touch and reduced motion |
@@ -136,19 +152,19 @@ Tier B (Three.js signature element) is **not part of this script**. If wanted la
 | A1 | Hero plate, desktop | Removed 2026-12-07 with letter variant A. | none |
 | A2 | Hero plate, mobile | Removed 2026-12-07 with letter variant A. | none |
 | A3 | Letter masks | SVG paths of B, R, O, A, S, T in Big Shoulders Display 900, one set for the single-line desktop word and one pair of rows (BRO / AST) for mobile, each with its own viewBox and left offset so the plate stays continuous. <= 12 KB total, inlined. Glyph outlines extracted with fontTools in the existing `scripts/assets/.venv` (install needs your approval at that step). | `scripts/assets/glyph-masks.py` |
-| A4 | Dish cutouts with hard shadow | From existing `public/images/cutouts/{full-broast,monster-chick,arabian-nuggets}.png` (400 x 400, rembg u2net): bake a 14px x 14px `--ink` (#160001) offset silhouette, padded canvas, lossless WebP, each <= 130 KB. 400px source means a display ceiling of 400 CSS px, soft on 2x screens (accepted; upgrade path: re-cut from higher-res images once available). | `scripts/assets/cutout-shadows.py` |
-| A5 | Flame bands | 3 hard-edged SVG shapes, fills `#fb4402`, `#dd0d01`, `#ab0a01`, <= 3 KB, authored in code (no raster). | hand-authored SVG in the build |
+| A4 | Dish cutouts with hard shadow | Dropped 2026-12-07 with the old beat 2. | none |
+| A5 | Flame bands | Hero only (beat 2 uses one flat band drawn in CSS). | `components/hero/flames.tsx` |
 | A6 | Menu images | Already produced: `public/images/menu/*.{webp,avif}` at 400px (native width when smaller). | done (`scripts/assets/process-menu.py`) |
-| A9 | Hero v2 cutouts | 4 dishes from the campaign creative + 8 small items from the menu images, baked hard `--ink` shadow, AVIF + WebP with alpha. rembg (u2net) plus hand-traced box walls; no inpainting. | `scripts/assets/hero-layers.py`, log `docs/qa/hero-layers.log` |
+| A9 | Layer cutouts | 4 dishes from the campaign creative, the open Half Broast (buns masked), 5 small items from the menu images (fries, dip, meal cup, Dew, extra bun), AVIF + WebP with alpha. Small items have a baked `--ink` shadow; dish shadows are drawn by the page. | `scripts/assets/hero-layers.py`, log `docs/qa/hero-layers.log` |
 | A7 | Wordmark | **Missing.** Needs the real logo or signboard file saved to `public/source/manual/brand/`. Until then a marked empty slot in the header. | owner |
 | A8 | Social/OG image | Later (Phase 8). | not now |
 
 ## 5. Open facts and decisions this script depends on
 
-- **Beat 2 now repeats beat 1:** Monster Chick and Arabian Nuggets (and the flame bands) are already on the first screen. Beat 2 needs rethinking before it is built.
+- **Half Broast has no drink** in `data/menu.json` `includes`; beat 2 shows Dew marked "not in the box". Confirm with the owner.
 
 - Hussainabad address conflict, hours, phone/WhatsApp, tagline ("Broast Ka Boss" is on the campaign image but `data/brand.json` tagline is `TODO(owner)`): see `docs/PROGRESS.md` Open facts. The script uses none of them.
 - Price note ("prices may vary on Foodpanda"): still open in `docs/DECISIONS.md`.
 - Real wordmark: needed before Phase 5 polish.
 - Phase 5 swap test: render the hero word in Big Shoulders 900 and Anton beside the real lettering crop at 1440px and 390px; record the result in `DESIGN.md`.
-- Dish photo quality: A4 cutouts are 400px sources. If the beat 2 landing looks soft at 1440px in Phase 5, say so and decide whether to replace them.
+- Dish photo quality: beat 2 parts are 400px menu photos, so they are shown small; replace if better photos arrive.

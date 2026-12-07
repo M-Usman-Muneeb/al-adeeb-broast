@@ -60,7 +60,14 @@ SMALL = {
     "garlic-dip": ("garlic-dip-400", 130, 6),
     "add-meal": ("add-meal-400", 140, 7),
     "dew": ("dew-400", 66, 6),
+    "extra-bun": ("extra-bun-400", 220, 7),
 }
+# Beat 2 "open" box: the half-broast cutout with its two buns masked away (canvas px of that cutout), so the buns can fly
+# out as their own layer without appearing twice. The mask follows real object edges (chicken crust, dip cup rim); the
+# dip stays in the box because removing it would leave a hole. Masking only: no pixel is painted.
+BUNS = [(366,0),(367,33),(385,52),(383,68),(374,84),(372,110),(374,128),(379,143),(393,138),(407,134),(418,134),(424,141),
+        (423,147),(437,152),(452,160),(461,172),(473,182),(480,196),(485,212),(489,227),(495,217),(502,211),(514,205),
+        (536,200),(560,199),(583,203),(601,209),(614,214),(640,190),(640,0)]
 
 sess = new_session("u2net")
 log = ["model=u2net"]
@@ -135,6 +142,16 @@ for name, (file, css_max, css_off) in SMALL.items():
     rgb = Image.open(os.path.join(ROOT, f"public/images/menu/{file}.webp")).convert("RGB")
     trace = poly_mask(rgb.size, TRACE[name], 0, 0) if name in TRACE else None
     emit("small", name, cut(rgb, trace=trace), css_max, css_off)
+
+full = dict(pieces["big"])["half-broast"]
+a = np.asarray(full).copy()
+a[..., 3] = (a[..., 3] * (1 - poly_mask(full.size, BUNS, 0, 0) / 255.0)).astype(np.uint8)
+a[..., 3] = main_blobs(a[..., 3])
+opened = Image.fromarray(a)
+opened.save(os.path.join(OUT, "half-broast-open.avif"), quality=48, speed=4)
+opened.save(os.path.join(OUT, "half-broast-open.webp"), quality=82, method=6)
+meta["half-broast-open"] = meta["half-broast"]
+log.append(f"half-broast-open: buns masked; avif {os.path.getsize(os.path.join(OUT, 'half-broast-open.avif')) / 1024:.1f} KB")
 
 # contact sheets: every cutout on cream, where any red backdrop fringe shows
 for group, cell in (("big", 700), ("small", 400)):

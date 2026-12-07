@@ -54,12 +54,14 @@
 /* Price tags: hard-edged ink labels pinned to each large dish. They travel with it and pop on hover or tap. */
 .tag {
   --x: var(--dx0); --y: var(--dy0);
-  position: absolute; z-index: 8; margin: 0; pointer-events: none;
+  position: absolute; z-index: 8; margin: 0; pointer-events: none; transform-origin: 50% 50%;
   left: calc(var(--x) / var(--sw) * 100%); top: calc(var(--y) / var(--sh) * 100%);
+  transition: scale 140ms var(--ease-snap);
+}
+.tag, .x-label { /* one label look: hero price tags and beat 2 labels */
   display: flex; flex-direction: column; padding: 6px 12px 8px;
   background: var(--ink); color: var(--cream); border: 2px solid var(--cream);
   box-shadow: 6px 6px 0 var(--ink); line-height: 1; white-space: nowrap;
-  transition: scale 140ms var(--ease-snap);
 }
 .tag-name { font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .tag-price { margin-top: 4px; font-family: var(--font-display), system-ui, sans-serif; font-size: 2rem; font-weight: 900; }
@@ -147,6 +149,3 @@
   .piece[data-on] .face { filter: drop-shadow(3px 0 0 var(--cream)) drop-shadow(-3px 0 0 var(--cream)) drop-shadow(0 3px 0 var(--cream)) drop-shadow(0 -3px 0 var(--cream)); }
   .tag[data-on] { outline: 3px solid var(--cream); outline-offset: 3px; }
 }
-
-/* Placeholder below the hero so the scroll range exists for the spike. Not beat 2. */
-.beat-2-placeholder { height: 100svh; background: var(--ink); }
