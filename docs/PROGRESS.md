@@ -38,3 +38,4 @@ Format: `YYYY-MM-DD [claude|gemini] phase N — what changed — next / blockers
 - Half Broast includes no drink in `data/menu.json`; beat 2 offers one as an add-on ("Add a drink", Rs. 150).
 - Peri Peri Dip and Diet (Zero) Pepsi have no photo (DHA page blocked), so their menu rows have no preview.
 - Branches shows "Food street, opposite Karachi Haleem" for Hussainabad while its street address is withheld. Owner to confirm the landmark.
+- 2026-12-07 [advisor] menu re-verified from both Foodpanda pages (DHA read in the user's Chrome; the built-in browser still gets 403). Prices had changed on 14 items (e.g. Monster Chick 1,170, Plain Fries 390, Bun 70); data/menu.json updated. Dew is now DHA-only and Diet Pepsi is at both. Monster Chick / Big Arabian description conflicts resolved. No combo deals on the web menu; app-only deals are not visible.

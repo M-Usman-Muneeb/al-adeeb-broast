@@ -1,15 +1,16 @@
 {
-  "_note": "Built 2026-12-07 from the text of both Foodpanda pages (fetched via a page-summarising tool, so re-check against the live pages). priceRs = Hussainabad list price in Rs.; dhaFoodpandaPriceRs = DHA price shown with the 10% auto-discount. image = web path of the 400px WebP (native width if smaller) derived from the 400px Hussainabad CDN originals; imageLowRes marks sources under 600px wide. DHA-only items (peri-peri-dip, diet-pepsi) have no image (DHA page was blocked, not bypassed). Conflicts are NOT resolved.",
+  "_note": "Re-verified 2026-12-07 22:30 PKT from both Foodpanda pages (Hussainabad in the built-in browser, DHA in Chrome). priceRs = Foodpanda list price (same at both branches). DHA shows 10% off all items, auto applied; Hussainabad shows 10% off selected items (which items is not shown). No combo deals are listed on the web menu; 'App-only deals' exist but are not visible on the web. Half Broast includes are from the earlier fetch (today's page shows none).",
   "sources": {
     "hussainabad": "https://www.foodpanda.pk/restaurant/ro91/al-adeeb-broast-hussainabad",
-    "dha": "https://www.foodpanda.pk/restaurant/ondr/al-adeeb-broast-dha-ondr"
+    "dha": "https://www.foodpanda.pk/restaurant/ondr/al-adeeb-broast-dha-ondr",
+    "verified": "2026-12-07"
   },
   "items": [
     {
       "id": "quarter-chest-broast",
       "category": "Broast",
       "name": "Quarter Chest Broast",
-      "priceRs": 1050,
+      "priceRs": 1099,
       "description": null,
       "includes": [
         "1 chest",
@@ -24,14 +25,14 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 945,
+      "dhaFoodpandaPriceRs": 989.1,
       "imageLowRes": true
     },
     {
       "id": "half-broast",
       "category": "Broast",
       "name": "Half Broast",
-      "priceRs": 1900,
+      "priceRs": 1885,
       "description": null,
       "includes": [
         "1 leg",
@@ -48,14 +49,14 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 1710,
+      "dhaFoodpandaPriceRs": 1696.5,
       "imageLowRes": true
     },
     {
       "id": "full-broast",
       "category": "Broast",
       "name": "Full Broast",
-      "priceRs": 3500,
+      "priceRs": 3575,
       "description": null,
       "includes": [
         "2 legs",
@@ -72,14 +73,14 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 3150,
+      "dhaFoodpandaPriceRs": 3217.5,
       "imageLowRes": true
     },
     {
       "id": "quarter-leg-broast",
       "category": "Broast",
       "name": "Quarter Leg Broast",
-      "priceRs": 950,
+      "priceRs": 975,
       "description": null,
       "includes": [
         "1 leg",
@@ -94,15 +95,15 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 855,
+      "dhaFoodpandaPriceRs": 877.5,
       "imageLowRes": true
     },
     {
       "id": "crispy-chick",
       "category": "Burgers",
       "name": "Crispy Chick",
-      "priceRs": 850,
-      "description": "Crispy chicken burger",
+      "priceRs": 780,
+      "description": "Crispy fried chicken burger with golden, crunchy coating and juicy chicken.",
       "includes": [],
       "tags": [],
       "image": "/images/menu/crispy-chick-400.webp",
@@ -110,7 +111,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 765,
+      "dhaFoodpandaPriceRs": 702.0,
       "descriptionNote": "DHA wording: 'Crispy fried chicken burger' (same meaning)",
       "imageLowRes": true
     },
@@ -118,8 +119,8 @@
       "id": "monster-chick",
       "category": "Burgers",
       "name": "Monster Chick",
-      "priceRs": 1050,
-      "description": null,
+      "priceRs": 1170,
+      "description": "Double patty chicken fillet with cheese slice, crispy and savoury.",
       "includes": [],
       "tags": [],
       "image": "/images/menu/monster-chick-400.webp",
@@ -127,20 +128,15 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 945,
-      "descriptionStatus": "CONFLICT",
-      "descriptions": {
-        "hussainabad": "Crispy chicken fillet with tangy sauce and fresh toppings",
-        "dha": "Double chicken fillet patty with cheese slice"
-      },
+      "dhaFoodpandaPriceRs": 1053.0,
       "imageLowRes": true
     },
     {
       "id": "big-arabian",
       "category": "Burgers",
       "name": "Big Arabian",
-      "priceRs": 900,
-      "description": null,
+      "priceRs": 910,
+      "description": "Chicken patty infused with Arabic spices, with fresh salad.",
       "includes": [],
       "tags": [],
       "image": "/images/menu/big-arabian-400.webp",
@@ -148,20 +144,15 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 810,
-      "descriptionStatus": "CONFLICT",
-      "descriptions": {
-        "hussainabad": "Crispy chicken burger (identical to Crispy Chick; likely copy error)",
-        "dha": "Chicken patty with Arabic spices and fresh salad"
-      },
+      "dhaFoodpandaPriceRs": 819.0,
       "imageLowRes": true
     },
     {
       "id": "arabian-nuggets",
       "category": "Nuggets",
       "name": "Arabian Nuggets",
-      "priceRs": 900,
-      "description": "Crispy, served with fries and garlic sauce",
+      "priceRs": 949,
+      "description": "Crispy Arabian nuggets with a savoury flavour, served with fries and garlic sauce.",
       "includes": [
         "fries",
         "garlic sauce"
@@ -172,7 +163,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 810,
+      "dhaFoodpandaPriceRs": 854.1,
       "imageLowRes": true
     },
     {
@@ -180,7 +171,7 @@
       "category": "Dips",
       "name": "Garlic Dip",
       "priceRs": 130,
-      "description": "Creamy garlic mayo",
+      "description": null,
       "includes": [],
       "tags": [],
       "image": "/images/menu/garlic-dip-400.webp",
@@ -188,7 +179,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 117,
+      "dhaFoodpandaPriceRs": 117.0,
       "descriptionNote": "Description from Hussainabad page; DHA page lists none",
       "imageLowRes": true
     },
@@ -204,15 +195,15 @@
       "branches": [
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 117,
+      "dhaFoodpandaPriceRs": 117.0,
       "note": "Listed on DHA page only; not on Hussainabad page"
     },
     {
       "id": "plain-fries",
       "category": "Fries",
       "name": "Plain Fries",
-      "priceRs": 130,
-      "description": null,
+      "priceRs": 390,
+      "description": "Crispy plain fries served as a side.",
       "includes": [],
       "tags": [],
       "image": "/images/menu/plain-fries-400.webp",
@@ -220,15 +211,15 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 117,
+      "dhaFoodpandaPriceRs": 351.0,
       "imageLowRes": true
     },
     {
       "id": "garlic-fries",
       "category": "Fries",
       "name": "Garlic Fries",
-      "priceRs": 450,
-      "description": null,
+      "priceRs": 490,
+      "description": "Crispy fries with garlic flavour.",
       "includes": [],
       "tags": [],
       "image": "/images/menu/garlic-fries-400.webp",
@@ -236,7 +227,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 405,
+      "dhaFoodpandaPriceRs": 441.0,
       "imageLowRes": true
     },
     {
@@ -252,7 +243,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 135,
+      "dhaFoodpandaPriceRs": 135.0,
       "imageLowRes": true
     },
     {
@@ -268,7 +259,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 135,
+      "dhaFoodpandaPriceRs": 135.0,
       "imageLowRes": true
     },
     {
@@ -281,9 +272,10 @@
       "tags": [],
       "image": null,
       "branches": [
+        "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 135,
+      "dhaFoodpandaPriceRs": 135.0,
       "note": "DHA page only"
     },
     {
@@ -299,7 +291,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 135,
+      "dhaFoodpandaPriceRs": 135.0,
       "imageLowRes": false
     },
     {
@@ -315,7 +307,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 135,
+      "dhaFoodpandaPriceRs": 135.0,
       "imageLowRes": true
     },
     {
@@ -331,7 +323,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 135,
+      "dhaFoodpandaPriceRs": 135.0,
       "imageLowRes": true
     },
     {
@@ -344,10 +336,9 @@
       "tags": [],
       "image": "/images/menu/dew-400.webp",
       "branches": [
-        "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 135,
+      "dhaFoodpandaPriceRs": 135.0,
       "imageLowRes": true
     },
     {
@@ -363,15 +354,15 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 90,
+      "dhaFoodpandaPriceRs": 90.0,
       "imageLowRes": true
     },
     {
       "id": "extra-bun",
       "category": "Extras",
       "name": "Extra Bun",
-      "priceRs": 50,
-      "description": null,
+      "priceRs": 70,
+      "description": "Soft bun served as an extra.",
       "includes": [],
       "tags": [],
       "image": "/images/menu/extra-bun-400.webp",
@@ -379,7 +370,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 45,
+      "dhaFoodpandaPriceRs": 63.0,
       "imageLowRes": false
     },
     {
@@ -395,7 +386,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 63,
+      "dhaFoodpandaPriceRs": 63.0,
       "imageLowRes": false
     },
     {
@@ -411,7 +402,7 @@
         "hussainabad",
         "dha"
       ],
-      "dhaFoodpandaPriceRs": 405,
+      "dhaFoodpandaPriceRs": 405.0,
       "imageLowRes": true
     }
   ]

@@ -1,14 +1,9 @@
-# Menu conflicts (unresolved) — 2026-12-07
+# Menu conflicts
 
-Built from the text of both Foodpanda pages. Nothing below has been decided.
+Re-checked 2026-12-07 against both Foodpanda pages. The earlier description conflicts (Monster Chick, Big Arabian) are resolved: both pages now carry the same descriptions, now in data/menu.json.
 
-| Item | Hussainabad page | DHA page | Needs |
-|---|---|---|---|
-| Monster Chick | Crispy chicken fillet with tangy sauce and fresh toppings | Double chicken fillet patty with cheese slice | pick correct description |
-| Big Arabian | Same text as Crispy Chick (likely copy error) | Chicken patty with Arabic spices and fresh salad | confirm DHA text is correct for both |
-| Peri Peri Dip | not listed | Rs. 130 list / 117 discounted | is it sold at Hussainabad? |
-| Diet (Zero) Pepsi | not listed | listed | is it sold at Hussainabad? |
-| Garlic Dip description | "Creamy garlic mayo" | none shown | fine to reuse |
-| Prices | list prices | same items at 10% off (auto-applied) | site shows list prices |
-
-Not conflicts but worth knowing: Hussainabad page shows the Crispy Chick as "Crispy chicken burger", DHA as "Crispy fried chicken burger".
+Still open:
+- Hussainabad shows "10% off, valid for selected items" without saying which; DHA shows 10% off all items. The site shows list prices only.
+- Half Broast: today's pages show no "includes" line; data/menu.json keeps the includes from the earlier fetch (1 leg, 1 thigh, 1 wing, 1 chest, 2 buns, fries, 2 garlic dips). Owner to confirm.
+- "Add Meal" (Rs. 450): no description on either page. Owner to confirm what it adds.
+- App-only deals: not visible on the web, so not on the site.
