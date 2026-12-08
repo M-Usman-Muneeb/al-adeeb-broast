@@ -2,7 +2,7 @@
 // Reports: is the strip on the first screen, horizontal overflow, share of each letter's box covered by pieces
 // (bounding boxes, so it over-counts transparent corners), displayed piece sizes vs native, images fetched.
 // Run: PLAYWRIGHT_BROWSERS_PATH=0 node scripts/qa/hero-layout-check.mjs  (against `next start`)
-import { chromium } from "playwright";
+import { launch } from "./browser.mjs";
 const BASE = process.env.BASE || "http://localhost:3100";
 const PREFIX = "layout";
 const VIEWS = [
@@ -12,7 +12,7 @@ const VIEWS = [
   ["1920", { viewport: { width: 1920, height: 1080 } }, false],
   ["360x740", { viewport: { width: 360, height: 740 }, isMobile: true, hasTouch: true }, false],
 ];
-const b = await chromium.launch();
+const b = await launch();
 for (const [name, opts, shot] of VIEWS) {
   const ctx = await b.newContext(opts);
   const p = await ctx.newPage();

@@ -49,7 +49,8 @@ const SNAP = "cubic-bezier(0.2, 0, 0, 1)";
 const ANCHOR_Q = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
 
 /** Desktop: the branch picker opens attached to the Add that asked for it (critique F17): to its right, top-aligned, when
- *  it fits; otherwise straight under it, so it never covers the dish, name or price the Add belongs to. Kept 16px inside
+ *  it fits; otherwise straight under it, so it never covers the dish, name or price the Add belongs to; failing both (a
+ *  low Add), to its left, then above it. Kept 16px inside
  *  the viewport. Phones and coarse pointers keep it centred. */
 function besideOpener(d: HTMLDialogElement, opener: HTMLElement | null) {
   if (!opener?.isConnected || !matchMedia(ANCHOR_Q).matches) return;
@@ -61,6 +62,7 @@ function besideOpener(d: HTMLDialogElement, opener: HTMLElement | null) {
   let side: string, x: number, y: number;
   if (a.right + gap + w + shadow + edge <= innerWidth) [side, x, y] = ["right", a.right + gap, clampY(a.top)];
   else if (a.bottom + gap + h + shadow + edge <= innerHeight) [side, x, y] = ["below", clampX(a.left), a.bottom + gap];
+  else if (a.left - gap - w - shadow >= edge) [side, x, y] = ["left", a.left - gap - w - shadow, clampY(a.top)]; // a low Add on the right
   else [side, x, y] = ["above", clampX(a.left), Math.max(edge, a.top - gap - h - shadow)];
   Object.assign(d.style, { margin: "0", inset: `${y}px auto auto ${x}px` });
   d.dataset.side = side;

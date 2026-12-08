@@ -207,7 +207,7 @@ for (const [name, opts] of Object.entries(VIEWS)) {
       const a = document.querySelector("#menu-broast .stage-panel .add-btn").getBoundingClientRect(), d = document.querySelector("dialog.picker").getBoundingClientRect();
       const side = document.querySelector("dialog.picker").dataset.side ?? "";
       // attached: within 24px of the Add on the side it opened, not covering it
-      const gap = side === "right" ? d.left - a.right : side === "below" ? d.top - a.bottom : side === "above" ? a.top - d.bottom : NaN;
+      const gap = side === "right" ? d.left - a.right : side === "below" ? d.top - a.bottom : side === "left" ? a.left - d.right : side === "above" ? a.top - d.bottom : NaN;
       const covers = d.left < a.right && d.right > a.left && d.top < a.bottom && d.bottom > a.top;
       return { side, gap: Math.round(gap), covers, inside: d.left >= 0 && d.right <= innerWidth && d.top >= 0 && d.bottom <= innerHeight };
     });

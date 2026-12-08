@@ -179,6 +179,10 @@
   /* attached: it comes out of the Add it belongs to */
   .picker[data-side="right"][open] { animation-name: picker-from-left; }
   .picker[data-side="below"][open] { animation-name: picker-from-top; }
+  .picker[data-side="left"][open] { animation-name: picker-from-right; }
+  .picker[data-side="above"][open] { animation-name: picker-from-bottom; }
+  @keyframes picker-from-right { from { transform: translateX(16px); } }
+  @keyframes picker-from-bottom { from { transform: translateY(16px); } }
   @keyframes picker-in { from { transform: translateY(16px); } }
   @keyframes picker-from-left { from { transform: translateX(-16px); } }
   @keyframes picker-from-top { from { transform: translateY(-16px); } }
