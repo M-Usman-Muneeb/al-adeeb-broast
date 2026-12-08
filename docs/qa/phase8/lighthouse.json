@@ -1,0 +1,60 @@
+{
+  "url": "http://localhost:3100/",
+  "at": "2026-12-08T12:24:13.503Z",
+  "lighthouse": "13.7.0",
+  "emulation": "mobile (Lighthouse default: Moto G Power, slow 4G, 4x CPU throttle)",
+  "median": {
+    "performance": 99,
+    "accessibility": 100,
+    "bestPractices": 100,
+    "seo": 100,
+    "lcpMs": 1663,
+    "cls": 0,
+    "tbtMs": 108,
+    "fcpMs": 1063,
+    "siMs": 1675,
+    "lcpElement": null,
+    "failing": []
+  },
+  "runs": [
+    {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": 1670,
+      "cls": 0,
+      "tbtMs": 95,
+      "fcpMs": 1070,
+      "siMs": 1511,
+      "lcpElement": null,
+      "failing": []
+    },
+    {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": 1663,
+      "cls": 0,
+      "tbtMs": 108,
+      "fcpMs": 1063,
+      "siMs": 1675,
+      "lcpElement": null,
+      "failing": []
+    },
+    {
+      "performance": 99,
+      "accessibility": 100,
+      "bestPractices": 100,
+      "seo": 100,
+      "lcpMs": 1662,
+      "cls": 0,
+      "tbtMs": 111,
+      "fcpMs": 1062,
+      "siMs": 1523,
+      "lcpElement": null,
+      "failing": []
+    }
+  ]
+}

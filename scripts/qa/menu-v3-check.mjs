@@ -2,7 +2,7 @@
 // Also: beat 2 (Pepsi never cut off by the screen edge; Menu/Order links land at the menu top past the pin) and the
 // beat 4-5 facts. Run against the QA server (npm run build:qa && npm run start:qa):
 //   PLAYWRIGHT_BROWSERS_PATH=0 node scripts/qa/menu-v3-check.mjs
-import { chromium } from "playwright";
+import { launch } from "./browser.mjs";
 import { mkdirSync, readFileSync, readdirSync } from "node:fs";
 const BASE = process.env.BASE || "http://localhost:3100";
 const OUT = "docs/qa/menu-v3";
@@ -46,7 +46,7 @@ const belowNative = (p, cat) => p.evaluate((cat) => Array.from(document.querySel
 const shrunk = []; // [view, item, why]
 const addOn = async (p, cat) => { const bt = p.locator(`#${cat} .stage-panel .add-btn, #${cat} .stage-panel [data-plus]`).first(); await bt.scrollIntoViewIfNeeded(); await bt.click(); };
 
-const b = await chromium.launch();
+const b = await launch();
 for (const [name, opts] of Object.entries(VIEWS)) {
   const touch = !!opts.hasTouch;
   const ctx = await b.newContext(opts);
@@ -92,7 +92,7 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   const seen = new Set();
   for (const cat of await p.$$eval(".cat", (els) => els.map((e) => e.id))) {
     const tabs = await p.locator(`#${cat} [role=tab]`).count();
-    const read = async () => seen.add((await p.textContent(`#${cat} .stage-title`)).trim());
+    const read = async () => seen.add((await p.textContent(`#${cat} h4.stage-title`)).trim());
     if (!tabs) { await read(); shrunk.push(...(await belowNative(p, cat)).map((x) => `${name} ${x}`)); continue; }
     for (let k = 0; k < tabs; k++) {
       await p.locator(`#${cat} [role=tab]`).nth(k).click(); await wait(p, 230); await read();
@@ -121,21 +121,21 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   await p.locator("#menu-broast [role=tab]").first().focus();
   await p.keyboard.press("ArrowRight");
   await wait(p, 250);
-  const kb = await p.evaluate(() => { const t = document.activeElement; return { sel: t?.getAttribute("aria-selected"), name: t?.querySelector(".rail-name")?.textContent, title: document.querySelector("#menu-broast .stage-title").textContent }; });
+  const kb = await p.evaluate(() => { const t = document.activeElement; return { sel: t?.getAttribute("aria-selected"), name: t?.querySelector(".rail-name")?.textContent, title: document.querySelector("#menu-broast h4.stage-title").textContent }; });
   ok(kb.sel === "true" && kb.name === kb.title, `${name}: ArrowRight selects and focuses the next tab (${kb.title})`);
   await p.keyboard.press("Home");
   await wait(p, 250);
 
   // swipe (touch only): a horizontal drag on the stage selects the next item
   if (touch) {
-    const before = await p.textContent("#menu-broast .stage-title");
+    const before = await p.textContent("#menu-broast h4.stage-title");
     await p.evaluate(() => {
       const el = document.querySelector("#menu-broast .stage-panel"); const r = el.getBoundingClientRect();
       const ev = (type, x) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerType: "touch", clientX: x, clientY: r.top + 100, pointerId: 7 }));
       ev("pointerdown", r.left + 280); ev("pointerup", r.left + 120);
     });
     await wait(p, 300);
-    const after = await p.textContent("#menu-broast .stage-title");
+    const after = await p.textContent("#menu-broast h4.stage-title");
     ok(after !== before, `${name}: swipe left on the stage switches ${before} -> ${after}`);
     await p.locator("#menu-broast [role=tab]").first().click();
   }
@@ -164,7 +164,7 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   await addOn(p, "menu-drinks"); // a second Pepsi via the stepper's +
   await wait(p, 650);
   const total = rs(four.reduce((s, [id]) => s + byId(id).priceRs, 0) + byId("pepsi").priceRs);
-  const tray = await p.evaluate(() => ({ slots: document.querySelectorAll("[data-tray-slot]").length, total: document.querySelector(".tray-total")?.textContent, pepsi: document.querySelector('[data-tray-slot="pepsi"] .slot-n')?.textContent }));
+  const tray = await p.evaluate(() => ({ slots: document.querySelectorAll("[data-tray-slot]").length, total: document.querySelector(".tray-total")?.textContent, pepsi: document.querySelector('[data-tray-slot="pepsi"] .slot-n')?.dataset.n }));
   ok(tray.slots === 4 && tray.total === `Total ${total}` && tray.pepsi === "2", `${name}: tray has 4 slots, Pepsi x${tray.pepsi}, total ${tray.total} (menu.json sum ${total})`);
   const live = await p.evaluate(() => document.querySelector('[aria-live="polite"]').textContent);
   ok(live.includes(total) && live.includes("5 items"), `${name}: live region says "${live.trim()}"`);
@@ -215,7 +215,7 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   ok(soon.href === brand.branches.find((x) => x.id === "hussainabad").foodpandaUrl, `${name}: Foodpanda link is Hussainabad's`);
   await noTodo("checkout");
   await p.screenshot({ path: `${OUT}/${name}-checkout.png` });
-  await p.click('dialog.drawer >> text="Back to cart"');
+  await p.click('dialog.drawer >> text="Back to tray"');
 
   // branch change: to DHA, add Dew, back to Hussainabad drops Dew and says so
   await p.click('.drawer-branch input[value="dha"]');
@@ -243,7 +243,7 @@ for (const [name, opts] of Object.entries(VIEWS)) {
     const n = await p.locator(`#${cat} [role=tab]`).count();
     for (let k = 0; k < Math.max(n, 1); k++) { if (n) { await p.locator(`#${cat} [role=tab]`).nth(k).click(); await wait(p, 230); } bad.push(...(await belowNative(p, cat))); }
   }
-  const cap = await p.evaluate(() => { document.querySelector("#menu-drinks [role=tab]").click(); return null; });
+  await p.evaluate(() => document.querySelector("#menu-drinks [role=tab]").click());
   await wait(p, 250);
   const seven = await p.evaluate(() => { const i = document.querySelector('#menu-drinks img[data-fly="7up"]'); return i ? Math.round(i.getBoundingClientRect().height) : null; });
   ok(bad.length === 0, `1280x720: stage cutouts at native size unless the screen caps them, never spilling out of their box (7up shown ${seven}px tall of 566) ${bad.join(", ")}`);

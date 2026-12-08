@@ -12,6 +12,11 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Project: QA build output, vendored agent skills, the assets venv.
+    ".next-qa/**",
+    ".agents/**",
+    ".claude/**",
+    "scripts/assets/.venv/**",
   ]),
 ]);
 

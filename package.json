@@ -3,9 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "predev": "node scripts/data/brand-facts.mjs",
     "dev": "next dev",
+    "predev:clean": "node scripts/data/brand-facts.mjs",
     "dev:clean": "rm -rf .next && next dev",
+    "prebuild": "node scripts/data/brand-facts.mjs",
     "build": "next build",
+    "prebuild:qa": "node scripts/data/brand-facts.mjs",
     "build:qa": "NEXT_DIST_DIR=.next-qa next build",
     "start": "next start",
     "start:qa": "NEXT_DIST_DIR=.next-qa next start -p 3100",
@@ -23,6 +27,7 @@
     "three": "^0.187.0"
   },
   "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",
@@ -30,6 +35,7 @@
     "@types/three": "^0.187.0",
     "eslint": "^10",
     "eslint-config-next": "16.5.0",
+    "lighthouse": "^13.7.0",
     "playwright": "^1.65.2",
     "tailwindcss": "4.3.3",
     "typescript": "^5"

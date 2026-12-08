@@ -3,9 +3,11 @@
    large only. */
 .menu { position: relative; background: var(--red); color: var(--cream); scroll-margin-top: var(--header-h); }
 .menu :focus-visible { outline-color: var(--cream); }
+/* keyboard focus scrolls a control clear of the sticky header + category bar and the tray */
+.menu :is(a, button) { scroll-margin-top: calc(var(--header-h) + 64px); scroll-margin-bottom: 96px; }
 
 /* ---- sticky category bar ---- */
-.menu-bar { position: sticky; top: var(--header-h); z-index: 10; background: var(--ink); padding-inline: var(--edge); }
+.menu-bar { position: sticky; top: var(--header-h); z-index: 10; background: var(--ink); padding-inline: max(0px, calc(var(--edge) - 18px)); } /* the first label lines up with the page edge; its fill keeps its padding */
 .menu-bar ul { display: flex; list-style: none; margin: 0; padding: 0; overflow-x: auto; scrollbar-width: none; }
 .menu-bar ul::-webkit-scrollbar { display: none; }
 .menu-bar a {
@@ -13,7 +15,6 @@
   font-size: 0.875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; text-decoration: none;
   transition: background-color 150ms var(--ease-snap), color 150ms var(--ease-snap);
 }
-.menu-bar li:first-child a { margin-left: -18px; }
 .menu-bar a:hover { text-decoration: underline; text-underline-offset: 6px; text-decoration-thickness: 2px; }
 .menu-bar a[aria-current="true"] { background: var(--cream); color: var(--ink); text-decoration: none; }
 .menu-bar a[aria-current="true"]:focus-visible { outline-color: var(--red); outline-offset: -4px; }
@@ -39,6 +40,9 @@
 .stage-tilt { display: flex; align-items: inherit; justify-content: center; height: 100%; transition: transform 240ms var(--ease-out); } /* gives the img's max-height: 100% a definite height */
 .stage-type { max-width: 7ch; font-size: clamp(4rem, 14vw, 8rem); color: var(--cream); text-shadow: 6px 6px 0 var(--ink); overflow-wrap: anywhere; }
 .stage-title { font-size: clamp(3.25rem, 7.5vw, 7rem); text-wrap: balance; }
+.stage-names { display: grid; align-items: start; }
+.stage-names > * { grid-area: 1 / 1; }
+.stage-name--ghost { visibility: hidden; }
 .stage-only { display: inline-block; margin: 12px 0 0; padding: 4px 10px; background: var(--ink); font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; }
 .stage-info { align-self: flex-start; max-width: 46ch; padding: 16px 18px; background: var(--ink); color: var(--cream); }
 .stage-info p { margin: 0; font-size: 1.0625rem; line-height: 1.45; text-wrap: pretty; }
@@ -50,8 +54,12 @@
   /* phones: the rail sits above the stage, so a tap on it never moves it; then name, price and Add, picture, facts */
   .stage-cat { order: -3; }
   .rail { order: -2; }
-  .stage-name { order: -2; }
+  .stage-names { order: -2; }
   .stage-buy { order: -1; }
+  /* phones: the box is the selected picture itself (its width/height attributes reserve the space before it loads), so a
+     short bottle leaves no gap. Only what sits below the picture moves on a switch; the rail and the tap point stay put. */
+  .stage-pic, .stage-tilt { height: auto; }
+  .stage-pic img { max-height: var(--cap); }
 }
 
 /* piece glyphs (Broast): cream faces on the ink block, the offset in red */
@@ -96,7 +104,7 @@
   .stage { flex: 1; display: grid; grid-template-columns: minmax(0, 9fr) minmax(0, 3fr); column-gap: 40px; row-gap: 0; align-items: center; }
   .stage-cat { grid-column: 1 / -1; margin-bottom: 16px; }
   .stage-panel { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 4fr); grid-template-areas: "name pic" "info pic" "buy pic"; column-gap: 32px; row-gap: 24px; align-content: center; }
-  .stage-name { grid-area: name; }
+  .stage-names { grid-area: name; }
   .stage-info { grid-area: info; }
   .stage-buy { grid-area: buy; }
   /* food stands on the band; capped by the screen below header, bar, tray and the stage's own padding */

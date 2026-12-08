@@ -54,6 +54,7 @@
   font: 600 0.8125rem/1 var(--font-body), system-ui, sans-serif; text-align: center; font-variant-numeric: tabular-nums;
   animation: snap-in 160ms var(--ease-snap);
 }
+.slot-n::before { content: attr(data-n); }
 .tray-total { margin: 0; font-family: var(--font-price), var(--font-display), system-ui, sans-serif; font-weight: 800; font-size: 2.25rem; line-height: 1; white-space: nowrap; }
 .tray-go {
   display: flex; align-items: center; min-height: 52px; padding-inline: 28px; cursor: pointer; white-space: nowrap;

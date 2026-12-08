@@ -94,7 +94,7 @@ export function CartRoot({ branches }: { branches: Branch[] }) {
       <dialog ref={picker} className="picker" aria-labelledby="picker-title">
         <p className="sr-only" aria-live="polite" aria-atomic="true">{s.picker !== null ? s.announce : ""}</p>
         <h2 id="picker-title" className="picker-title">Which branch?</h2>
-        <p className="picker-line">Same prices at both. You can change it in the cart.</p>
+        <p className="picker-line">You can change it in the tray.</p>
         {s.notice && <p className="cart-notice" role="status">{s.notice}</p>}
         <div className="picker-choices">
           {BRANCH_IDS.map((id) => (
@@ -112,7 +112,7 @@ export function CartRoot({ branches }: { branches: Branch[] }) {
         {s.view === "cart" || ORDERING_LIVE ? (
           <div className="drawer-in">
             <header className="drawer-head">
-              <h2 id="drawer-title" ref={heading} tabIndex={-1}>Your order</h2>
+              <h2 id="drawer-title" ref={heading} tabIndex={-1}>Your tray</h2>
               <button type="button" className="text-btn" onClick={() => cart.close()}>Close</button>
             </header>
             <fieldset className="drawer-branch">
@@ -171,7 +171,7 @@ export function CartRoot({ branches }: { branches: Branch[] }) {
                   Order this on Foodpanda<span className="sr-only">: {branch.name} (opens in a new tab)</span>
                 </a>
               )}
-              <button type="button" className="text-btn" onClick={() => cart.view("cart")}>Back to cart</button>
+              <button type="button" className="text-btn" onClick={() => cart.view("cart")}>Back to tray</button>
             </div>
           </div>
         )}

@@ -1,9 +1,9 @@
 // Beat 2 behaviour and fit: hand-off from the hero, pin, labels, tilt, restore, touch sticky, reduced motion, and the
 // settled layout at five sizes (nothing off screen, no overlapping labels, nothing above native size).
 // Run: PLAYWRIGHT_BROWSERS_PATH=0 node scripts/qa/beat2-check.mjs  (against `next start`)
-import { chromium } from "playwright";
+import { launch } from "./browser.mjs";
 const BASE = process.env.BASE || "http://localhost:3100";
-const b = await chromium.launch();
+const b = await launch();
 let failed = 0;
 const check = (label, ok, extra = "") => { console.log(`${ok ? "ok  " : "FAIL"} ${label}${extra ? "  " + extra : ""}`); if (!ok) failed++; };
 const D = { viewport: { width: 1440, height: 900 } };

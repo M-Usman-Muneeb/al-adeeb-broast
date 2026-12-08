@@ -34,7 +34,8 @@ export function Tray() {
       ) : (
         <>
           <p className="tray-label">Your tray{s.branch && <span>{BRANCH_NAME[s.branch]}</span>}</p>
-          <button type="button" className="tray-stack" onClick={() => cart.open()} aria-label={`Edit tray, ${count} ${count === 1 ? "item" : "items"}`}>
+          {/* the qty badges are drawn from data-n in CSS, so the visible text never disagrees with this name (WCAG 2.5.3) */}
+          <button type="button" className="tray-stack" onClick={() => cart.open()} aria-label={`Edit tray: ${lines.map((l) => `${l.qty} ${l.name}`).join(", ")}`}>
             {lines.map((l) => (
               <span key={l.id} className="slot" data-tray-slot={l.id} aria-hidden>
                 {CUTOUTS[l.id] ? (
@@ -45,7 +46,7 @@ export function Tray() {
                 ) : (
                   <span className="slot-type">{l.name.split(" ")[0]}</span>
                 )}
-                <span className="slot-n" key={l.qty}>{l.qty}</span>
+                <span className="slot-n" key={l.qty} data-n={l.qty} />
               </span>
             ))}
           </button>

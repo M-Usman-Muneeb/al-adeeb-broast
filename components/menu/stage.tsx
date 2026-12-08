@@ -47,8 +47,8 @@ export function Stage({ catId, name, ids }: { catId: string; name: string; ids: 
   const rail = useRef<HTMLDivElement>(null);
   const swipe = useRef<{ x: number; y: number } | null>(null);
   const item = items[at];
-  // One picture box per category, as tall as its tallest item at native size (capped by the screen in CSS): switching
-  // inside a category never moves the page and never shrinks a picture below native size.
+  // Desktop: one picture box per category, as tall as its tallest item at native size (capped by the screen in CSS), so
+  // a switch never re-centres the rail beside it. Phones ignore it: there the box is the selected picture (menu.css).
   const boxH = Math.max(TYPE_BOX, ...items.filter((it) => CUTOUTS[it.id]).map((it) => height(it.id)));
   const tab = (id: string) => `${catId}-tab-${id}`;
   const panel = `${catId}-panel`;
@@ -99,9 +99,19 @@ export function Stage({ catId, name, ids }: { catId: string; name: string; ids: 
             <button type="button" onClick={() => select(at + 1)} aria-label={`Next: ${items[(at + 1) % items.length].name}`}><span aria-hidden>→</span></button>
           </div>
         )}
-        <div className="stage-name" key={`n${item.id}`} {...anim}>
-          <h4 className="stage-title">{item.name}</h4>
-          {only && <p className="stage-only">{only}</p>}
+        {/* every item's name sits in the same grid cell, the others hidden, so the block is as tall as the longest name
+            (or one with a branch badge) and a switch never moves the price, Add or picture below it */}
+        <div className="stage-names">
+          {items.map((it) => it.id !== item.id && (
+            <div key={it.id} className="stage-name stage-name--ghost" aria-hidden>
+              <p className="stage-title">{it.name}</p>
+              {it.branches.length === 1 && <p className="stage-only">{BRANCH_NAME[it.branches[0] as BranchId]} only</p>}
+            </div>
+          ))}
+          <div className="stage-name" key={`n${item.id}`} {...anim}>
+            <h4 className="stage-title">{item.name}</h4>
+            {only && <p className="stage-only">{only}</p>}
+          </div>
         </div>
         {(pcs > 0 || line || extra) && (
           <div className="stage-info">

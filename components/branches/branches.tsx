@@ -1,14 +1,10 @@
-import brand from "@/data/brand.json";
+import { BRAND as brand } from "@/lib/brand.generated";
 import "./branches.css";
 
 // Beat 4 (docs/scroll-script.md). Lines: Hussainabad's is the landmark from PRODUCT.md (its street address conflicts
-// between sources and is withheld); DHA's is the address in data/brand.json. Hours and ratings are not rendered.
+// between sources and is withheld); DHA's is the address in data/brand.json. Hours and ratings are not rendered; the missing facts are
+// listed under "Open facts" in docs/PROGRESS.md.
 const LANDMARK: Record<string, string> = { hussainabad: "Food street, opposite Karachi Haleem" };
-const TODO: Record<string, string> = {
-  hussainabad: "TODO(owner): street address (Foodpanda and Google disagree), opening hours",
-  dha: "TODO(owner): opening hours",
-};
-const dev = process.env.NODE_ENV !== "production"; // server component: the notes never reach a production build
 
 export function Branches() {
   return (
@@ -23,7 +19,6 @@ export function Branches() {
             <article className={`branch ${i === 0 ? "branch--ink" : "branch--cream"}`}>
               <h3 className="branch-name">{b.name}</h3>
               <p className="branch-line">{LANDMARK[b.id] ?? b.address}</p>
-              {dev && <p className="branch-todo">{TODO[b.id]}</p>}
               <a className="branch-order" href={b.foodpandaUrl} target="_blank" rel="noopener noreferrer">
                 Order on Foodpanda
                 <span className="sr-only">: {b.name} (opens in a new tab)</span>

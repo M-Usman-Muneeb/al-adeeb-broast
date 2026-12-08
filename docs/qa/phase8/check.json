@@ -1,0 +1,772 @@
+{
+  "base": "http://localhost:3100",
+  "at": "2026-12-08T12:21:55.734Z",
+  "checks": [
+    {
+      "pass": true,
+      "msg": "390: 22 real taps across 7 stages; each picture box is its picture, rail/name/price/Add/picture top never move, no unexpected shift",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "390: Drinks box follows the selected bottle (566, 335, 206, 173, 329, 195, 363, 239 px)"
+    },
+    {
+      "pass": true,
+      "msg": "axe 1440 full page: 0 serious/critical (0 total, 2 needs-review)",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "axe 1440 tray with items: 0 serious/critical (0 total, 2 needs-review)",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "axe 1440 cart drawer: 0 serious/critical (0 total, 2 needs-review)",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "axe 1440 checkout panel: 0 serious/critical (0 total, 1 needs-review)",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "axe 390 full page: 0 serious/critical (0 total, 1 needs-review)",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "axe 390 tray with items: 0 serious/critical (0 total, 2 needs-review)",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "axe 390 cart drawer: 0 serious/critical (0 total, 2 needs-review)",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "axe 390 checkout panel: 0 serious/critical (0 total, 1 needs-review)",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "axe 1440 full page, motion on, scrolled to the end: 0 serious/critical (0 total, 2 needs-review)",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "1440: first Tab is the visible skip link (\"Skip to menu\")"
+    },
+    {
+      "pass": true,
+      "msg": "1440: skip link scrolls to the menu (top 64px, header 64px) and moves focus into it (menu)"
+    },
+    {
+      "pass": true,
+      "msg": "1440: 47 Tab stops, each on screen with a visible focus ring, none in a hidden tray",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "390: first Tab is the visible skip link (\"Skip to menu\")"
+    },
+    {
+      "pass": true,
+      "msg": "390: skip link scrolls to the menu (top 64px, header 64px) and moves focus into it (menu)"
+    },
+    {
+      "pass": true,
+      "msg": "390: 32 Tab stops, each on screen with a visible focus ring, none in a hidden tray",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "Esc closes the cart and focus returns to its button"
+    },
+    {
+      "pass": true,
+      "msg": "Esc closes the checkout panel and focus returns to its button"
+    },
+    {
+      "pass": true,
+      "msg": "reduced motion: running animations 0, Lenis false, pins 0",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "1440: no console errors on load",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "1440: requests only to localhost:3100 through load, full scroll, cart and checkout",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "1440: no console errors after scroll, cart and checkout",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "390: no console errors on load",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "390: requests only to localhost:3100 through load, full scroll, cart and checkout",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "390: no console errors after scroll, cart and checkout",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "\"TODO\" in nothing the browser receives (static chunks, prerendered HTML/RSC): 0",
+      "extra": []
+    },
+    {
+      "pass": true,
+      "msg": "\"TODO\" in server output only as Next/Turbopack's own code comments (5 framework files)",
+      "extra": []
+    }
+  ],
+  "axe": {
+    "1440 full page": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 125
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 12
+        }
+      ]
+    },
+    "1440 tray with items": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 126
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 14
+        }
+      ]
+    },
+    "1440 cart drawer": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 5
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 4
+        }
+      ]
+    },
+    "1440 checkout panel": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 3
+        }
+      ]
+    },
+    "390 full page": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 89
+        }
+      ]
+    },
+    "390 tray with items": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 97
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 2
+        }
+      ]
+    },
+    "390 cart drawer": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 5
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 4
+        }
+      ]
+    },
+    "390 checkout panel": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 3
+        }
+      ]
+    },
+    "1440 full page, motion on, scrolled to the end": {
+      "violations": [],
+      "incomplete": [
+        {
+          "id": "color-contrast",
+          "impact": "serious",
+          "nodes": 125
+        },
+        {
+          "id": "label-content-name-mismatch",
+          "impact": "serious",
+          "nodes": 12
+        }
+      ]
+    }
+  },
+  "keyboard": [
+    {
+      "size": 1440,
+      "stops": [
+        {
+          "el": "a.skip-link Skip to menu",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a.site-name Al Adeeb Broast",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Menu",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Branches",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a.order-btn Order",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Order Hussainabad",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Order DHA",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Order Hussainabad",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Order DHA",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Broast 4",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Burgers 3",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Nuggets 1",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Dips 2",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Fries 2",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Drinks 8",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Extras 3",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Previous: Quarter Leg Broast",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Next: Quarter Chest Broast",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Half Broast",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item Half BroastRs. 1,8854 pcs",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Previous: Big Arabian",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Next: Crispy Chick",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Monster Chick",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item Monster ChickRs. 1,170",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Arabian Nuggets",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Previous: Peri Peri Dip",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Next: Peri Peri Dip",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Garlic Dip",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item Garlic DipRs. 130",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Previous: Plain Fries",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Next: Plain Fries",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Garlic Fries",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item Garlic FriesRs. 490",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Previous: Water",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Next: Mirinda",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: 7up",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item 7upRs. 150",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Previous: Extra Cheese",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button Next: Extra Bun",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Add Meal",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item Add MealRs. 450",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a.branch-order Order on Foodpanda: Hussainabad (opens i",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a.branch-order Order on Foodpanda: DHA (opens in a new ",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Order Hussainabad",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Order DHA",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Facebook",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Instagram @al_adeeb.pk",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        }
+      ]
+    },
+    {
+      "size": 390,
+      "stops": [
+        {
+          "el": "a.skip-link Skip to menu",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a.site-name Al Adeeb Broast",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Menu",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Branches",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Order Hussainabad",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Order DHA",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Broast 4",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Burgers 3",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Nuggets 1",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Dips 2",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Fries 2",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Drinks 8",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Extras 3",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Half Broast",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item Half BroastRs. 1,8854 pcs",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Monster Chick",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item Monster ChickRs. 1,170",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Arabian Nuggets",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Garlic Dip",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item Garlic DipRs. 130",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Garlic Fries",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item Garlic FriesRs. 490",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: 7up",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item 7upRs. 150",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Add Meal",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.rail-item Add MealRs. 450",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a.branch-order Order on Foodpanda: Hussainabad (opens i",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a.branch-order Order on Foodpanda: DHA (opens in a new ",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Order Hussainabad",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Order DHA",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Facebook",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "a Instagram @al_adeeb.pk",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        }
+      ]
+    }
+  ],
+  "requests": [
+    {
+      "size": 1440,
+      "hosts": [
+        "localhost:3100"
+      ]
+    },
+    {
+      "size": 390,
+      "hosts": [
+        "localhost:3100"
+      ]
+    }
+  ],
+  "todo": {
+    "served": [],
+    "framework": [
+      ".next-qa/build/chunks/[root-of-the-server]__0yy5-1bxcltp4._.js",
+      ".next-qa/build/chunks/[root-of-the-server]__1pfweuu_ulh7f._.js",
+      ".next-qa/build/chunks/[turbopack]_runtime.js",
+      ".next-qa/server/chunks/[turbopack]_runtime.js",
+      ".next-qa/server/chunks/ssr/[turbopack]_runtime.js"
+    ],
+    "ours": []
+  }
+}

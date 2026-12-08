@@ -1,4 +1,4 @@
-import brand from "@/data/brand.json";
+import { BRAND as brand } from "@/lib/brand.generated";
 import { OrderLinks } from "../order-links";
 import "./final.css";
 

@@ -1,8 +1,8 @@
 // Behaviour of beat 1 motion: depth order, dish and letter hover, specks, nothing idle, touch and reduced-motion fallbacks.
 // Run: PLAYWRIGHT_BROWSERS_PATH=0 node scripts/qa/hero-motion-check.mjs  (against `next start`)
-import { chromium } from "playwright";
+import { launch } from "./browser.mjs";
 const BASE = process.env.BASE || "http://localhost:3100";
-const b = await chromium.launch();
+const b = await launch();
 let failed = 0;
 const check = (label, ok, extra = "") => { console.log(`${ok ? "ok  " : "FAIL"} ${label}${extra ? "  " + extra : ""}`); if (!ok) failed++; };
 

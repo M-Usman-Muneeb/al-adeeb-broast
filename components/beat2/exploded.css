@@ -38,8 +38,8 @@
 /* Labels and the ending wipe in from a hard edge. Clipped, not hidden: screen readers and the keyboard still reach them
    before the scroll does. The -12px keeps the offset shadow inside the wipe. */
 .x[data-live] .x-label[data-at] { clip-path: inset(-12px); }
-.x[data-live] .x-label[data-at]:not([data-shown]) { clip-path: inset(-12px 100% -12px -12px); }
-.x[data-live] .x-label[data-right]:not([data-shown]) { clip-path: inset(-12px -12px -12px calc(100% + 12px)); }
+.x[data-live] .x-label[data-at]:not([data-shown]) { clip-path: inset(0 100% 0 0); } /* fully shut: no sliver before the wipe */
+.x[data-live] .x-label[data-right]:not([data-shown]) { clip-path: inset(0 0 0 100%); }
 
 .x-end { position: absolute; right: 0; bottom: 0; z-index: 4; display: flex; flex-direction: column; align-items: flex-end; gap: 12px; }
 .x-pick { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(1.75rem, 3.2vw, 3rem); font-weight: 900; line-height: 0.95; text-transform: uppercase; }

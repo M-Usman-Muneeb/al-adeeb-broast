@@ -7,12 +7,14 @@ import { Final, Footer } from "@/components/final/final";
 import { Reveals } from "@/components/motion/reveals";
 import { Magnet } from "@/components/motion/magnet";
 import { CartRoot } from "@/components/cart/cart-root";
-import brand from "@/data/brand.json";
+import { BRAND as brand } from "@/lib/brand.generated";
+import { JsonLd } from "@/components/json-ld";
 import "@/components/header.css";
 
 export default function Home() {
   return (
     <>
+      <JsonLd />
       <Header />
       <main>
         <Hero />
@@ -24,7 +26,7 @@ export default function Home() {
       <Footer />
       <Reveals />
       <Magnet />
-      {/* only these fields: the rest of brand.json (open facts, hidden ratings) must not reach the browser */}
+      {/* only these fields reach the browser */}
       <CartRoot branches={brand.branches.map(({ id, name, foodpandaUrl }) => ({ id, name, foodpandaUrl }))} />
     </>
   );

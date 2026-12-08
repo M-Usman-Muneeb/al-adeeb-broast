@@ -1,0 +1,78 @@
+ok   lib/menu.ts BRANCH_NAME hussainabad = "Hussainabad" (brand.json)
+ok   lib/menu.ts BRANCH_NAME dha = "DHA" (brand.json)
+ok   no withheld brand.json facts in client JS
+ok   390: no "TODO" in rendered text (page)
+ok   390: no sideways page overflow
+ok   390: final headline "Hungry? Order abhi."
+ok   390: Branches has each branch's Foodpanda link; footer has 2 social links
+ok   390: Foodpanda links only in Branches and the checkout panel
+ok   390: no disputed address or ratings in the HTML
+ok   390: .site-nav a[href="#menu"] from top lands at the menu top (gap 0px)
+ok   390: .site-nav a[href="#menu"] from mid-pin lands at the menu top (gap 0px)
+ok   390: .tray .bar-links a from mid-pin lands at the menu top (gap 0px)
+ok   390: all 23/23 items reachable through the stages
+ok   390: no stage cutout above native size
+ok   390: stage cutouts at native size unless the screen caps them, never spilling out of their box 
+ok   390: names 52px and prices 52px (giant)
+ok   390: Broast piece counts Half Broast 4 pcs, Quarter Chest Broast 2 pcs, Full Broast 8 pcs, Quarter Leg Broast 2 pcs
+ok   390: Broast stage draws piece glyphs
+ok   390: ArrowRight selects and focuses the next tab (Quarter Chest Broast)
+ok   390: swipe left on the stage switches Half Broast -> Quarter Chest Broast
+ok   390: first add flies the cutout to the tray
+ok   390: Half Broast lands in a tray slot with a badge
+ok   390: after the keyboard-only first add, focus is on "Add one Half Broast"
+ok   390: tray has 4 slots, Pepsi x2, total Total Rs. 3,845 (menu.json sum Rs. 3,845)
+ok   390: live region says "Pepsi added. 5 items, Rs. 3,845."
+ok   390: Dew disabled "DHA only" at Hussainabad
+ok   390: tray restored after reload
+ok   390: drawer subtotal Rs. 3,845
+ok   390: a change inside the open drawer is announced from an exposed live region
+ok   390: Esc closes the drawer and focus returns to the tray
+ok   390: checkout says coming soon, never "placed"
+ok   390: Foodpanda link is Hussainabad's
+ok   390: no "TODO" in rendered text (checkout)
+ok   390: branch change removed Dew and said "Removed Dew: Hussainabad doesn't sell it."
+ok   390: no console errors 
+ok   1440: no "TODO" in rendered text (page)
+ok   1440: no sideways page overflow
+ok   1440: final headline "Hungry? Order abhi."
+ok   1440: Branches has each branch's Foodpanda link; footer has 2 social links
+ok   1440: Foodpanda links only in Branches and the checkout panel
+ok   1440: no disputed address or ratings in the HTML
+ok   1440: .site-nav a[href="#menu"] from top lands at the menu top (gap 0px)
+ok   1440: .site-nav a[href="#menu"] from mid-pin lands at the menu top (gap 0px)
+ok   1440: .order-btn from mid-pin lands at the menu top (gap 0px)
+ok   1440: all 23/23 items reachable through the stages
+ok   1440: no stage cutout above native size
+ok   1440: stage cutouts at native size unless the screen caps them, never spilling out of their box 
+ok   1440: names 108px and prices 86.4px (giant)
+ok   1440: Broast piece counts Half Broast 4 pcs, Quarter Chest Broast 2 pcs, Full Broast 8 pcs, Quarter Leg Broast 2 pcs
+ok   1440: Broast stage draws piece glyphs
+ok   1440: ArrowRight selects and focuses the next tab (Quarter Chest Broast)
+ok   1440: first add flies the cutout to the tray
+ok   1440: Half Broast lands in a tray slot with a badge
+ok   1440: after the keyboard-only first add, focus is on "Add one Half Broast"
+ok   1440: tray has 4 slots, Pepsi x2, total Total Rs. 3,845 (menu.json sum Rs. 3,845)
+ok   1440: live region says "Pepsi added. 5 items, Rs. 3,845."
+ok   1440: Dew disabled "DHA only" at Hussainabad
+ok   1440: tray restored after reload
+ok   1440: a restored tray stays off the hero (true) and beat 2 (true)
+ok   1440: drawer subtotal Rs. 3,845
+ok   1440: a change inside the open drawer is announced from an exposed live region
+ok   1440: Esc closes the drawer and focus returns to the tray
+ok   1440: checkout says coming soon, never "placed"
+ok   1440: Foodpanda link is Hussainabad's
+ok   1440: no "TODO" in rendered text (checkout)
+ok   1440: branch change removed Dew and said "Removed Dew: Hussainabad doesn't sell it."
+ok   1440: no console errors 
+ok   1280x720: stage cutouts at native size unless the screen caps them, never spilling out of their box (7up shown 432px tall of 566) 
+ok   reduced motion: item switch is instant (animation none)
+ok   reduced motion: no fly on Add
+ok   1440x900: beat 2 Pepsi stays inside the screen (x 59..113)
+ok   1280x720: beat 2 Pepsi stays inside the screen (x 97..142)
+ok   1920x1080: beat 2 Pepsi stays inside the screen (x 169..223)
+ok   1024x768: beat 2 Pepsi stays inside the screen (x 42..80)
+ok   390x844: beat 2 Pepsi stays inside the screen (x 22..56)
+ok   360x740: beat 2 Pepsi stays inside the screen (x 21..53)
+
+all passed

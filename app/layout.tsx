@@ -1,8 +1,9 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Schibsted_Grotesk } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import { SmoothScroll } from "@/components/motion/smooth-scroll";
+import { SITE_DESCRIPTION, SITE_TITLE, SITE_URL } from "@/lib/site";
 
 // Both faces are served from our own origin: no runtime Google request.
 // Display: next/font/google does not know "Big Shoulders Display" (Google renamed the family), so the weight-900 instance is
@@ -23,10 +24,17 @@ const body = Schibsted_Grotesk({
   display: "swap",
 });
 
+// Copy from data/brand.json facts only (lib/site.ts). Share images: app/opengraph-image.png, app/twitter-image.png.
 export const metadata: Metadata = {
-  title: "Al Adeeb Broast",
-  description: "Saudi-style spicy injected broast. Karachi.", // TODO(owner): final SEO copy in Phase 8
+  metadataBase: new URL(SITE_URL),
+  title: SITE_TITLE,
+  description: SITE_DESCRIPTION,
+  alternates: { canonical: "/" },
+  openGraph: { type: "website", url: "/", siteName: "Al Adeeb Broast", title: SITE_TITLE, description: SITE_DESCRIPTION, locale: "en_PK" },
+  twitter: { card: "summary_large_image", title: SITE_TITLE, description: SITE_DESCRIPTION },
 };
+
+export const viewport: Viewport = { themeColor: "#ab0a01" };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (

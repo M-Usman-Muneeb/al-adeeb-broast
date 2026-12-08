@@ -86,7 +86,7 @@ async function main() {
 
       // Extract from DOM if not blocked
       const extracted = await page.evaluate(() => {
-        const items = [];
+        // (items: unused; the scrape was blocked before parsing was written)
         // Try common Foodpanda menu selectors
         const sections = document.querySelectorAll('[data-testid="menu-category-section"], section');
         return {

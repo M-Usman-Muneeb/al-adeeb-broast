@@ -1,12 +1,15 @@
+import Link from "next/link";
 import { Tray } from "./cart/tray";
 
 export function Header() {
   return (
     <>
+      {/* first stop for keyboard users; the in-page link handler (smooth-scroll.tsx) scrolls and moves focus into the menu */}
+      <a href="#menu" className="skip-link">Skip to menu</a>
       <header className="site-header">
         {/* A7: the real wordmark is not supplied yet (docs/ASSETS.md). Until then the name in plain body type,
             never an imitation of the real lettering. */}
-        <a href="/" className="site-name">Al Adeeb Broast</a>
+        <Link href="/" className="site-name">Al Adeeb Broast</Link>
         <nav aria-label="Primary" className="site-nav">
           <a href="#menu">Menu</a>
           <a href="#branches">Branches</a>

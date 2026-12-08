@@ -1,0 +1,10 @@
+== 1440x900
+== 390x844
+== 1280x720
+== files
+
+40 files scanned with regex matching only (.css, .ts, .tsx).
+Rules that need a parsed page (tiny-text, low-contrast and other element rules) did not run on them; findings are an undercount, not a clean bill of health.
+For the full check, scan the running dev server (npx impeccable detect http://localhost:PORT) or a static site's built .html.
+
+== JSON re-run (URL scans print nothing when clean): 1440x900 [] exit 0; 390x844 [] exit 0; 1280x720 [] exit 0

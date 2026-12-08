@@ -1,7 +1,7 @@
 /* Beat 4: two branches, asymmetric. Wide ink block, narrower cream block set lower. */
 .branches { background: var(--red); color: var(--cream); padding: 64px var(--edge) 112px; overflow-x: clip; scroll-margin-top: var(--header-h); }
 .branches-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; margin-bottom: 32px; }
-.branches-title { margin: 0; font-size: clamp(3rem, 7vw, 6rem); }
+.branches-title { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(3rem, 7vw, 6rem); font-weight: 900; line-height: 0.9; text-transform: uppercase; }
 .branches-late { margin: 0; font-size: 1.5rem; font-weight: 600; line-height: 1.1; } /* 24px: large text on --red */
 .branches-grid { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: 24px; align-items: start; }
 .branch-wrap:nth-child(2) { margin-top: 128px; }
@@ -10,7 +10,6 @@
 .branch--cream { background: var(--cream); color: var(--ink); min-height: 380px; }
 .branch-name { margin: 0; font-family: var(--font-display), system-ui, sans-serif; font-size: clamp(2.75rem, 6.4vw, 6.5rem); font-weight: 900; line-height: 0.9; text-transform: uppercase; overflow-wrap: anywhere; }
 .branch-line { margin: 0; max-width: 40ch; font-size: 1.25rem; line-height: 1.45; text-wrap: pretty; }
-.branch-todo { margin: 0; padding: 6px 10px; border: 2px dashed currentColor; font-size: 0.8125rem; } /* development only */
 .branch-order { display: inline-flex; align-items: center; min-height: 56px; margin-top: auto; padding-inline: 28px; font-size: 1.0625rem; font-weight: 600; text-decoration: none; }
 .branch--ink .branch-order { background: var(--cream); color: var(--ink); }
 .branch--cream .branch-order { background: var(--ink); color: var(--cream); }

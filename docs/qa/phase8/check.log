@@ -1,0 +1,30 @@
+PASS 390: 22 real taps across 7 stages; each picture box is its picture, rail/name/price/Add/picture top never move, no unexpected shift
+PASS 390: Drinks box follows the selected bottle (566, 335, 206, 173, 329, 195, 363, 239 px)
+PASS axe 1440 full page: 0 serious/critical (0 total, 2 needs-review)
+PASS axe 1440 tray with items: 0 serious/critical (0 total, 2 needs-review)
+PASS axe 1440 cart drawer: 0 serious/critical (0 total, 2 needs-review)
+PASS axe 1440 checkout panel: 0 serious/critical (0 total, 1 needs-review)
+PASS axe 390 full page: 0 serious/critical (0 total, 1 needs-review)
+PASS axe 390 tray with items: 0 serious/critical (0 total, 2 needs-review)
+PASS axe 390 cart drawer: 0 serious/critical (0 total, 2 needs-review)
+PASS axe 390 checkout panel: 0 serious/critical (0 total, 1 needs-review)
+PASS axe 1440 full page, motion on, scrolled to the end: 0 serious/critical (0 total, 2 needs-review)
+PASS 1440: first Tab is the visible skip link ("Skip to menu")
+PASS 1440: skip link scrolls to the menu (top 64px, header 64px) and moves focus into it (menu)
+PASS 1440: 47 Tab stops, each on screen with a visible focus ring, none in a hidden tray
+PASS 390: first Tab is the visible skip link ("Skip to menu")
+PASS 390: skip link scrolls to the menu (top 64px, header 64px) and moves focus into it (menu)
+PASS 390: 32 Tab stops, each on screen with a visible focus ring, none in a hidden tray
+PASS Esc closes the cart and focus returns to its button
+PASS Esc closes the checkout panel and focus returns to its button
+PASS reduced motion: running animations 0, Lenis false, pins 0
+PASS 1440: no console errors on load
+PASS 1440: requests only to localhost:3100 through load, full scroll, cart and checkout
+PASS 1440: no console errors after scroll, cart and checkout
+PASS 390: no console errors on load
+PASS 390: requests only to localhost:3100 through load, full scroll, cart and checkout
+PASS 390: no console errors after scroll, cart and checkout
+PASS "TODO" in nothing the browser receives (static chunks, prerendered HTML/RSC): 0
+PASS "TODO" in server output only as Next/Turbopack's own code comments (5 framework files)
+
+all passed; docs/qa/phase8/check.json

@@ -33,7 +33,7 @@ export function AddButton({ id, size = "m" }: { id: string; size?: "l" | "m" | "
   return (
     <div ref={root} className={`add add--${size}`}>
       {qty === 0 ? (
-        <button type="button" className="add-btn" data-add aria-label={`Add ${item.name}`}
+        <button type="button" className="add-btn" data-add aria-label={`Add to tray: ${item.name}`}
           onClick={(e) => { if (e.currentTarget === document.activeElement) refocus.current = "plus"; cart.add(id); }}>
           Add
         </button>
