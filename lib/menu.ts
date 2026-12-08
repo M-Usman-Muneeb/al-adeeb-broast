@@ -29,7 +29,7 @@ export const soldAt = (item: MenuItem, branch: BranchId) => (item.branches as st
 /** The one line under a name: the description when there is one, else what the item includes. */
 export const detail = (item: MenuItem) => item.description || (item.includes.length ? item.includes.join(", ") : null);
 
-/** What an `includes` entry is, for the piece icons. Order is the order icons are drawn in. */
+/** What an `includes` entry is: used to count chicken pieces for the rail ("4 pcs"). */
 export type PieceKind = "leg" | "thigh" | "wing" | "chest" | "bun" | "fries" | "dip";
 const KINDS: [PieceKind, RegExp][] = [
   ["leg", /\blegs?\b/], ["thigh", /\bthighs?\b/], ["wing", /\bwings?\b/], ["chest", /\bchests?\b/],

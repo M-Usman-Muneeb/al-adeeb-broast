@@ -23,16 +23,16 @@
 .add--l .add-btn { min-height: 56px; min-width: 128px; font-size: 1.25rem; }
 .add--l .step button { width: 56px; min-height: 52px; }
 @keyframes snap-in { from { transform: scale(0.92); } }
-/* on the red stage: cream Add with an ink edge; ink once hovered */
-.stage .add-btn { background: var(--cream); color: var(--ink); border-color: var(--ink); }
-.stage .add-btn:hover { background: var(--ink); color: var(--cream); }
-.stage .add-btn:disabled { background: transparent; color: var(--cream); border-color: var(--cream); }
-.stage .step { border-color: var(--ink); }
-.stage .step-n { color: var(--ink); }
+/* on the red stages and shelves: cream Add with an ink edge; ink once hovered */
+:is(.stage, .shelf) .add-btn { background: var(--cream); color: var(--ink); border-color: var(--ink); }
+:is(.stage, .shelf) .add-btn:hover { background: var(--ink); color: var(--cream); }
+:is(.stage, .shelf) .add-btn:disabled { background: transparent; color: var(--cream); border-color: var(--cream); }
+:is(.stage, .shelf) .step { border-color: var(--ink); }
+:is(.stage, .shelf) .step-n { color: var(--ink); }
 
 /* ---- the tray: the cart, fixed along the bottom (ink, cream, hard top rule) ---- */
 .tray { --tray: 76px; }
-.tray-hint { margin: 0; font-size: 1rem; }
+.tray-hint { flex: 1; margin: 0; font-size: 1rem; }
 .tray-hint strong { font-weight: 600; }
 .tray-label { display: flex; flex-direction: column; margin: 0; font-size: 0.8125rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
 .tray-label span { color: var(--cream-dim); }
@@ -64,6 +64,9 @@
 .tray-go:hover { background: var(--cream); border-color: var(--cream); color: var(--ink); }
 .tray-go:active { transform: scale(0.96); }
 .tray-go:focus-visible { outline: 2px solid var(--cream); outline-offset: 2px; }
+/* empty tray: Checkout is there but off (dashed, dim), so the bar keeps its shape */
+.tray-go:disabled { background: transparent; border: 2px dashed var(--cream-dim); color: var(--cream-dim); cursor: not-allowed; transform: none; }
+.tray-total--empty { color: var(--cream-dim); }
 
 @media (min-width: 640px) {
   .order-bar.tray {
@@ -78,7 +81,12 @@
 @media (max-width: 639px) {
   .order-bar.tray { display: flex; align-items: stretch; color: var(--cream); }
   .tray .bar-links { flex: 1; }
-  .tray-hint, .tray-label { display: none; }
+  .tray-label { display: none; }
+  /* above the menu an empty bar is the two Order buttons; from the menu on it is the tray, empty or not */
+  .tray:not([data-show]):not([data-cart]) > :not(.bar-links) { display: none; }
+  .tray[data-show] .bar-links { display: none; }
+  .tray-hint { align-self: center; padding-left: 14px; font-size: 0.9375rem; line-height: 1.2; }
+  .tray-hint span { display: none; }
   .tray-stack { padding-left: 14px; }
   .tray-stack { gap: 7px; padding-left: 10px; padding-right: 6px; }
   .slot { width: 38px; height: 42px; }

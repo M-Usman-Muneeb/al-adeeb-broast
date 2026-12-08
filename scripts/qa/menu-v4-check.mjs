@@ -1,11 +1,12 @@
-// Menu v3 "Build your tray" checks and screenshots (docs/qa/menu-v3/), at 1440 (desktop, fine pointer) and 390 (touch).
+// Menu v4 checks and screenshots (docs/qa/menu-v4/), at 1440 (desktop, fine pointer) and 390 (touch): stages (Broast,
+// Burgers, Nuggets) as tight groups, shelves (Dips, Fries, Drinks, Extras), chips, the tray as the phone bar on the menu.
 // Also: beat 2 (Pepsi never cut off by the screen edge; Menu/Order links land at the menu top past the pin) and the
 // beat 4-5 facts. Run against the QA server (npm run build:qa && npm run start:qa):
-//   PLAYWRIGHT_BROWSERS_PATH=0 node scripts/qa/menu-v3-check.mjs
+//   node scripts/qa/menu-v4-check.mjs
 import { launch } from "./browser.mjs";
 import { mkdirSync, readFileSync, readdirSync } from "node:fs";
 const BASE = process.env.BASE || "http://localhost:3100";
-const OUT = "docs/qa/menu-v3";
+const OUT = "docs/qa/menu-v4";
 mkdirSync(OUT, { recursive: true });
 const menu = JSON.parse(readFileSync("data/menu.json", "utf8"));
 const brand = JSON.parse(readFileSync("data/brand.json", "utf8"));
@@ -44,7 +45,24 @@ const belowNative = (p, cat) => p.evaluate((cat) => Array.from(document.querySel
   return r.width < can - 1 || r.height > box.clientHeight + 1; // too small, or spilling out of its box
 }).map((i) => `${i.dataset.fly} ${i.getBoundingClientRect().width.toFixed(0)}x${i.getBoundingClientRect().height.toFixed(0)}px in ${i.closest(".stage-pic").clientHeight}`), cat);
 const shrunk = []; // [view, item, why]
-const addOn = async (p, cat) => { const bt = p.locator(`#${cat} .stage-panel .add-btn, #${cat} .stage-panel [data-plus]`).first(); await bt.scrollIntoViewIfNeeded(); await bt.click(); };
+/** Add one `label` in category `cat`: its Add button, or its stepper's + once it is in the tray (stage or shelf). */
+const addOn = async (p, cat, label) => { const bt = p.locator(`#${cat} button[aria-label="Add to tray: ${label}"], #${cat} button[aria-label="Add one ${label}"]`).first(); await bt.scrollIntoViewIfNeeded(); await bt.click(); };
+/** Composition of a stage: gaps between name, price + Add and the dish; arrows on the dish's edges; no empty band. */
+const composition = (p, cat) => p.evaluate((cat) => {
+  const c = document.getElementById(cat), q = (s) => c.querySelector(s)?.getBoundingClientRect();
+  const name = q(".stage-name"), buy = q(".stage-buy"), dish = q(".stage-dish"), pic = q(".stage-pic"), img = q(".stage-pic img"), stage = q(".stage"), cat_ = c.getBoundingClientRect();
+  const prev = q(".stage-step--prev"), next = q(".stage-step--next");
+  const phone = innerWidth < 1024;
+  return {
+    nameToNext: Math.round((phone ? buy.top : dish.top) - name.bottom), // name -> price row (phones) or dish (desktop)
+    buyToDish: Math.round(phone ? dish.top - buy.bottom : buy.left - dish.right), // phones: price row -> dish; desktop: dish (with its arrows) -> price column
+    boxSlack: Math.round(pic.height - img.height), // empty part of the dish box above the dish
+    // arrows on the dish box's edges: outside it on desktop (8px gap), over its edges on phones
+    arrows: prev ? Math.round(phone ? Math.max(Math.abs(prev.left - pic.left), Math.abs(next.right - pic.right)) : Math.max(Math.abs(prev.right - pic.left), Math.abs(next.left - pic.right))) : 0,
+    arrowsOff: prev ? Math.round(Math.max(Math.abs((prev.top + prev.bottom) / 2 - (dish.top + dish.bottom) / 2), Math.abs((next.top + next.bottom) / 2 - (dish.top + dish.bottom) / 2))) : 0,
+    band: Math.round(cat_.height - stage.height),
+  };
+}, cat);
 
 const b = await launch();
 for (const [name, opts] of Object.entries(VIEWS)) {
@@ -90,7 +108,8 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   // every item reachable through its stage; stages never above native size; names and prices in display sizes
   await p.evaluate(() => document.querySelectorAll(".menu img").forEach((i) => (i.loading = "eager")));
   const seen = new Set();
-  for (const cat of await p.$$eval(".cat", (els) => els.map((e) => e.id))) {
+  for (const n of await p.$$eval(".shelf-name", (els) => els.map((e) => e.textContent.trim()))) seen.add(n);
+  for (const cat of await p.$$eval(".cat--stage", (els) => els.map((e) => e.id))) {
     const tabs = await p.locator(`#${cat} [role=tab]`).count();
     const read = async () => seen.add((await p.textContent(`#${cat} h4.stage-title`)).trim());
     if (!tabs) { await read(); shrunk.push(...(await belowNative(p, cat)).map((x) => `${name} ${x}`)); continue; }
@@ -100,10 +119,31 @@ for (const [name, opts] of Object.entries(VIEWS)) {
     }
     await p.locator(`#${cat} [role=tab]`).first().click();
   }
-  ok(seen.size === menu.items.length, `${name}: all ${seen.size}/${menu.items.length} items reachable through the stages`);
+  ok(seen.size === menu.items.length, `${name}: all ${seen.size}/${menu.items.length} items reachable through stages and shelves`);
+  ok(JSON.stringify(await p.$$eval(".cat--stage", (e) => e.map((x) => x.id))) === JSON.stringify(["menu-broast", "menu-burgers", "menu-nuggets"]) &&
+    JSON.stringify(await p.$$eval(".cat--shelf", (e) => e.map((x) => x.id))) === JSON.stringify(["menu-dips", "menu-fries", "menu-drinks", "menu-extras"]), `${name}: 3 stages, 4 shelves`);
+  // composition: tight group, arrows on the dish's edges, no empty band (every item of every stage)
+  const loose = [];
+  for (const cat of ["menu-broast", "menu-burgers", "menu-nuggets"]) {
+    const tabs = await p.locator(`#${cat} [role=tab]`).count();
+    for (let k = 0; k < Math.max(tabs, 1); k++) {
+      if (tabs) { await p.locator(`#${cat} [role=tab]`).nth(k).click(); await wait(p, 260); }
+      const m = await composition(p, cat);
+      const lim = { nameToNext: 24, buyToDish: 48, boxSlack: 140, arrows: 12, arrowsOff: 2, band: 100 };
+      for (const [key, max] of Object.entries(lim)) if (m[key] > max || m[key] < -2) loose.push(`${cat}#${k} ${key} ${m[key]}px (max ${max})`);
+    }
+    if (tabs) await p.locator(`#${cat} [role=tab]`).first().click();
+  }
+  ok(loose.length === 0, `${name}: stages are tight groups (name/price/dish gaps, arrows on the dish edges, no empty band) ${loose.join(", ")}`);
+  // shelves: every picture stands on the rule (bottom-aligned in its zone), never above native size
+  const shelfBad = await p.evaluate(() => Array.from(document.querySelectorAll(".shelf-pic")).filter((z) => {
+    const i = z.querySelector("img, .shelf-type"); const zr = z.getBoundingClientRect(), r = i.getBoundingClientRect();
+    return Math.abs(zr.bottom - 6 - r.bottom) > 1.5 || (i.tagName === "IMG" && i.complete && i.naturalWidth && r.width > (i.naturalWidth > 600 ? i.naturalWidth / 2 : i.naturalWidth) + 0.5);
+  }).map((z) => z.querySelector("img")?.dataset.fly ?? "type"));
+  ok(shelfBad.length === 0, `${name}: shelf pictures stand on the rule, never above native size ${shelfBad.join(", ")}`);
   await wait(p, 600);
   const sizes = await p.evaluate(() => ({
-    over: Array.from(document.querySelectorAll(".menu .stage-pic img")).filter((i) => i.complete && i.naturalWidth && i.getBoundingClientRect().width > (i.naturalWidth > 600 ? i.naturalWidth / 2 : i.naturalWidth) + 0.5).length,
+    over: Array.from(document.querySelectorAll(".menu .stage-pic img, .menu .shelf-pic img")).filter((i) => i.complete && i.naturalWidth && i.getBoundingClientRect().width > (i.naturalWidth > 600 ? i.naturalWidth / 2 : i.naturalWidth) + 0.5).length,
     title: Math.min(...Array.from(document.querySelectorAll(".stage-title")).map((e) => parseFloat(getComputedStyle(e).fontSize))),
     price: Math.min(...Array.from(document.querySelectorAll(".stage-price")).map((e) => parseFloat(getComputedStyle(e).fontSize))),
   }));
@@ -115,7 +155,8 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   const rail = await p.$$eval("#menu-broast .rail-item", (els) => els.map((e) => [e.querySelector(".rail-name").textContent, e.querySelector(".rail-pcs")?.textContent]));
   const want = rail.map(([n]) => `${pcs(menu.items.find((i) => i.name === n))} pcs`);
   ok(JSON.stringify(rail.map((r) => r[1])) === JSON.stringify(want), `${name}: Broast piece counts ${rail.map((r) => `${r[0]} ${r[1]}`).join(", ")}`);
-  ok((await p.$$("#menu-broast .pieces .glyph")).length > 0, `${name}: Broast stage draws piece glyphs`);
+  const chips = await p.$$eval("#menu-broast .chip", (e) => e.map((x) => x.textContent));
+  ok(JSON.stringify(chips) === JSON.stringify(byId("half-broast").includes) && (await p.$$("#menu-broast svg.glyph")).length === 0, `${name}: Broast shows "what's in it" as text chips (${chips.join(", ")})`);
 
   // keyboard: arrows move selection and focus along the rail
   await p.locator("#menu-broast [role=tab]").first().focus();
@@ -130,9 +171,9 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   if (touch) {
     const before = await p.textContent("#menu-broast h4.stage-title");
     await p.evaluate(() => {
-      const el = document.querySelector("#menu-broast .stage-panel"); const r = el.getBoundingClientRect();
+      const el = document.querySelector("#menu-broast .stage-pic"); const r = el.getBoundingClientRect();
       const ev = (type, x) => el.dispatchEvent(new PointerEvent(type, { bubbles: true, pointerType: "touch", clientX: x, clientY: r.top + 100, pointerId: 7 }));
-      ev("pointerdown", r.left + 280); ev("pointerup", r.left + 120);
+      ev("pointerdown", r.left + r.width * 0.8); ev("pointerup", r.left + r.width * 0.2);
     });
     await wait(p, 300);
     const after = await p.textContent("#menu-broast h4.stage-title");
@@ -160,17 +201,16 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   ok(focused === "Add one Half Broast", `${name}: after the keyboard-only first add, focus is on "${focused}"`);
   // three more, from three stages
   const four = [["half-broast"], ["monster-chick", "menu-burgers", "Monster Chick"], ["garlic-fries", "menu-fries", "Garlic Fries"], ["pepsi", "menu-drinks", "Pepsi"]];
-  for (const [, cat, label] of four.slice(1)) { await pick(p, cat, label); await addOn(p, cat); await wait(p, 650); }
-  await addOn(p, "menu-drinks"); // a second Pepsi via the stepper's +
+  for (const [, cat, label] of four.slice(1)) { await pick(p, cat, label); await addOn(p, cat, label); await wait(p, 650); }
+  await addOn(p, "menu-drinks", "Pepsi"); // a second Pepsi via the stepper's +
   await wait(p, 650);
   const total = rs(four.reduce((s, [id]) => s + byId(id).priceRs, 0) + byId("pepsi").priceRs);
   const tray = await p.evaluate(() => ({ slots: document.querySelectorAll("[data-tray-slot]").length, total: document.querySelector(".tray-total")?.textContent, pepsi: document.querySelector('[data-tray-slot="pepsi"] .slot-n')?.dataset.n }));
   ok(tray.slots === 4 && tray.total === `Total ${total}` && tray.pepsi === "2", `${name}: tray has 4 slots, Pepsi x${tray.pepsi}, total ${tray.total} (menu.json sum ${total})`);
   const live = await p.evaluate(() => document.querySelector('[aria-live="polite"]').textContent);
   ok(live.includes(total) && live.includes("5 items"), `${name}: live region says "${live.trim()}"`);
-  const dew = await (async () => { await pick(p, "menu-drinks", "Dew"); return p.evaluate(() => { const bt = document.querySelector("#menu-drinks .stage-panel .add-btn"); return { off: bt?.disabled, text: bt?.textContent }; }); })();
+  const dew = await p.evaluate(() => { const li = Array.from(document.querySelectorAll("#menu-drinks .shelf-item")).find((x) => x.querySelector(".shelf-name").textContent === "Dew"); const bt = li?.querySelector(".add-btn"); return { off: bt?.disabled, text: bt?.textContent }; });
   ok(dew.off && dew.text === "DHA only", `${name}: Dew disabled "DHA only" at Hussainabad`);
-  await pick(p, "menu-drinks", "Pepsi");
   await p.evaluate(() => { const c = document.getElementById("menu-drinks"); scrollTo(0, c.getBoundingClientRect().top + scrollY - parseFloat(getComputedStyle(c).scrollMarginTop)); });
   await wait(p, 900);
   await p.screenshot({ path: `${OUT}/${name}-tray-4-items.png` });
@@ -220,8 +260,7 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   // branch change: to DHA, add Dew, back to Hussainabad drops Dew and says so
   await p.click('.drawer-branch input[value="dha"]');
   await p.click('dialog.drawer >> text="Close"');
-  await pick(p, "menu-drinks", "Dew");
-  await addOn(p, "menu-drinks");
+  await addOn(p, "menu-drinks", "Dew");
   await wait(p, 500);
   await p.click(".tray-stack");
   await p.click('.drawer-branch input[value="hussainabad"]');
@@ -234,19 +273,37 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   await ctx.close();
 }
 
-// a short desktop: pictures may be capped by the screen, never more
+// a short desktop: stage pictures at native size, groups tight, Add above the tray
 {
   const p = await b.newPage({ viewport: { width: 1280, height: 720 } });
   await p.goto(BASE, { waitUntil: "networkidle" });
-  const bad = [];
-  for (const cat of await p.$$eval(".cat", (els) => els.map((e) => e.id))) {
+  const bad = [], loose = [];
+  for (const cat of ["menu-broast", "menu-burgers", "menu-nuggets"]) {
     const n = await p.locator(`#${cat} [role=tab]`).count();
-    for (let k = 0; k < Math.max(n, 1); k++) { if (n) { await p.locator(`#${cat} [role=tab]`).nth(k).click(); await wait(p, 230); } bad.push(...(await belowNative(p, cat))); }
+    for (let k = 0; k < Math.max(n, 1); k++) {
+      if (n) { await p.locator(`#${cat} [role=tab]`).nth(k).click(); await wait(p, 230); }
+      bad.push(...(await belowNative(p, cat)));
+      const m = await composition(p, cat);
+      if (m.nameToNext > 24 || m.buyToDish > 48 || m.arrows > 12 || m.band > 100) loose.push(`${cat}#${k} ${JSON.stringify(m)}`);
+    }
   }
-  await p.evaluate(() => document.querySelector("#menu-drinks [role=tab]").click());
-  await wait(p, 250);
-  const seven = await p.evaluate(() => { const i = document.querySelector('#menu-drinks img[data-fly="7up"]'); return i ? Math.round(i.getBoundingClientRect().height) : null; });
-  ok(bad.length === 0, `1280x720: stage cutouts at native size unless the screen caps them, never spilling out of their box (7up shown ${seven}px tall of 566) ${bad.join(", ")}`);
+  ok(bad.length === 0, `1280x720: stage cutouts at native size, never spilling out of their box ${bad.join(", ")}`);
+  ok(loose.length === 0, `1280x720: stages are tight groups ${loose.join(", ")}`);
+  await p.close();
+}
+
+// phones: from the menu on, the bottom bar is the tray (empty: Rs. 0 and a disabled Checkout), never the Order pair
+{
+  const p = await b.newPage({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+  await p.goto(BASE, { waitUntil: "networkidle" });
+  const bar = () => p.evaluate(() => { const vis = (s) => { const e = document.querySelector(s); return !!e && getComputedStyle(e).display !== "none" && e.getBoundingClientRect().height > 0; };
+    return { links: vis(".tray .bar-links"), go: vis(".tray .tray-go"), off: document.querySelector(".tray .tray-go")?.disabled, total: document.querySelector(".tray .tray-total")?.textContent }; });
+  const hero = await bar();
+  await p.evaluate(() => { const c = document.getElementById("menu-drinks"); scrollTo(0, c.getBoundingClientRect().top + scrollY - 120); });
+  await wait(p, 600);
+  const onMenu = await bar();
+  ok(hero.links && !hero.go, `390: above the menu an empty bar is the two Order buttons`);
+  ok(!onMenu.links && onMenu.go && onMenu.off && onMenu.total === "Total Rs. 0", `390: on the menu the bar is the empty tray (${onMenu.total}, Checkout disabled)`);
   await p.close();
 }
 
@@ -260,7 +317,7 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   await p.locator("#menu-broast [role=tab]").nth(1).click();
   const anim = await p.evaluate(() => getComputedStyle(document.querySelector("#menu-broast .stage-pic")).animationName);
   ok(anim === "none", `reduced motion: item switch is instant (animation ${anim})`);
-  await p.locator("#menu-broast .stage-panel .add-btn").click();
+  await p.locator("#menu-broast .stage-buy .add-btn").click();
   ok(await p.waitForSelector("img.fly", { state: "attached", timeout: 700 }).then(() => false, () => true), "reduced motion: no fly on Add");
   await ctx.close();
 }

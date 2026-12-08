@@ -21,7 +21,7 @@ function useDialog(open: boolean, onClosed: () => void) {
     const d = ref.current!;
     if (open && !d.open) {
       opener.current = document.activeElement as HTMLElement | null;
-      host.current = opener.current?.closest(".stage-buy, .line") ?? null;
+      host.current = opener.current?.closest(".stage-buy, .shelf-buy, .line") ?? null;
       d.showModal();
       getLenis()?.stop();
     } else if (!open && d.open) d.close();

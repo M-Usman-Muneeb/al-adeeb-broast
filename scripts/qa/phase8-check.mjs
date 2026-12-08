@@ -1,5 +1,5 @@
 // Phase 8 quality checks against the QA server (npm run build:qa && npm run start:qa; default http://localhost:3100).
-// 1 phone stages: picture box = selected picture, nothing above it moves, no unexpected shift (real taps, 390 touch)
+// 1 phone stages (menu v4): rail and dish box fixed through every switch, no unexpected shift (real taps, 390 touch)
 // 2 axe (WCAG 2.2 A/AA) at 1440 and 390: full page, tray with items, cart drawer, checkout panel
 // 3 keyboard: skip link first and into the menu, every Tab stop visible and on screen, Esc closes panels, focus returns
 // 4 reduced motion: no running animations, no Lenis, no pin after a full scroll and a stage switch
@@ -46,7 +46,7 @@ const b = await launch();
     window.__shifts = [];
     new PerformanceObserver((l) => { for (const e of l.getEntries()) window.__shifts.push({ v: e.value, input: e.hadRecentInput, t: e.startTime }); }).observe({ type: "layout-shift", buffered: false });
   });
-  const cats = await p.$$eval(".menu .cat", (els) => els.map((e) => e.id));
+  const cats = await p.$$eval(".menu .cat--stage", (els) => els.map((e) => e.id));
   const bad = [];
   let taps = 0;
   for (const cat of cats) {
@@ -57,10 +57,8 @@ const b = await launch();
     const where = () => p.evaluate((id) => {
       const c = document.getElementById(id), y = scrollY;
       const top = (s) => { const e = c.querySelector(s); return e ? Math.round(e.getBoundingClientRect().top + y) : null; };
-      const box = c.querySelector(".stage-pic"), pic = box.querySelector("img, .stage-type");
-      const img = box.querySelector("img");
-      return { rail: top(".rail"), buy: top(".stage-buy"), pic: top(".stage-pic"), box: box.getBoundingClientRect().height, shown: pic.getBoundingClientRect().height,
-        loaded: img ? img.complete && img.naturalWidth > 0 : true, item: img?.dataset.fly ?? pic.textContent };
+      const box = c.querySelector(".stage-pic"), img = box.querySelector("img");
+      return { rail: top(".rail"), box: Math.round(box.getBoundingClientRect().height), shown: img.getBoundingClientRect().height, item: img.dataset.fly };
     }, cat);
     const first = await where();
     for (let k = 0; k < n; k++) {
@@ -74,17 +72,17 @@ const b = await launch();
         taps++;
       }
       const w = await where();
-      if (Math.abs(w.box - w.shown) > 1) bad.push(`${cat} ${w.item}: box ${w.box.toFixed(0)}px, picture ${w.shown.toFixed(0)}px`);
-      for (const key of ["rail", "buy", "pic"]) if (w[key] !== null && Math.abs(w[key] - first[key]) > 1) bad.push(`${cat} ${w.item}: ${key} moved ${first[key]} -> ${w[key]}`);
+      if (w.shown > w.box + 1) bad.push(`${cat} ${w.item}: picture ${w.shown.toFixed(0)}px spills out of its ${w.box}px box`);
+      if (w.box !== first.box) bad.push(`${cat} ${w.item}: dish box ${first.box} -> ${w.box}px`);
+      if (w.rail !== null && Math.abs(w.rail - first.rail) > 1) bad.push(`${cat} ${w.item}: rail moved ${first.rail} -> ${w.rail}`);
     }
   }
-  ok(bad.length === 0, `390: ${taps} real taps across ${cats.length} stages; each picture box is its picture, rail/name/price/Add/picture top never move, no unexpected shift`, bad);
-  // the Drinks case that prompted the fix
+  ok(bad.length === 0, `390: ${taps} real taps across ${cats.length} stages; rail and dish box never move or resize, picture inside its box, no unexpected shift`, bad);
+  // the Drinks case that prompted v3's fix: Drinks is a shelf now; every bottle stands on the rule, none in a tall empty box
   await p.evaluate(() => document.getElementById("menu-drinks").scrollIntoView({ block: "start" }));
-  const drinks = p.locator("#menu-drinks [role=tab]");
-  const heights = [];
-  for (let k = 0; k < await drinks.count(); k++) { await drinks.nth(k).tap(); await wait(p, 300); heights.push(await p.$eval("#menu-drinks .stage-pic", (e) => Math.round(e.getBoundingClientRect().height))); }
-  ok(new Set(heights).size > 1, `390: Drinks box follows the selected bottle (${heights.join(", ")} px)`);
+  await wait(p, 600);
+  const zone = await p.evaluate(() => Array.from(document.querySelectorAll("#menu-drinks .shelf-pic")).map((z) => { const i = z.querySelector("img, .shelf-type"); return Math.round(z.getBoundingClientRect().height - 6 - i.getBoundingClientRect().height); }));
+  ok(Math.min(...zone) <= 1, `390: Drinks is a shelf; the tallest bottle fills its zone, the rest stand on the rule (space above each: ${zone.join(", ")} px)`);
   await ctx.close();
 }
 

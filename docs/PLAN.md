@@ -25,6 +25,7 @@ Single agent: Claude Code (ticks phases). Work one phase at a time; stop at each
 - [ ] 6 Cursor + interaction layer (menu cutout tilt and magnetic Order buttons in beats 4 and 5 built; the old menu hover preview was removed in 7b; custom cursor not built)
 - [x] 7 Remaining sections (facts from data files; "Food street, opposite Karachi Haleem" and "Open late" come from PRODUCT.md, as the scroll script says)
 - [x] 7b Menu v2 + cart, client only (prompt 08; checkout, backend and kitchen dashboard are prompt 09)
+- [x] 7d Menu v4: tight stages (Broast, Burgers, Nuggets), shelves (Dips, Fries, Drinks, Extras), text chips, the tray as the phone bar on the menu (2026-12-08)
 - [x] 7c Menu v3 "Build your tray": stages on the red field, tray as the cart, Broast piece glyphs, beat 2 drink and link landing fixes (2026-12-08)
 - [x] 8 Slop gate, perf, a11y, SEO (detector 0 at 1440/390/1280x720; Lighthouse mobile 99/100/100/100 in docs/qa/phase8/; axe 0 serious; 14 critique findings left open as owner/design calls, listed in docs/qa/phase8/critique.md)
 - [ ] 9 Deploy
