@@ -16,7 +16,7 @@ export function Branches() {
       <div className="branches-grid">
         {brand.branches.map((b, i) => (
           <div key={b.id} className="branch-wrap" data-reveal={i === 0 ? "from-left" : "from-right"}>
-            <article className={`branch ${i === 0 ? "branch--ink" : "branch--cream"}`}>
+            <article className={`branch ${i === 0 ? "branch--ink" : "branch--red"}`}>
               <h3 className="branch-name">{b.name}</h3>
               <p className="branch-line">{LANDMARK[b.id] ?? b.address}</p>
               <a className="branch-order" href={b.foodpandaUrl} target="_blank" rel="noopener noreferrer">

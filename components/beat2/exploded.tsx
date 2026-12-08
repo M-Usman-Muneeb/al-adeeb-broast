@@ -20,8 +20,8 @@ const BOX: { d: XYW; m: XYW } = { d: [380, 215, 560], m: [48, 215, 270] };
 const PARTS: { key: string; id: keyof typeof LAYERS; d: XYW; m: XYW; from: [number, number, number] | null; move: XY }[] = [
   { key: "bun-a", id: "extra-bun", d: [850, 70, 200], m: [150, 56, 104], from: [0.66, 0.25, 0.75], move: [0.08, 0.38] },
   { key: "bun-b", id: "extra-bun", d: [1010, 140, 200], m: [248, 100, 104], from: [0.79, 0.22, 0.75], move: [0.12, 0.42] },
-  { key: "dip", id: "garlic-dip", d: [1040, 420, 130], m: [262, 406, 84], from: [0.62, 0.55, 0.8], move: [0.2, 0.48] },
-  { key: "fries", id: "plain-fries", d: [110, 130, 227], m: [4, 96, 140], from: [0.4, 0.55, 0.8], move: [0.28, 0.56] },
+  { key: "dip", id: "garlic-dip", d: [1040, 420, 130], m: [262, 392, 84], from: [0.62, 0.55, 0.8], move: [0.2, 0.48] },
+  { key: "fries", id: "plain-fries", d: [110, 130, 227], m: [4, 106, 140], from: [0.4, 0.55, 0.8], move: [0.28, 0.56] },
   // The drink is an add-on, not part of the meal: it rises in on its own and sits alone in the bottom-left corner.
   // Pepsi: sold at both branches (Dew is DHA only since the 2026-12-07 re-check). 54 px is the file's native width.
   { key: "drink", id: "pepsi", d: [16, 520, 54], m: [6, 438, 34], from: null, move: [0.36, 0.62] },
@@ -35,18 +35,23 @@ const chicken = [pieces.slice(0, 2).join(", "), pieces.slice(2, 4).join(", ")]; 
 const part = (word: string) => pieces.find((p) => p.includes(word))!;
 const capital = (s: string) => s[0].toUpperCase() + s.slice(1);
 
+/** The extra-portion line under an included part: "Extra Bun Rs. 70 each", "Extra Plain Fries Rs. 390". */
+const extra = (id: string, each = true) => { const n = item(id).name; return `${n.startsWith("Extra") ? n : `Extra ${n}`} ${rs(id)}${each ? " each" : ""}`; };
+
 /** `at`: progress at which the label snaps in. `lines`: leader lines [x1, y1, x2, y2] per breakpoint.
- *  `right`: x is the label's right edge, so its text can never push past the scene. */
-const LABELS: { key: string; at: number; d: XY; m: XY; right?: boolean; name: string | string[]; price?: string; lines: { d: number[][]; m: number[][] } }[] = [
-  { key: "buns", at: 0.46, d: [1354, 24], m: [356, 4], right: true, name: part("bun"), price: `${item("extra-bun").name} ${rs("extra-bun")} each`,
+ *  `right`: x is the label's right edge, so its text can never push past the scene.
+ *  Each label leads with what is in the box (`lead`, large); the add-on price is the small `note` under it (F12).
+ *  `kicker` is a small line above the lead (the drink, which is not in the box). */
+const LABELS: { key: string; at: number; d: XY; m: XY; right?: boolean; kicker?: string; lead: string | string[]; note?: string; lines: { d: number[][]; m: number[][] } }[] = [
+  { key: "buns", at: 0.46, d: [1354, 24], m: [356, 4], right: true, lead: `${part("bun")}, included`, note: extra("extra-bun"),
     lines: { d: [[1170, 60, 985, 125], [1190, 60, 1135, 200]], m: [[226, 24, 205, 80], [300, 24, 305, 125]] } },
-  { key: "dips", at: 0.52, d: [1354, 320], m: [356, 496], right: true, name: `${part("dip").split(" ")[0]} included`, price: `${item("garlic-dip").name} ${rs("garlic-dip")} each`,
-    lines: { d: [[1180, 350, 1112, 455]], m: [[300, 510, 304, 450]] } }, // to the cup that flew out only
-  { key: "fries", at: 0.6, d: [20, 300], m: [4, 48], name: capital(part("fries")), price: `${item("plain-fries").name} ${rs("plain-fries")}`,
-    lines: { d: [[70, 320, 175, 215]], m: [[30, 70, 66, 130]] } },
-  { key: "chicken", at: 0.64, d: [420, 90], m: [4, 196], name: chicken,
+  { key: "dips", at: 0.52, d: [1354, 320], m: [356, 466], right: true, lead: `${part("dip")}, included`, note: extra("garlic-dip"),
+    lines: { d: [[1180, 350, 1112, 455]], m: [] } }, // desktop: to the cup that flew out; phones: the label sits right under it
+  { key: "fries", at: 0.6, d: [20, 300], m: [4, 58], lead: `${capital(part("fries"))}, included`, note: extra("plain-fries", false),
+    lines: { d: [[70, 320, 175, 215]], m: [[30, 80, 66, 140]] } },
+  { key: "chicken", at: 0.64, d: [420, 90], m: [4, 196], lead: chicken,
     lines: { d: [[500, 105, 575, 335]], m: [[60, 205, 130, 280]] } },
-  { key: "drink", at: 0.66, d: [108, 648], m: [48, 500], name: "Add a drink", price: rs("pepsi"), lines: { d: [], m: [] } },
+  { key: "drink", at: 0.66, d: [108, 648], m: [48, 520], kicker: "Add a drink", lead: rs("pepsi"), lines: { d: [], m: [] } },
 ];
 
 function place(d: number[], m: number[]): CSSProperties {
@@ -103,10 +108,11 @@ export function Exploded() {
             <span className="tag-name">{item("half-broast").name}</span>
             <span className="tag-price">{rs("half-broast")}</span>
           </p>
-          {LABELS.map(({ key, at, d, m, right, name, price }) => (
+          {LABELS.map(({ key, at, d, m, right, kicker, lead, note }) => (
             <p key={key} className="x-label" data-impeccable-ignore="hard-offset-shadow" data-at={at} data-key={key} data-right={right ? "" : undefined} style={place(d, m)}>
-              {[name].flat().map((line) => <span key={line} className="tag-name">{line}</span>)}
-              {price && <span className="x-sub">{price}</span>}
+              {kicker && <span className="tag-name">{kicker}</span>}
+              {[lead].flat().map((line) => <span key={line} className="x-lead">{line}</span>)}
+              {note && <span className="tag-name x-note">{note}</span>}
             </p>
           ))}
 

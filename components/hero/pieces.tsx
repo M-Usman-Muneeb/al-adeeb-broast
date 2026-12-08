@@ -14,7 +14,8 @@ const DIR = "/images/hero/layers";
 type XY = [number, number];
 type Piece = {
   id: keyof typeof LAYERS; z: number; d?: [number, number, number]; m?: [number, number, number]; // no d: phones only, no m: desktop only
-  tag?: { d: XY; m?: XY }; // price tag position on the scene; only the large dishes have one, and only they tilt
+  tag?: { d: XY; m?: XY; mRight?: true }; // price tag position on the scene; only the large dishes have one, and only they tilt.
+  // mRight: on phones x is the tag's right edge, so a tag (fixed px) never runs into what is right of it on a small scene
   depth: "small" | "large"; // cursor parallax layer
   rise: XY; // design px drifted up as the hero scrolls away: [desktop, mobile]
 };
@@ -24,16 +25,17 @@ type Piece = {
 // close scroll rates.
 const PIECES: Piece[] = [
   // Big four, stacked as in the campaign creative so each cut edge hides behind its neighbour: box over sub over nuggets.
+  // Phones show two (box over burger) with their tags in the clear band above them, left and right, so no tag sits on a dish.
   // They overlap only the top sliver of the word, so every letter stays readable.
-  { id: "arabian-nuggets", z: 4, d: [966, 4, 372], m: [0, 6, 182], tag: { d: [1186, 26], m: [118, 0] }, depth: "large", rise: [54, 18] },
+  { id: "arabian-nuggets", z: 4, d: [966, 4, 372], tag: { d: [1186, 26] }, depth: "large", rise: [54, 0] }, // desktop only (F13: phones were too packed)
   { id: "big-arabian", z: 5, d: [926, 132, 360], tag: { d: [930, 246] }, depth: "large", rise: [66, 0] },
-  { id: "half-broast", z: 6, d: [466, 0, 524], m: [66, 30, 292], tag: { d: [480, 250], m: [250, 124] }, depth: "large", rise: [0, 0] }, // no drift: it lifts off into beat 2
-  { id: "monster-chick", z: 5, d: [150, 84, 312], m: [0, 90, 152], tag: { d: [182, 72], m: [0, 170] }, depth: "large", rise: [104, 32] },
+  { id: "half-broast", z: 6, d: [466, 0, 524], m: [72, 52, 272], tag: { d: [480, 250], m: [356, 4], mRight: true }, depth: "large", rise: [0, 0] }, // no drift: it lifts off into beat 2
+  { id: "monster-chick", z: 5, d: [150, 84, 312], m: [0, 92, 160], tag: { d: [182, 72], m: [0, 4] }, depth: "large", rise: [104, 32] },
   // Small items (desktop 4, phones 1), three depths: back (z 1), middle (z 3), front (z 7). Long side stays 120-220 CSS px.
   { id: "plain-fries", z: 1, d: [300, 4, 196], depth: "small", rise: [40, 0] },
   { id: "add-meal", z: 3, d: [6, 40, 138], depth: "small", rise: [140, 0] },
   // Pepsi, sold at both branches (Dew became DHA only on 2026-12-07). 54 px is its native width.
-  { id: "pepsi", z: 3, d: [1294, 62, 54], m: [314, 10, 38], depth: "small", rise: [170, 56] },
+  { id: "pepsi", z: 3, d: [1294, 62, 54], m: [320, 66, 34], depth: "small", rise: [170, 56] }, // phones: under the Half Broast tag
   { id: "garlic-dip", z: 7, d: [356, 236, 126], depth: "large", rise: [104, 0] }, // covers the burger's straight cut
 ];
 const BIG: Piece["id"][] = ["half-broast", "monster-chick", "big-arabian", "arabian-nuggets"];
@@ -98,7 +100,7 @@ export function Pieces() {
           ...(m && tag!.m && { "--mx0": tag!.m[0], "--my0": tag!.m[1] }),
         } as CSSProperties;
         return (
-          <p key={`tag-${id}`} className="tag" data-for={id} data-depth={depth} data-rise={rise.join()}
+          <p key={`tag-${id}`} className="tag" data-for={id} data-depth={depth} data-rise={rise.join()} data-mright={tag!.mRight ? "" : undefined}
             data-impeccable-ignore="hard-offset-shadow" data-mobile={m && tag!.m ? "1" : "0"} style={vars}>
             <span className="tag-name">{item.name}</span>
             <span className="tag-price">{fmt(item.priceRs)}</span>

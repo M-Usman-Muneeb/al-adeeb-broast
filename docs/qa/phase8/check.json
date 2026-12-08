@@ -1,19 +1,19 @@
 {
   "base": "http://localhost:3100",
-  "at": "2026-12-08T12:21:55.734Z",
+  "at": "2026-12-08T13:57:55.598Z",
   "checks": [
     {
       "pass": true,
-      "msg": "390: 22 real taps across 7 stages; each picture box is its picture, rail/name/price/Add/picture top never move, no unexpected shift",
+      "msg": "390: 7 real taps across 3 stages; rail and dish box never move or resize, picture inside its box, no unexpected shift",
       "extra": []
     },
     {
       "pass": true,
-      "msg": "390: Drinks box follows the selected bottle (566, 335, 206, 173, 329, 195, 363, 239 px)"
+      "msg": "390: Drinks is a shelf; the tallest bottle fills its zone, the rest stand on the rule (space above each: -6, -6, 8, 102, -6, 19, -6, -6 px)"
     },
     {
       "pass": true,
-      "msg": "axe 1440 full page: 0 serious/critical (0 total, 2 needs-review)",
+      "msg": "axe 1440 full page: 0 serious/critical (0 total, 1 needs-review)",
       "extra": []
     },
     {
@@ -53,7 +53,7 @@
     },
     {
       "pass": true,
-      "msg": "axe 1440 full page, motion on, scrolled to the end: 0 serious/critical (0 total, 2 needs-review)",
+      "msg": "axe 1440 full page, motion on, scrolled to the end: 0 serious/critical (0 total, 1 needs-review)",
       "extra": []
     },
     {
@@ -66,7 +66,7 @@
     },
     {
       "pass": true,
-      "msg": "1440: 47 Tab stops, each on screen with a visible focus ring, none in a hidden tray",
+      "msg": "1440: 46 Tab stops, each on screen with a visible focus ring, none in a hidden tray",
       "extra": []
     },
     {
@@ -79,7 +79,7 @@
     },
     {
       "pass": true,
-      "msg": "390: 32 Tab stops, each on screen with a visible focus ring, none in a hidden tray",
+      "msg": "390: 43 Tab stops, each on screen with a visible focus ring, none in a hidden tray",
       "extra": []
     },
     {
@@ -143,12 +143,7 @@
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 125
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "nodes": 12
+          "nodes": 118
         }
       ]
     },
@@ -158,12 +153,12 @@
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 126
+          "nodes": 116
         },
         {
           "id": "label-content-name-mismatch",
           "impact": "serious",
-          "nodes": 14
+          "nodes": 4
         }
       ]
     },
@@ -198,7 +193,7 @@
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 89
+          "nodes": 109
         }
       ]
     },
@@ -208,12 +203,12 @@
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 97
+          "nodes": 114
         },
         {
           "id": "label-content-name-mismatch",
           "impact": "serious",
-          "nodes": 2
+          "nodes": 4
         }
       ]
     },
@@ -248,12 +243,7 @@
         {
           "id": "color-contrast",
           "impact": "serious",
-          "nodes": 125
-        },
-        {
-          "id": "label-content-name-mismatch",
-          "impact": "serious",
-          "nodes": 12
+          "nodes": 118
         }
       ]
     }
@@ -359,13 +349,13 @@
           "hiddenTray": false
         },
         {
-          "el": "button Previous: Quarter Leg Broast",
+          "el": "button.stage-step Previous: Quarter Leg Broast",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
         },
         {
-          "el": "button Next: Quarter Chest Broast",
+          "el": "button.stage-step Next: Quarter Chest Broast",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
@@ -383,13 +373,13 @@
           "hiddenTray": false
         },
         {
-          "el": "button Previous: Big Arabian",
+          "el": "button.stage-step Previous: Big Arabian",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
         },
         {
-          "el": "button Next: Crispy Chick",
+          "el": "button.stage-step Next: Crispy Chick",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
@@ -413,37 +403,13 @@
           "hiddenTray": false
         },
         {
-          "el": "button Previous: Peri Peri Dip",
-          "onScreen": true,
-          "ring": true,
-          "hiddenTray": false
-        },
-        {
-          "el": "button Next: Peri Peri Dip",
-          "onScreen": true,
-          "ring": true,
-          "hiddenTray": false
-        },
-        {
           "el": "button.add-btn Add to tray: Garlic Dip",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
         },
         {
-          "el": "button.rail-item Garlic DipRs. 130",
-          "onScreen": true,
-          "ring": true,
-          "hiddenTray": false
-        },
-        {
-          "el": "button Previous: Plain Fries",
-          "onScreen": true,
-          "ring": true,
-          "hiddenTray": false
-        },
-        {
-          "el": "button Next: Plain Fries",
+          "el": "button.add-btn Add to tray: Peri Peri Dip",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
@@ -455,19 +421,7 @@
           "hiddenTray": false
         },
         {
-          "el": "button.rail-item Garlic FriesRs. 490",
-          "onScreen": true,
-          "ring": true,
-          "hiddenTray": false
-        },
-        {
-          "el": "button Previous: Water",
-          "onScreen": true,
-          "ring": true,
-          "hiddenTray": false
-        },
-        {
-          "el": "button Next: Mirinda",
+          "el": "button.add-btn Add to tray: Plain Fries",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
@@ -479,19 +433,43 @@
           "hiddenTray": false
         },
         {
-          "el": "button.rail-item 7upRs. 150",
+          "el": "button.add-btn Add to tray: Mirinda",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
         },
         {
-          "el": "button Previous: Extra Cheese",
+          "el": "button.add-btn Add to tray: Pepsi",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
         },
         {
-          "el": "button Next: Extra Bun",
+          "el": "button.add-btn Add to tray: Diet (Zero) Pepsi",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Diet (Zero) 7up",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Sting",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Dew",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Water",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
@@ -503,7 +481,13 @@
           "hiddenTray": false
         },
         {
-          "el": "button.rail-item Add MealRs. 450",
+          "el": "button.add-btn Add to tray: Extra Bun",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Extra Cheese",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
@@ -628,6 +612,18 @@
           "hiddenTray": false
         },
         {
+          "el": "button.stage-step Previous: Quarter Leg Broast",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.stage-step Next: Quarter Chest Broast",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
           "el": "button.add-btn Add to tray: Half Broast",
           "onScreen": true,
           "ring": true,
@@ -635,6 +631,18 @@
         },
         {
           "el": "button.rail-item Half BroastRs. 1,8854 pcs",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.stage-step Previous: Big Arabian",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.stage-step Next: Crispy Chick",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
@@ -664,7 +672,7 @@
           "hiddenTray": false
         },
         {
-          "el": "button.rail-item Garlic DipRs. 130",
+          "el": "button.add-btn Add to tray: Peri Peri Dip",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
@@ -676,7 +684,7 @@
           "hiddenTray": false
         },
         {
-          "el": "button.rail-item Garlic FriesRs. 490",
+          "el": "button.add-btn Add to tray: Plain Fries",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
@@ -688,7 +696,43 @@
           "hiddenTray": false
         },
         {
-          "el": "button.rail-item 7upRs. 150",
+          "el": "button.add-btn Add to tray: Mirinda",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Pepsi",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Diet (Zero) Pepsi",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Diet (Zero) 7up",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Sting",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Dew",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Water",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false
@@ -700,7 +744,13 @@
           "hiddenTray": false
         },
         {
-          "el": "button.rail-item Add MealRs. 450",
+          "el": "button.add-btn Add to tray: Extra Bun",
+          "onScreen": true,
+          "ring": true,
+          "hiddenTray": false
+        },
+        {
+          "el": "button.add-btn Add to tray: Extra Cheese",
           "onScreen": true,
           "ring": true,
           "hiddenTray": false

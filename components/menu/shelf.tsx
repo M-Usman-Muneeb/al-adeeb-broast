@@ -12,6 +12,9 @@ const CAP = 280; // tallest a shelf picture is shown (7up's file is 566px tall)
 export function Shelf({ name, ids, end = false }: { name: string; ids: string[]; end?: boolean }) {
   const items = ids.map((id) => itemById(id)!);
   const zone = Math.max(150, ...items.filter((it) => CUTOUTS[it.id]).map((it) => shown(it.id, CAP).h));
+  // A shelf with any one-branch item gives every item the badge's slot, so all items under a row's rule are the same
+  // stack (name, price, slot, Add) and the stretched name puts every price on one line.
+  const slot = items.some((it) => it.branches.length === 1);
   return (
     <div className="shelf" data-align={end ? "end" : undefined}>
       <h3 className="stage-cat">{name} <span>{items.length}</span></h3>
@@ -33,10 +36,11 @@ export function Shelf({ name, ids, end = false }: { name: string; ids: string[];
                 )}
               </div>
               <div className="shelf-text">
+                {/* name (grows to the row's tallest name), price, then "DHA only": every price on a row sits on one line */}
                 <h4 className="shelf-name">{it.name}</h4>
-                {only && <p className="stage-only">{only}</p>}
                 <div className="shelf-buy">
                   <p className="shelf-price">{formatRs(it.priceRs)}</p>
+                  {only ? <p className="stage-only">{only}</p> : slot && <span className="stage-only" data-slot aria-hidden />}
                   <AddButton id={it.id} />
                 </div>
               </div>

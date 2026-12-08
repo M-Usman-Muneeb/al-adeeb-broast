@@ -13,7 +13,7 @@ type Branch = { id: string; name: string; foodpandaUrl: string };
 
 /** Keeps a native modal <dialog> in step with the store: showModal() makes the page behind it inert (the focus trap),
  *  Esc closes it, focus goes back to whatever opened it, and Lenis stops so the wheel scrolls the dialog, not the page. */
-function useDialog(open: boolean, onClosed: () => void) {
+function useDialog(open: boolean, onClosed: () => void, place?: (d: HTMLDialogElement, opener: HTMLElement | null) => void) {
   const ref = useRef<HTMLDialogElement>(null);
   const opener = useRef<HTMLElement | null>(null);
   const host = useRef<Element | null>(null); // an Add button may turn into a stepper while the dialog is open
@@ -23,12 +23,15 @@ function useDialog(open: boolean, onClosed: () => void) {
       opener.current = document.activeElement as HTMLElement | null;
       host.current = opener.current?.closest(".stage-buy, .shelf-buy, .line") ?? null;
       d.showModal();
+      place?.(d, opener.current);
       getLenis()?.stop();
     } else if (!open && d.open) d.close();
-  }, [open]);
+  }, [open, place]); // place is module-level (stable)
   useEffect(() => {
     const d = ref.current!;
     const closed = () => {
+      d.removeAttribute("style");
+      delete d.dataset.side;
       getLenis()?.start();
       onClosed();
       const back = opener.current;
@@ -43,6 +46,25 @@ function useDialog(open: boolean, onClosed: () => void) {
 }
 
 const SNAP = "cubic-bezier(0.2, 0, 0, 1)";
+const ANCHOR_Q = "(min-width: 1024px) and (hover: hover) and (pointer: fine)";
+
+/** Desktop: the branch picker opens attached to the Add that asked for it (critique F17): to its right, top-aligned, when
+ *  it fits; otherwise straight under it, so it never covers the dish, name or price the Add belongs to. Kept 16px inside
+ *  the viewport. Phones and coarse pointers keep it centred. */
+function besideOpener(d: HTMLDialogElement, opener: HTMLElement | null) {
+  if (!opener?.isConnected || !matchMedia(ANCHOR_Q).matches) return;
+  const a = opener.getBoundingClientRect();
+  if (!a.width) return;
+  const w = d.offsetWidth, h = d.offsetHeight, gap = 12, edge = 16, shadow = 12;
+  const clampX = (x: number) => Math.min(Math.max(edge, x), innerWidth - w - shadow - edge);
+  const clampY = (y: number) => Math.min(Math.max(edge, y), innerHeight - h - shadow - edge);
+  let side: string, x: number, y: number;
+  if (a.right + gap + w + shadow + edge <= innerWidth) [side, x, y] = ["right", a.right + gap, clampY(a.top)];
+  else if (a.bottom + gap + h + shadow + edge <= innerHeight) [side, x, y] = ["below", clampX(a.left), a.bottom + gap];
+  else [side, x, y] = ["above", clampX(a.left), Math.max(edge, a.top - gap - h - shadow)];
+  Object.assign(d.style, { margin: "0", inset: `${y}px auto auto ${x}px` });
+  d.dataset.side = side;
+}
 
 /** Add drops the item onto the tray: a copy of the stage cutout flies to that item's slot (transform only, 400 ms),
  *  then the slot lands (a short drop and settle). Reduced motion: nothing moves, the slot simply appears. */
@@ -79,7 +101,7 @@ export function CartRoot({ branches }: { branches: Branch[] }) {
   const s = useCart();
   const priced = priceCart(s.lines, s.branch);
   const drawer = useDialog(s.drawer, cart.close);
-  const picker = useDialog(s.picker !== null, cart.cancelPick);
+  const picker = useDialog(s.picker !== null, cart.cancelPick, besideOpener);
   const branch = branches.find((b) => b.id === s.branch);
   const heading = useRef<HTMLHeadingElement>(null);
 
@@ -124,7 +146,12 @@ export function CartRoot({ branches }: { branches: Branch[] }) {
                 </label>
               ))}
             </fieldset>
-            {s.notice && <p className="cart-notice" role="status">{s.notice}</p>}
+            {s.notice && (
+              <div className="cart-notice" data-undo={s.undo ? "" : undefined}>
+                <p role="status">{s.notice}</p>
+                {s.undo && <button type="button" className="undo-btn" onClick={() => cart.undo()}>Undo</button>}
+              </div>
+            )}
             {priced.lines.length === 0 ? (
               <div className="drawer-empty">
                 <p>Nothing in here yet.</p>

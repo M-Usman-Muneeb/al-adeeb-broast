@@ -58,7 +58,9 @@ Three families only, sampled from the real brand creative (`public/source/origin
 
 Rules:
 - Tinted neutrals only: no pure `#000` / `#fff`. Ink and cream carry the warm cast of the brand.
-- Red is the loudest thing on screen, used for one thing at a time (a section field, a CTA, a price) rather than sprinkled. Roughly 60 ink/cream : 30 red : 10 food photography.
+- Red is the loudest thing on screen, used for one thing at a time (a section field, a CTA, a price) rather than sprinkled.
+- **Page sequence (decided 2026-12-08, critique F8):** red never runs unbroken from the first screen to the last. Hero, beat 2 and menu are red fields (the menu carries ink rails, chips, labels and the tray); **Branches is a cream field** (an ink card and a red-deep card on it); the final line is red again; **the footer is ink** with a 2px cream rule off the red. So the page reads red → cream → red → ink.
+- **Measured balance** (`scripts/qa/colour-balance.mjs` + `scripts/assets/colour-share.py`, full page, finished states, pixels nearest each swatch): 1440: red and flame 63%, cream 15%, ink 10%, other (food photography) 11%. 390: red 60%, cream 13%, ink 10%, other 16%. The original target (60 ink/cream : 30 red : 10 food) stays the direction for new sections; this brand's signboard red is the field, so red will stay the majority.
 - Sections alternate between full-bleed red, ink and cream fields; hard edges between them, no gradients, no blobs, no glass.
 - Body text contrast at least 4.5:1, large display text at least 3:1. Measured: cream on red 4.04:1 and ink on red 3.99:1, so on `--red` use them for large display text only (3:1 passes). Small text on a red field sits on `--red-deep` instead (cream on red-deep 6.01:1). Cream on ink 16.1:1; ink on cream 16.1:1; cream-dim on ink 7.95:1.
 - Focus ring: cream on dark/red, ink on cream, 2px offset 2px, always visible.

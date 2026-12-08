@@ -7,7 +7,7 @@
 .final-order { flex-wrap: wrap; }
 .final-order a, .branch-order { transition: translate 150ms var(--ease-snap); }
 
-.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 48px var(--edge); background: var(--ink); color: var(--cream); }
+.site-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px; padding: 48px var(--edge); background: var(--ink); color: var(--cream); border-top: 2px solid var(--cream); } /* ink field, a cream rule off the red final line */
 .footer-name { margin: 0; font-size: 1.25rem; font-weight: 600; }
 .site-footer ul { display: flex; flex-wrap: wrap; gap: 8px 32px; margin: 0; padding: 0; list-style: none; }
 .site-footer a { display: inline-flex; align-items: center; min-height: 48px; font-size: 1.0625rem; font-weight: 600; text-underline-offset: 6px; }

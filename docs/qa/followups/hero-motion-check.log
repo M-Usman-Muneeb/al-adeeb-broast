@@ -1,0 +1,22 @@
+ok   each hero image requested once  half-broast.avif arabian-nuggets.avif big-arabian.avif monster-chick.avif plain-fries.avif add-meal.avif pepsi.avif garlic-dip.avif half-broast-open.avif extra-bun.avif
+ok   small moves most, dishes less, word least  small 17.5px 8.8px / dish 9.72px 4.4px / word -4.86px -2.2px
+ok   word moves opposite to the pieces
+ok   price tag travels with its dish
+ok   specks spawn on movement, capped at 60  live 4
+ok   specks gone 0.9s after the cursor stops
+ok   nothing moves while the cursor rests  running animations 0
+ok   dish hover: only that dish and its tag  half-broast,tag:half-broast
+ok   tilt within 6 degrees, toward the cursor; shadow away; tag popped  perspective(900px) rotateY(2.51deg) rotateX(1.18deg) | -4.2px 2px | 1.14
+ok   letter hover lifts 10px, no dish active  letter matrix(1, 0, 0, 1, 0, -10)
+ok   pieces drift up at different rates on scroll  arabian-nuggets -18, big-arabian -22, monster-chick -34.67, plain-fries -13.33, add-meal -46.67, pepsi -56.67, garlic-dip -34.67
+ok   no page errors
+ok   phones: each image once, desktop-only dishes not fetched  half-broast.avif monster-chick.avif pepsi.avif half-broast-open.avif extra-bun.avif garlic-dip.avif plain-fries.avif
+ok   tap on a dish pops only its tag; no tilt, no specks, no drift  tag:half-broast translate 0px
+ok   tag settles after the tap
+ok   scroll drift on touch  dish 0px -10.01px pepsi 0px -17.52px
+ok   no page errors (touch)
+ok   reduced motion: dish hover draws an outline, nothing moves  half-broast,tag:half-broast
+ok   reduced motion: letter hover draws an outline, no lift  true none
+ok   reduced motion: no drift on scroll
+ok   no page errors (reduced)
+all passed

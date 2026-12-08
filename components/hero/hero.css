@@ -105,6 +105,7 @@
   .piece[data-mobile="0"], .tag[data-mobile="0"] { display: none; }
   .piece[data-desktop="0"] { display: block; }
   .tag { --x: var(--mx0); --y: var(--my0); padding: 3px 6px 4px; border-width: 1px; box-shadow: 3px 3px 0 var(--ink); }
+  .tag[data-mright] { left: auto; right: calc((1 - var(--x) / var(--sw)) * 100%); }
   .tag-name { font-size: 0.75rem; letter-spacing: 0.04em; }
   .tag-price { margin-top: 2px; font-size: 1.125rem; }
   .hero-strip { gap: 6px 12px; padding-block: 10px; align-content: center; }

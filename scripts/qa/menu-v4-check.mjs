@@ -141,6 +141,14 @@ for (const [name, opts] of Object.entries(VIEWS)) {
     return Math.abs(zr.bottom - 6 - r.bottom) > 1.5 || (i.tagName === "IMG" && i.complete && i.naturalWidth && r.width > (i.naturalWidth > 600 ? i.naturalWidth / 2 : i.naturalWidth) + 0.5);
   }).map((z) => z.querySelector("img")?.dataset.fly ?? "type"));
   ok(shelfBad.length === 0, `${name}: shelf pictures stand on the rule, never above native size ${shelfBad.join(", ")}`);
+  // every price on a shelf row sits on one line (same top within 1px), "DHA only" under it
+  const priceOff = await p.evaluate(() => Array.from(document.querySelectorAll(".shelf-row")).flatMap((row) => {
+    const rows = new Map();
+    for (const li of row.querySelectorAll(".shelf-item")) { const k = Math.round(li.getBoundingClientRect().top); rows.set(k, [...(rows.get(k) ?? []), li.querySelector(".shelf-price").getBoundingClientRect().top]); }
+    return [...rows.values()].filter((t) => Math.max(...t) - Math.min(...t) > 1).map((t) => `${row.closest(".cat").id} ${Math.round(Math.max(...t) - Math.min(...t))}px`);
+  }));
+  const badgeAbove = await p.evaluate(() => Array.from(document.querySelectorAll(".shelf-buy .stage-only")).filter((o) => getComputedStyle(o).display !== "none" && o.getBoundingClientRect().top < o.closest(".shelf-item").querySelector(".shelf-price").getBoundingClientRect().bottom).length);
+  ok(priceOff.length === 0 && badgeAbove === 0, `${name}: shelf prices on one line per row, "DHA only" below the price ${priceOff.join(", ")}`);
   await wait(p, 600);
   const sizes = await p.evaluate(() => ({
     over: Array.from(document.querySelectorAll(".menu .stage-pic img, .menu .shelf-pic img")).filter((i) => i.complete && i.naturalWidth && i.getBoundingClientRect().width > (i.naturalWidth > 600 ? i.naturalWidth / 2 : i.naturalWidth) + 0.5).length,
@@ -192,6 +200,20 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   await p.focus("#menu-broast .stage-panel .add-btn");
   await p.keyboard.press("Enter");
   await p.waitForSelector("dialog.picker[open]");
+  {
+    // F17: desktop (fine pointer) opens the picker beside the Add, top-aligned; phones keep it centred
+    await p.evaluate(() => Promise.all(document.querySelector("dialog.picker").getAnimations().map((x) => x.finished))); // measure after the 200 ms entrance
+    const pk = await p.evaluate(() => {
+      const a = document.querySelector("#menu-broast .stage-panel .add-btn").getBoundingClientRect(), d = document.querySelector("dialog.picker").getBoundingClientRect();
+      const side = document.querySelector("dialog.picker").dataset.side ?? "";
+      // attached: within 24px of the Add on the side it opened, not covering it
+      const gap = side === "right" ? d.left - a.right : side === "below" ? d.top - a.bottom : side === "above" ? a.top - d.bottom : NaN;
+      const covers = d.left < a.right && d.right > a.left && d.top < a.bottom && d.bottom > a.top;
+      return { side, gap: Math.round(gap), covers, inside: d.left >= 0 && d.right <= innerWidth && d.top >= 0 && d.bottom <= innerHeight };
+    });
+    if (touch) ok(!pk.side, `${name}: picker centred on touch`);
+    else ok(pk.side && pk.gap >= 0 && pk.gap <= 24 && !pk.covers && pk.inside, `${name}: picker attached to its Add (${pk.side}, gap ${pk.gap}px, inside ${pk.inside})`);
+  }
   await p.focus('dialog.picker >> text="Hussainabad"');
   await p.keyboard.press("Enter");
   ok(await p.waitForSelector("img.fly", { state: "attached", timeout: 1500 }).then(() => true, () => false), `${name}: first add flies the cutout to the tray`);
@@ -267,6 +289,16 @@ for (const [name, opts] of Object.entries(VIEWS)) {
   await wait(p, 200);
   const notice = await p.textContent("dialog.drawer .cart-notice");
   ok(/Removed Dew/.test(notice) && (await p.$$("dialog.drawer .line")).length === 4, `${name}: branch change removed Dew and said "${notice}"`);
+  // F16: Undo puts back the branch and Dew; a second change's Undo expires after 6 s and focus stays in the drawer
+  await p.click("dialog.drawer .undo-btn");
+  await wait(p, 200);
+  const back = await p.evaluate(() => ({ branch: document.querySelector(".drawer-branch input:checked")?.value, lines: document.querySelectorAll("dialog.drawer .line").length, notice: !!document.querySelector("dialog.drawer .cart-notice") }));
+  ok(back.branch === "dha" && back.lines === 5 && !back.notice, `${name}: Undo restores DHA and Dew (${JSON.stringify(back)})`);
+  await p.click('.drawer-branch input[value="hussainabad"]');
+  await p.focus("dialog.drawer .undo-btn");
+  await wait(p, 6300);
+  const gone = await p.evaluate(() => ({ undo: !!document.querySelector("dialog.drawer .undo-btn"), focus: document.activeElement?.closest("dialog.drawer") ? document.activeElement.tagName + ":" + (document.activeElement.value ?? "") : "outside" }));
+  ok(!gone.undo && gone.focus === "INPUT:hussainabad", `${name}: Undo expires after 6 s; focus moves to the branch (${gone.focus})`);
   await p.keyboard.press("Escape");
 
   ok(errors.length === 0, `${name}: no console errors ${errors.join(" | ")}`);

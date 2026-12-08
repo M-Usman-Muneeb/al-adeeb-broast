@@ -8,23 +8,23 @@ Specificity: authored, not generic (hero cutouts + real price tags, beat 2 explo
 
 | ID | P | Finding | Phase 8 |
 |---|---|---|---|
-| F1 | P1 | Every "Order" CTA goes to the menu, not to an order (4 taps to Foodpanda from the hero) | open: reverses the 2026-12-08 decision; owner call |
+| F1 | P1 | Every "Order" CTA goes to the menu, not to an order (4 taps to Foodpanda from the hero) | kept by owner decision 2026-12-08 (Order goes to the menu) |
 | F2 | P1 | Picker said "Same prices at both" (unverified; DHA Foodpanda shows a 10% discount) | fixed: sentence removed |
 | F3 | P2 | "Checkout" opens "coming soon" | open: brief keeps "Checkout" |
 | F4 | P2 | cart / tray / order used for one thing | fixed: "Your tray", "Back to tray", "change it in the tray" |
 | F5 | P2 | Second branch button silently ignored once a tray exists | open (beat H rule) |
 | F6 | P2 | Empty desktop tray covers the footer | menu v4 (tray) |
 | F7 | P2 | "Branches" heading in the body face | fixed: display face 900, uppercase |
-| F8 | P2 | Red on ~85% of the page vs DESIGN.md ~30% | open: large composition change |
+| F8 | P2 | Red on ~85% of the page vs DESIGN.md ~30% | fixed 2026-12-08: Branches is a cream field, footer ink with a cream rule; measured red 63% (1440) / 60% (390) incl. flame, cream 15/13%, ink 10/10%, food 11/16% (DESIGN.md, Colour) |
 | F9 | P2 | Desktop stages sparse and repetitive | menu v4 |
 | F10 | P2 | Phone rails hide most prices | partly menu v4 (shelves) |
 | F11 | P2 | DHA-only dead button; Peri Peri name repeated; arrows over the type tile | menu v4 (shelves) |
-| F12 | P2 | Beat 2 labels lead with add-on prices | open (beat 2 label table) |
-| F13 | P2 | Phone hero cramped; tags overlap | open |
-| F14 | P2 | Beat 2 heading 22px on phones (floor 28px) | open: 28px collides with the fries (beat2-check); needs a layout change |
+| F12 | P2 | Beat 2 labels lead with add-on prices | fixed 2026-12-08: labels lead with what is included ("2 buns, included"), extra price small under it |
+| F13 | P2 | Phone hero cramped; tags overlap | fixed 2026-12-08: phones show two dishes, tags in the clear band; hero-tags-check passes at 390x844, 375x667, 375x812, 360x740 |
+| F14 | P2 | Beat 2 heading 22px on phones (floor 28px) | fixed 2026-12-08: 28px; fries, dip and drink labels re-placed on phones (beat2-check passes at 390 and 360) |
 | F15 | P2 | Focused rail tabs hide under the sticky bars | fixed: scroll-margin on menu controls |
-| F16 | P3 | Branch switch removes items with no confirm/undo | open |
-| F17 | P3 | Desktop picker opens far from Add | open |
+| F16 | P3 | Branch switch removes items with no confirm/undo | fixed 2026-12-08: notice with Undo for 6 s (menu-v4-check) |
+| F17 | P3 | Desktop picker opens far from Add | fixed 2026-12-08: attached to its Add (right if it fits, else under it); phones centred |
 | F18 | P3 | Drawer Checkout colour differs by device | open |
 | F19 | P3 | First category tab loses its left padding | fixed: bar padding instead of a negative margin |
 | F20 | P3 | 1px slivers before beat 2 labels wipe in | fixed: hidden clip fully shut |

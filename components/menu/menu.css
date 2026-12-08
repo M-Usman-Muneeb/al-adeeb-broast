@@ -85,7 +85,7 @@
 
 /* ---- shelf: every item standing on one continuous ink rule ---- */
 .shelf { position: relative; display: flex; flex-direction: column; gap: 20px; }
-.shelf-row { display: flex; flex-wrap: wrap; align-items: flex-start; row-gap: 28px; list-style: none; margin: 0; padding: 0; }
+.shelf-row { display: flex; flex-wrap: wrap; align-items: stretch; row-gap: 28px; list-style: none; margin: 0; padding: 0; }
 .shelf-item { display: flex; flex-direction: column; }
 /* the picture zone: as tall as the shelf's tallest picture; its 6px ink bottom edge joins its neighbours' into the shelf */
 .shelf-pic { display: flex; align-items: flex-end; justify-content: center; height: var(--zone-h); padding-inline: 16px; border-bottom: 6px solid var(--ink); }
@@ -94,11 +94,16 @@
   display: grid; place-items: center; min-width: 96px; height: 132px; padding-inline: 14px;
   background: var(--ink); color: var(--cream); border: 2px solid var(--cream); border-bottom: 0; font-size: 1.75rem;
 }
-.shelf-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px 0; }
-.shelf-name { max-width: 9ch; font-size: 1.75rem; } /* the display face's 28px floor; large text on red */
-.shelf-text .stage-only { margin: 0; }
+.shelf-text { flex: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 14px 16px 0; }
+/* items in a wrapped row stretch to the row's height and the name takes the spare space, so every price on a row sits on one
+   line; a one-line name only gets space under it when a neighbour's name runs to two */
+.shelf-name { flex: 1; max-width: 9ch; font-size: 1.75rem; } /* the display face's 28px floor */
+.shelf-buy .stage-only { margin: 0; }
+.shelf-buy .stage-only[data-slot] { visibility: hidden; }
+.shelf-buy .stage-only[data-slot]::before { content: "\00a0"; } /* one line of badge height */
 /* once the branch does not sell it, the disabled Add itself says "DHA only": the badge would repeat it */
-.shelf-item:has(.add-btn:disabled) .stage-only, .stage-panel:has(.stage-buy .add-btn:disabled) .stage-only { display: none; }
+.stage-panel:has(.stage-buy .add-btn:disabled) .stage-only { display: none; }
+.shelf-item:has(.add-btn:disabled) .stage-only { visibility: hidden; } /* keeps its slot: the row stays aligned */
 .shelf-buy { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; } /* stacked: an item is as wide as its bottle or its Add, not both */
 .shelf-price { font-size: 1.75rem; line-height: 1; }
 

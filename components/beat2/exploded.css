@@ -33,8 +33,11 @@
 /* Same hard-edged label as the hero's price tags (hero.css .tag). */
 .x-label { z-index: 4; margin: 0; }
 .x-label[data-right] { left: auto; right: calc((1 - var(--x) / var(--sw)) * 100%); align-items: flex-end; }
-.x-sub { margin-top: 6px; font-family: var(--font-display), system-ui, sans-serif; font-size: 1.5rem; font-weight: 900; line-height: 1; }
-.x-label .tag-name + .tag-name { margin-top: 4px; }
+/* a label leads with what is in the box (large), the add-on price small under it */
+.x-lead { font-family: var(--font-display), system-ui, sans-serif; font-size: 1.5rem; font-weight: 900; line-height: 1; text-transform: uppercase; }
+.x-lead + .x-lead { margin-top: 2px; }
+.tag-name + .x-lead { margin-top: 4px; }
+.x-note { margin-top: 6px; }
 /* Labels and the ending wipe in from a hard edge. Clipped, not hidden: screen readers and the keyboard still reach them
    before the scroll does. The -12px keeps the offset shadow inside the wipe. */
 .x[data-live] .x-label[data-at] { clip-path: inset(-12px); }
@@ -51,14 +54,14 @@
 @media (max-width: 639px) {
   .x-stage { padding-bottom: var(--bar-h); }
   .x-scene { --sw: 358; --sh: 600; width: min(100%, calc((100svh - var(--header-h) - var(--bar-h) - 16px) * var(--sw) / var(--sh))); }
-  .x-title { font-size: 1.375rem; max-width: 4.5em; }
+  .x-title { font-size: 1.75rem; max-width: 4.5em; } /* the display face's 28px floor (F14) */
   .x-item, .x-label { --x: var(--mx0); --y: var(--my0); --w0: var(--mw0); }
   .x-lines-d { display: none; }
   .x-lines-m { display: block; }
   .x-label.x-label { padding: 3px 6px 4px; border-width: 1px; box-shadow: 3px 3px 0 var(--ink); }
   .x-label .tag-name { font-size: 0.75rem; letter-spacing: 0.02em; }
-  .x-sub { margin-top: 3px; font-size: 0.9375rem; }
-  .x-label .tag-name + .tag-name { margin-top: 3px; }
+  .x-lead { font-size: 0.9375rem; }
+  .x-note { margin-top: 3px; }
   .x-end { left: 0; right: auto; align-items: flex-start; }
   .x-pick { font-size: 1.75rem; }
   .x-order.x-order { display: none; } /* the fixed bottom bar is the pair of Order buttons on phones */

@@ -1,0 +1,25 @@
+ok   desktop: at the top only the hero box shows
+ok   desktop: first scroll pixel swaps boxes in place  box off by 0.22px, tag 0.16px
+ok   desktop: cursor moving mid-lift keeps box and sandwich together  worst 0.11px
+ok   desktop: box arrives as the pin starts; closed, no parts, no labels  translate 0px scale 1
+ok   desktop: opening at 35%  4 parts, stage top 0
+ok   desktop: no tilt before the parts settle
+ok   desktop: at 100% all parts, labels and the ending  5 parts 5 labels
+ok   desktop: pinned by ScrollTrigger
+ok   desktop: settled box and parts tilt toward the cursor, within 6 degrees  3.0 1.7 5.5 6.0 6.0 6.0
+ok   desktop: both branch Order links go to the menu  Order Hussainabad #menu | Order DHA #menu
+ok   desktop: keyboard focus reveals the ending early
+ok   desktop: back at the top the hero is whole again  0 still altered
+ok   touch: at the top only the hero box shows
+ok   touch: first scroll pixel swaps boxes in place  box off by 0.47px, tag 0.92px
+ok   touch: box arrives as the pin starts; closed, no parts, no labels  translate 0px scale 1
+ok   touch: opening at 35%  4 parts, stage top 0
+ok   touch: at 100% all parts, labels and the ending  5 parts 5 labels
+ok   touch: sticky stage, no pin spacer, no tilt
+ok   touch: back at the top the hero is whole again  0 still altered
+ok   1440x900 static layout (reduced motion): on screen, no overlaps, nothing upscaled  {"crossing":0,"off":[],"clash":[],"up":[],"animations":0,"live":false,"over":0}
+ok   1280x720 static layout (reduced motion): on screen, no overlaps, nothing upscaled  {"crossing":0,"off":[],"clash":[],"up":[],"animations":0,"live":false,"over":0}
+ok   1920x1080 static layout (reduced motion): on screen, no overlaps, nothing upscaled  {"crossing":0,"off":[],"clash":[],"up":[],"animations":0,"live":false,"over":0}
+ok   390x844 static layout (reduced motion): on screen, no overlaps, nothing upscaled  {"crossing":0,"off":[],"clash":[],"up":[],"animations":0,"live":false,"over":0}
+ok   360x740 static layout (reduced motion): on screen, no overlaps, nothing upscaled  {"crossing":0,"off":[],"clash":[],"up":[],"animations":0,"live":false,"over":0}
+all passed
