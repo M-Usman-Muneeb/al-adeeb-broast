@@ -59,3 +59,14 @@ docs/qa/beat2/*.png
 docs/qa/phase7/*.png
 
 __pycache__/
+
+# third-party skills and local tool config (kept on disk, not uploaded)
+.agents/skills/design-taste-frontend/
+.agents/skills/impeccable/
+.claude/skills/design-taste-frontend/
+.claude/skills/impeccable/
+.claude/agents/impeccable-*.md
+.impeccable/
+
+# QA logs at any depth
+docs/qa/**/*.log
